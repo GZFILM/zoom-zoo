@@ -98,7 +98,7 @@ body.home{padding:0}
 .home .shell{max-width:none;gap:0;grid-template-columns:minmax(0,1fr)}
 .home .app{max-width:none;padding:0;border-radius:0;box-shadow:none;background:none;gap:0;min-height:100vh;min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 .home .top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 38px);left:max(40px,env(safe-area-inset-left,0px));right:max(40px,env(safe-area-inset-right,0px))}
-.home .brand,.home .app>.sig{display:none}
+.home .brand,.home>.sig{display:none}
 .home .top-btns{width:100%;justify-content:space-between;flex-direction:row-reverse}
 .home .menu{inset-inline:0 auto}
 .home #screen{flex:1;gap:0}
@@ -156,6 +156,11 @@ body.home{padding:0}
   .title{padding-top:88px}.title h1{font-size:4.6rem}.title .en{font-size:1rem;margin-top:4px}.scene{min-height:190px;margin-top:6px}
   .band{padding-top:10px;gap:8px}.band h2{font-size:1.35rem}.band .fine{display:none}.level{padding:6px 4px 8px}.level svg{width:60px;height:46px}.level small{font-size:.95rem}
 }
+/* the signature sits at the very bottom of the screen, away from the buttons */
+body:not(.home){min-height:100vh;min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;padding-bottom:14px}
+body:not(.home) .shell{width:100%}
+body>.sig{margin-top:auto;padding-top:36px;font-weight:700}body>.sig .a{color:#FFF9F1}body>.sig .line{color:var(--ink);font-weight:500;opacity:.75}
+.band .sig{margin-top:8px}
 /* game screens: one centred column; wider on an upright tablet */
 body:not(.home) .shell:has(.notes[hidden]){grid-template-columns:minmax(0,1fr)}
 @media (orientation:portrait) and (min-width:700px){body:not(.home) .app{max-width:660px;padding:22px;gap:18px;font-size:1.1rem}}
@@ -186,6 +191,7 @@ body:not(.home) .shell:has(.notes[hidden]){grid-template-columns:minmax(0,1fr)}
 .tile{border:3px solid var(--line);background:var(--paper);border-radius:18px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.85rem}
 .tile .em{font-family:var(--emoji);font-size:2.1rem;line-height:1.2}
 .tile.on{border-color:var(--leaf);background:#E3F7EC}
+.qlabel .ico{vertical-align:-5px}
 .qlabel{font-family:var(--display);font-weight:600;font-size:1.15rem;margin-bottom:6px}
 
 .story-line{font-weight:600;background:#FFEBCB;border-radius:14px;padding:10px 14px;font-family:var(--display);font-size:1.1rem}
@@ -284,6 +290,44 @@ body:not(.home) .shell:has(.notes[hidden]){grid-template-columns:minmax(0,1fr)}
 .slot .ani{position:absolute;bottom:4px;left:6px;font-family:var(--emoji);font-size:1.3rem}
 .slot.sel{border-color:var(--curtain);transform:scale(.96)}
 
+.edit{display:grid;gap:16px}
+.tale{display:flex;flex-direction:column;gap:8px}
+.tale button{display:grid;grid-template-columns:34px auto 1fr 30px;gap:10px;align-items:center;width:100%;text-align:start;border:3px solid var(--line);border-radius:16px;background:var(--paper);padding:6px 10px;min-height:56px;font-family:var(--display);font-weight:600;font-size:1.15rem;line-height:1.2}
+.tale .num{width:34px;height:34px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
+.tale .pics{font-family:var(--emoji);font-size:1.7rem;white-space:nowrap}
+.tale .ok{color:var(--leaf);font-size:1.5rem;text-align:center}
+.tale button.on{border-color:var(--leaf);background:#E3F7EC}
+@media (orientation:landscape) and (min-width:900px){
+  body:not(.home) .shell:has(.notes[hidden]) .app:has(.edit){max-width:1000px}
+  .shell:has(.notes[hidden]) .edit{grid-template-columns:1fr 1fr;align-items:start}
+}
+
+/* team cards: one for every child, then the prize */
+.deck{display:flex;gap:8px;justify-content:center;width:100%}
+.card{flex:1 1 0;max-width:108px;min-width:0;aspect-ratio:5/7;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(#F6B862,#E99A38);border:4px solid var(--ink);color:var(--ink);font-size:.8rem;font-weight:700;line-height:1.15;text-align:center;position:relative}
+.card .who{font-family:var(--emoji);font-size:clamp(1.7rem,7vw,2.8rem);line-height:1.15}
+.card .by{font-size:1.5rem;line-height:1.2}
+.card.empty{background:none;border:4px dashed #D3B78C;color:#B08F5E;font-family:var(--display);font-size:2rem}
+.card.prize{background:var(--ink);color:#FFF6EC}.card.prize .who{filter:grayscale(1);opacity:.55}
+.card.prize.ready{background:var(--curtain)}.card.prize.ready .who{filter:none;opacity:1;animation:wiggle .6s ease-in-out infinite}
+.card.new{animation:deal .9s .25s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes deal{from{transform:translateY(-120px) rotateY(540deg) scale(.4);opacity:0}}
+.stage{max-height:100%;overflow:auto}
+
+/* the prize: the film's poster */
+.poster{width:min(100%,470px);margin:0 auto;background:var(--ink);color:#FFF6EC;border-radius:18px;border:10px solid var(--amber);padding:18px 14px 16px;text-align:center;display:flex;flex-direction:column;gap:12px;animation:pop .8s cubic-bezier(.3,1.5,.5,1)}
+.poster .pre{font-size:1rem;opacity:.85}
+.poster h2{font-size:clamp(2.4rem,11vw,3.7rem);line-height:.95;color:var(--amber)}
+.poster img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;display:block}
+.poster .cast{display:flex;justify-content:center;gap:6px 14px;flex-wrap:wrap}
+.poster .cast span{font-family:var(--emoji);font-size:2.3rem;line-height:1.1;display:flex;flex-direction:column;align-items:center}
+.poster .cast small{font-family:var(--body);font-size:.8rem;opacity:.85}
+.poster .lab{direction:ltr;font-family:var(--display);font-weight:700;font-size:1.1rem}.poster .lab i{font-style:normal;color:var(--amber)}
+.confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:20}
+.confetti i{position:absolute;top:-24px;width:12px;height:20px;border-radius:3px;animation:fall 3.2s linear both}
+@keyframes fall{to{transform:translateY(110vh) rotate(900deg)}}
+.cam-count{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:min(40vw,34vh);color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6);pointer-events:none}
+
 /* notes panel */
 .notes{border-radius:22px;padding:18px;background:rgba(255,249,241,.85);min-width:0}
 .notes h3{font-size:1.15rem;margin-bottom:8px}
@@ -316,10 +360,6 @@ body:not(.home) .shell:has(.notes[hidden]){grid-template-columns:minmax(0,1fr)}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
 .slide figcaption{font-weight:600;font-family:var(--display);font-size:1.6rem;margin-top:10px}
 .credits h2{color:var(--sun);font-size:2rem}
-.credits .team{font-family:var(--emoji);font-size:2.6rem;letter-spacing:.1em}
-.credits table{margin:0 auto;border-collapse:collapse}
-.credits td{padding:4px 12px;border-bottom:1px solid rgba(255,255,255,.15)}
-.credits td:first-child{font-family:var(--emoji);font-size:1.4rem}
 .x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:max(12px,env(safe-area-inset-left,0px));z-index:5;background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:99px;padding:6px 14px}
 
 @media (prefers-reduced-motion:reduce){
@@ -332,10 +372,10 @@ body:not(.home) .shell:has(.notes[hidden]){grid-template-columns:minmax(0,1fr)}
     <header class="top" id="top"></header>
     <div class="reel" id="reel" hidden></div>
     <section id="screen" class="stack" aria-live="polite"></section>
-    <footer class="sig"><span>G.Z <span class="a">a</span>LAB</span><span class="line">APPS BY GAL ZIV MOTION LAB · <span class="ver"></span></span></footer>
   </main>
   <aside class="notes" id="notes"></aside>
 </div>
+<footer class="sig"><span>G.Z <span class="a">a</span>LAB</span><span class="line">APPS BY GAL ZIV MOTION LAB · <span class="ver"></span></span></footer>
 
 <div id="toast" class="toast" role="status" hidden></div>
 
@@ -354,6 +394,7 @@ body:not(.home) .shell:has(.notes[hidden]){grid-template-columns:minmax(0,1fr)}
     <svg id="camGuide" viewBox="0 0 300 200" aria-hidden="true"></svg>
     <span class="rec" id="camRec">REC</span><span class="lenslabel" id="camTake"></span>
     <div class="flash" id="camFlash"></div>
+    <div class="cam-count" id="camCount" hidden></div>
     <div class="cam-msg" id="camMsg" hidden></div>
   </div>
   <div class="cam-btns" id="camBtns"></div>
@@ -362,10 +403,11 @@ body:not(.home) .shell:has(.notes[hidden]){grid-template-columns:minmax(0,1fr)}
 <script>
 (function(){
 /* ---------- version: shown in the menu and at the bottom. With every update: raise it, add to CHANGES, and raise CACHE in sw.js ---------- */
-var APP_VERSION='3';
-var APP_DATE='03.12.2026';
+var APP_VERSION='4';
+var APP_DATE='04.12.2026';
 var APP_URL='https://gzfilm.github.io/zoom-zoo/';
 var CHANGES=[
+  {v:'4',d:'04.12.2026',items:['בחדר העריכה מופיע הסיפור שצילמתם, ולפיו מסדרים את השוטים. לוחצים על שורה כדי לשמוע אותה','כל ילד בצוות מקבל כרטיס. כשאוספים את כולם נפתח הפרס: הפוסטר של הסרט','כיתה א׳: בפוסטר כל הצוות מצטלם ביחד עם הגיבור','הלוגו ירד לתחתית המסך']},
   {v:'3',d:'03.12.2026',items:['מסך פתיחה חדש: הקוף מצלם את החבורה. אפשר גם ללחוץ על החיות','תפריט חדש: התקנה במסך הבית, שיתוף, רענון, בדיקת עדכונים ועוד','הפיל, החתול, העכבר והצפרדע מצוירים מחדש','יצאתם הביתה באמצע סרט? אפשר להמשיך אותו']},
   {v:'2',d:'03.12.2026',items:['כיתה א׳: מצלמים במצלמה אמיתית, עם קו מקווקו בצורת הגיבור','גן: מצלמים סצנה מצוירת, בלי מצלמה','אריה הצטרף לגיבורים']},
   {v:'1',d:'03.12.2026',items:['זום-זו בכתובת משלה, עם אייקון משלה. עובדת גם בלי אינטרנט, אחרי פתיחה ראשונה']}
@@ -395,7 +437,7 @@ const LENS={
 };
 const LENS_ORDER=['wide','medium','close','low'];
 const SHOTS=[
-  {lens:'wide',how:'הולכים אחורה, עד שחבר או צעצוע נכנס כולו לתוך הקו.',ask:'רואים את כל המקום?',q:'איפה אנחנו?',say:'הפיל רוצה לראות את כל המקום!'},
+  {lens:'wide',how:'הולכים אחורה, עד שחבר או צעצוע נכנס כולו לתוך הקו. אחר כך הגיבור יחליף אותו!',ask:'רואים את כל המקום?',q:'איפה אנחנו?',say:'הפיל רוצה לראות את כל המקום!'},
   {lens:'medium',how:'מתקרבים, עד שהחבר ממלא את הקו מהבטן ומעלה.',ask:'רואים את הגיבור מהבטן ומעלה?',q:'מי הגיבור?',say:'החתול רוצה לראות את הגיבור מהבטן ומעלה!'},
   {lens:'close',how:'מתקרבים עוד ועוד, עד שהפנים ממלאות את הקו.',ask:'רואים רק את הפנים?',q:'מה הוא מרגיש?',say:'העכבר רוצה לראות רק את הפנים, ממש קרוב!'},
   {lens:'low',how:'יורדים נמוך-נמוך, ומכוונים למעלה עד שהחבר בתוך הקו.',ask:'הגיבור נראה ענק?',q:'הסוף!',say:'הצפרדע רוצה לצלם מלמטה, כמו גיבור-על!'}
@@ -410,7 +452,7 @@ const ROLE={
   clapper:{e:'🎬',n:'קלאפר',job:'מוחא/ת בקלאפר'}
 };
 
-const state={screen:'home',team:[],story:{who:null,where:null,what:null},shot:0,step:'roles',lens:'medium',shots:[],order:[],prop:null,feeling:null,sel:null,sound:true,notes:false,level:'gan',back:null,from:'home',sim:true,take:1};
+const state={screen:'home',team:[],story:{who:null,where:null,what:null},shot:0,step:'roles',lens:'medium',shots:[],order:[],prop:null,feeling:null,sel:null,sound:true,notes:false,level:'gan',back:null,from:'home',edited:false,poster:null,fresh:-1,sim:true,take:1};
 
 function roleList(){return state.team.length>=5?['director','camera','actor','props','clapper']:['director','camera','actor','props'];}
 function kidFor(role,s){
@@ -613,13 +655,15 @@ function heroSVG(k,m){
 }
 const layers={};
 function heroLayer(lens){
-  const k=state.story.who.k,m=state.feeling&&lens!=='wide'&&lens!=='medium'?state.feeling.k:'smile',key=[k,m,lens].join();
+  const k=state.story.who.k,m=lens==='poster'||lens==='group'?'laugh':state.feeling&&lens!=='wide'&&lens!=='medium'?state.feeling.k:'smile',key=[k,m,lens].join();
   return layers[key]||(layers[key]=(async()=>{
     const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(heroSVG(k,m));await im.decode();
     const o=document.createElement('canvas');o.width=1200;o.height=800;const c=o.getContext('2d');
     const put=(sc,top)=>c.drawImage(im,600-200*sc,top,400*sc,600*sc);
     if(lens==='wide')put(.9,210);
     else if(lens==='medium')put(1.95,20);
+    else if(lens==='poster')c.drawImage(im,778,150,420,630); // at the side, the team stands next to it
+    else if(lens==='group')put(1.2,60);
     else if(lens==='close')put(2.75,10);
     else{ /* seen from below: the feet are near and big, the head is far and small */
       const t=im.width/400,H=780,a=.62,b=1.75,ln=Math.log(b/a);
@@ -643,6 +687,8 @@ function traceOutline(cv){
   const p=pts.filter((_,i)=>i%3===0),P=p.map((_,i)=>{const a=p[(i+p.length-1)%p.length],b=p[i],e=p[(i+1)%p.length];return [(a[0]+b[0]+e[0])/3,(a[1]+b[1]+e[1])/3].map(v=>v.toFixed(1)).join(' ')});
   return 'M'+P.join('L')+'Z';
 }
+let camTok=0;
+const camPoster=()=>state.screen==='poster';
 let stream=null,opening=null,facing='environment',shotImg=null;
 const liveTrack=()=>stream&&stream.getVideoTracks().find(t=>t.readyState==='live');
 function getStream(){
@@ -650,7 +696,7 @@ function getStream(){
   if(opening)return opening;
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return Promise.reject(new Error('nocam'));
   opening=navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:facing},width:{ideal:1920},height:{ideal:1080}}})
-    .then(s=>{stream=s;if(state.screen!=='shot')stopCam();return s})
+    .then(s=>{stream=s;if(state.screen!=='shot'&&state.screen!=='poster')stopCam();return s})
     .finally(()=>{opening=null});
   return opening;
 }
@@ -660,20 +706,27 @@ function camButtons(mode){
     ?'<button class="big green" data-act="camKeep">✅ כן, קאט!</button><button class="big" data-act="camRetake">🔁 עוד טייק</button>'
     :mode==='error'
     ?'<button class="big green" data-act="camRetry">לנסות שוב</button><button class="big" data-act="camSim">לצלם ציור במקום</button>'
-    :'<button class="cam-side" data-act="camFlip" aria-label="להחליף מצלמה">🔄</button><button class="shutter" id="camShutter" data-act="camShutter" aria-label="צלם" disabled>צלם</button><button class="cam-side" data-act="speak" aria-label="להשמיע">🔊</button>';
+    :'<button class="cam-side" data-act="camFlip" aria-label="להחליף מצלמה">🔄</button><button class="shutter" id="camShutter" data-act="camShutter" aria-label="צלם" disabled>צלם</button><button class="cam-side" data-act="speak" aria-label="להשמיע">🔊</button>'+(camPoster()?'<button class="cam-side" data-act="posterDraw" aria-label="פוסטר מצויר, בלי צילום">✕</button>':'');
 }
+const posterSay=()=>'מצטלמים עם ה'+state.story.who.n+'! משעינים את הטאבלט, לוחצים על הכפתור האדום, ורצים לעמוד ליד ה'+state.story.who.n+'.';
 function camText(review){
+  if(camPoster()){
+    const n=state.story.who.n;$('#camAni').textContent=state.story.who.e;$('#camTake').textContent='הפוסטר של הסרט';
+    $('#camSay').innerHTML=review?'<b>כולם בתמונה?</b>מחליטים ביחד, כל הצוות.':'<b>מצטלמים עם ה'+n+'!</b>משעינים את הטאבלט, לוחצים על הכפתור האדום, ורצים לעמוד ליד ה'+n+'.';
+    return;
+  }
   const m=SHOTS[state.shot],L=LENS[m.lens];
   $('#camAni').innerHTML=L.e;
   $('#camSay').innerHTML=review?`<b>${m.ask}</b>מחליטים ביחד, כל הצוות.`:`<b>${m.say}</b>${m.how}`;
   $('#camTake').innerHTML=`${L.e} ${L.size} · טייק ${state.take}`;
 }
 async function openCam(){
-  const v=$('#camVideo'),msg=$('#camMsg'),at=state.shot;
+  const v=$('#camVideo'),msg=$('#camMsg'),at=state.shot;camTok++;$('#camCount').hidden=true;
   const here=()=>!$('#cam').hidden&&state.shot===at&&!shotImg;
   shotImg=null;$('#cam').hidden=false;$('#camShot').hidden=true;$('#camRec').hidden=false;
   $('#camHero').hidden=true;$('#camGuide').innerHTML='';$('#camFlash').classList.remove('go');
-  heroLayer(SHOTS[at].lens).then(h=>{if(here()){const d='d="'+h.outline+'" fill="none" stroke-linecap="round" stroke-linejoin="round"';$('#camGuide').innerHTML='<path '+d+' stroke="#140C18" stroke-opacity=".45" stroke-width="5.5"/><path '+d+' stroke="#fff" stroke-width="3" stroke-dasharray="7 6.5"/>'}});
+  if(camPoster())heroLayer('poster').then(h=>{if(here()){const H=$('#camHero');H.src=h.url;H.hidden=false;H.classList.remove('pop');void H.offsetWidth;H.classList.add('pop')}});
+  else heroLayer(SHOTS[at].lens).then(h=>{if(here()){const d='d="'+h.outline+'" fill="none" stroke-linecap="round" stroke-linejoin="round"';$('#camGuide').innerHTML='<path '+d+' stroke="#140C18" stroke-opacity=".45" stroke-width="5.5"/><path '+d+' stroke="#fff" stroke-width="3" stroke-dasharray="7 6.5"/>'}});
   camText(false);camButtons('shoot');
   msg.hidden=false;msg.textContent='פותחים את המצלמה… אם מופיעה שאלה, לוחצים "אישור".';
   try{
@@ -903,18 +956,71 @@ function vShot(){
   return `<div class="cut">קאט! 👏</div>
   <div class="result"><img src="${state.shots[state.shot].img}" alt="השוט שצולם"></div>
   <div class="mission"><span class="em">${L.e}</span><div class="bubble">יופי! זה בדיוק שוט של ${L.n}. צילם/ה: ${kidFor('camera').e}</div></div>
+  <div class="qlabel center" style="margin:0">כרטיס חדש ל${kidFor('camera').n}!</div>${deck()}${last?'<p class="center lead" style="margin:0">הפרס נפתח אחרי הקרנת הבכורה</p>':''}
   <button class="big green" data-act="nextShot">${last?'לחדר העריכה ✂️':'לשוט הבא 👉 (התפקידים מתחלפים)'}</button>`;
 }
+/* the story in its order, one line per shot, with the animal that filmed it. A line turns green when its shot stands in its place */
+const inStory=()=>state.order.every((si,pos)=>si===pos);
+/* every child films one shot and earns its card. In a team of 5 the child who did not film earns the editing card */
+function cards(){
+  const a=SHOTS.map((s,i)=>({kid:kidFor('camera',i),by:LENS[s.lens].e,job:LENS[s.lens].size,got:!!state.shots[i]}));
+  if(state.team.length===5)a.push({kid:AVATARS[state.team.find((_,i)=>!SHOTS.some((s,n)=>kidFor('camera',n)===AVATARS[state.team[i]]))],by:'✂️',job:'עריכה',got:state.edited});
+  return a;
+}
+function deck(){
+  const c=cards(),all=state.edited&&c.every(x=>x.got); // the prize opens after the premiere
+  return '<div class="deck">'+c.map((x,i)=>x.got?'<div class="card'+(i===state.fresh?' new':'')+'"><span class="who">'+x.kid.e+'</span><span class="by">'+x.by+'</span>'+x.job+'</div>':'<div class="card empty" aria-label="מקום ריק">?</div>').join('')
+    +'<div class="card prize'+(all?' ready':'')+'"><span class="who">🎁</span>'+(all?'נפתח!':'הפרס')+'</div></div>';
+}
+const filmName=()=>'ה'+state.story.who.n+' '+state.story.where.n;
+function vPoster(){
+  if(!state.poster)return '<h2 class="center">מכינים את הפוסטר…</h2>';
+  return '<h2 class="center">הפוסטר של הסרט שלכם!</h2><div class="poster"><div class="pre">הצוות גאה להציג</div><h2>'+filmName()+'</h2><img src="'+state.poster.img+'" alt="הצוות עם ה'+state.story.who.n+'">'
+    +'<div class="cast">'+cards().map(x=>'<span>'+x.kid.e+'<small>'+x.job+'</small></span>').join('')+'</div><div class="lab">G.Z <i>a</i>LAB</div></div>'
+    +'<div class="row" style="justify-content:center">'+(state.sim?'':'<button class="big" data-act="posterAgain">📸 עוד תמונה</button>')+'<button class="big" data-act="again">▶ הסרט שוב</button><button class="big green" data-act="newFilm">סרט חדש</button></div>';
+}
+/* no camera: the hero with the animals the children chose, in the place of their story */
+async function drawPoster(){
+  const o=document.createElement('canvas');o.width=1200;o.height=800;const c=o.getContext('2d');
+  drawBackground(c,state.story.where.k,560);
+  if(state.sim)emoji(c,state.story.who.e,600,370,560);else c.drawImage((await heroLayer('group')).canvas,0,0);
+  const n=state.team.length,at=n===5?[[120,600],[330,690],[600,710],[870,690],[1080,600]]:[[130,600],[345,690],[855,690],[1070,600]];
+  state.team.forEach((k,i)=>emoji(c,AVATARS[k].e,at[i][0],at[i][1],n===5?190:210));
+  state.poster={img:o.toDataURL('image/jpeg',0.88)};
+}
+/* a countdown, so the child who pressed can run into the picture */
+async function posterShot(){
+  const tok=++camTok,N=$('#camCount'),on=()=>tok===camTok&&!$('#cam').hidden;
+  $('#camBtns').innerHTML='';
+  for(let n=7;n>0;n--){N.textContent=n;N.hidden=false;sfx.beep();await sleep(1000);if(!on())return}
+  N.hidden=true;
+  const hero=await heroLayer('poster');if(!on())return;
+  if(!$('#camVideo').videoWidth)return openCam();
+  const g=grabFrame(hero.canvas);shotImg=g.img;sfx.shutter();
+  const f=$('#camFlash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+  const i=$('#camShot');i.src=g.raw;i.hidden=false;$('#camRec').hidden=true;
+  await sleep(700);if(!on())return;
+  camText(true);camButtons('review');say('כולם בתמונה?');
+}
+function cheer(){
+  sfx.yay();setTimeout(()=>sfx.tune(),500);if(reduce)return;
+  const d=document.createElement('div');d.className='confetti';const col=['#E0402F','#1FA463','#FFF6EC','#0E1114','#4DB5F5'];
+  for(let i=0;i<46;i++)d.innerHTML+='<i style="left:'+Math.random()*100+'%;background:'+col[i%5]+';animation-delay:'+(Math.random()*1.4).toFixed(2)+'s"></i>';
+  document.body.appendChild(d);setTimeout(()=>d.remove(),5000);
+}
 function vEdit(){
-  return `<div><h2>חדר העריכה ✂️</h2><p class="lead">אוי! השוטים התערבבו. לחצו על תמונה ואז על תמונה אחרת כדי להחליף ביניהן.</p></div>
+  const s=state.story,pic=[s.where.e,s.what.e,state.feeling?state.feeling.e:'😮','⭐'];
+  return `<div><h2>חדר העריכה ✂️</h2><p class="lead">אוי! השוטים התערבבו. מסדרים אותם לפי הסיפור: לוחצים על תמונה, ואז על תמונה אחרת, והן מתחלפות.</p></div>
+  <div class="edit">
   <div class="slots">${state.order.map((si,pos)=>`<button class="slot${state.sel===pos?' sel':''}" data-act="slot" data-v="${pos}" aria-label="מקום ${pos+1}"><img src="${state.shots[si].img}" alt=""><span class="num">${pos+1}</span><span class="ani">${LENS[SHOTS[si].lens].e}</span></button>`).join('')}</div>
-  <div class="story-line"><span style="font-size:1.8rem">${state.order.map(i=>LENS[SHOTS[i].lens].e).join(" ← ")}</span></div>
-  <button class="big red" data-act="premiere">🍿 להקרנת הבכורה</button>`;
+  <div><div class="qlabel">הסיפור שצילמנו ${MI.on}</div><div class="tale">${SHOTS.map((m,i)=>{const ok=state.order[i]===i;return `<button data-act="tale" data-v="${i}"${ok?' class="on"':''}><span class="num">${i+1}</span><span class="pics">${LENS[m.lens].e} ${pic[i]}</span><span>${caption(i)}</span><span class="ok">${ok?'✓':''}</span></button>`}).join('')}</div></div>
+  </div>
+  <button class="big red" data-act="premiere">${inStory()?'הסרט מספר את הסיפור! 🍿 להקרנה':'🍿 להקרנת הבכורה'}</button>${state.edited?'<button class="big green" data-act="prize">🎁 הפוסטר של הסרט</button>':state.team.length===5?'<p class="center lead" style="margin:0">הכרטיס האחרון מחכה ל'+cards()[4].kid.n+' '+cards()[4].kid.e+', אחרי העריכה</p>':''}`;
 }
 
 function renderReel(){
   const r=$('#reel');
-  if(state.screen!=='shot'&&state.screen!=='edit'){r.hidden=true;return}
+  if(state.screen!=='shot'){r.hidden=true;return} // not in the edit room: it would show the right order
   r.hidden=false;
   r.innerHTML=SHOTS.map((s,i)=>{const got=state.shots[i];const now=state.screen==='shot'&&i===state.shot;
     return `<div class="frame${now?' now':''}">${got?`<img src="${got.img}" alt="">`:LENS[s.lens].e}${got?`<span class="badge">${LENS[s.lens].e}</span>`:''}</div>`}).join('');
@@ -929,8 +1035,9 @@ const NOTES={
   'shot-clap':['טקס הקלאפר','<p>זה מה שקורה בסט אמיתי, והילדים מתים על זה. הקלאפר מלמד <b>סדר ותשומת לב</b>: כולם שקטים, מוחאים, ורק אז מתחילים.</p><div class="real">אפשר גם להדפיס קלאפר מנייר לכל קבוצה.</div>'],
   'shot-action':['"אקשן!"','<p>לבמאי/ת יש רגע משלו: לבדוק שכולם מוכנים ולצעוק "אקשן!". זה מלמד אחריות והובלה, בלי צורך לקרוא או לכתוב.</p>'],
   'shot-shoot':['הצילום עצמו','<p><b>בגן:</b> החיה מבקשת שוט, והצלם/ת בוחר/ת את החיה הנכונה. אם טעו, החיה רומזת בעדינות.</p><p><b>בכיתה א׳:</b> הקו המקווקו הוא בצורת הגיבור. מכניסים לתוכו חבר או צעצוע, ואחרי הצילום הגיבור מופיע במקומו. אין כפתורי זום: הצלם/ת הולך/ת קרוב, רחוק או יורד/ת נמוך. אחר כך כל הצוות מסתכל ומחליט: קאט, או עוד טייק.</p><ul><li>'+LA.wide+' פיל: שוט רחב, רואים את כל המקום.</li><li>'+LA.medium+' חתול: שוט בינוני, מהבטן ומעלה.</li><li>'+LA.close+' עכבר: קלוז-אפ, רק הפנים.</li><li>'+LA.low+' צפרדע: מצלמים מלמטה, הגיבור נראה ענק.</li></ul><div class="real">אין מצלמה, או שלא אישרו אותה? אפשר לבחור "לצלם ציור במקום" ולהמשיך לשחק.</div>'],
-  'shot-done':['קאט!','<p>כל שוט מסתיים בחגיגה קטנה ובתמונה שנכנסת לפס הפילם למעלה. הילדים רואים את הסרט נבנה.</p>'],
-  edit:['שלב 4: חדר העריכה','<p>האפליקציה מערבבת את השוטים בכוונה. הילדים מסדרים אותם מחדש, וזה <b>שיעור העריכה הראשון</b> שלהם: הסדר משנה את הסיפור.</p><p>אין תשובה "נכונה". סדר אחר יוצר סרט אחר, וגם זה בסדר.</p>'],
+  'shot-done':['קאט!','<p>כל שוט מסתיים בחגיגה קטנה ובתמונה שנכנסת לפס הפילם למעלה. הילדים רואים את הסרט נבנה.</p><p>הילד שצילם מקבל <b>כרטיס</b>. בצוות של 5, הילד שלא צילם מקבל את כרטיס העריכה. אין נקודות ואין מנצחים: הפרס נפתח רק כשלכולם יש כרטיס.</p>'],
+  poster:['הפרס: הפוסטר','<p>בכיתה א׳ כל הצוות מצטלם ביחד, והגיבור עומד לידם. אחרי הלחיצה יש 7 שניות להיכנס לתמונה. אפשר גם להחליף למצלמה הקדמית.</p><p>בגן, או כשלא רוצים לצלם, מקבלים פוסטר מצויר עם החיות של הצוות.</p><div class="real">הפוסטר לא נשמר: כשסוגרים את האפליקציה או מתחילים סרט חדש, הוא נמחק.</div>'],
+  edit:['שלב 4: חדר העריכה','<p>האפליקציה מערבבת את השוטים בכוונה. הילדים מסדרים אותם מחדש, וזה <b>שיעור העריכה הראשון</b> שלהם: הסדר משנה את הסיפור.</p><p>מתחת לתמונות כתוב הסיפור שהם צילמו, עם החיה שצילמה כל חלק. לוחצים על שורה כדי לשמוע אותה. שורה נהיית ירוקה כשהתמונה שלה במקום.</p><p>לא חייבים: סדר אחר יוצר סרט אחר, ואפשר להקרין גם אותו.</p>'],
   premiere:['שלב 5: הקרנת בכורה','<p>וילון, ספירה לאחור של סרט ישן, מוזיקה, כתוביות. בכיתה מקרינים את כל הסרטים על המסך הגדול כמו פסטיבל.</p>']
 };
 function renderNotes(){
@@ -942,12 +1049,14 @@ function renderNotes(){
 }
 
 function render(){
-  const fn={home:vHome,team:vTeam,story:vStory,shot:vShot,edit:vEdit,news:vNews,install:vInstall,about:vAbout}[state.screen];
+  const fn={home:vHome,team:vTeam,story:vStory,shot:vShot,edit:vEdit,poster:vPoster,news:vNews,install:vInstall,about:vAbout}[state.screen];
   document.body.classList.toggle('home',state.screen==='home');renderTop();
   $('#screen').innerHTML=fn();
   renderReel();renderNotes();
   if(state.screen==='shot'&&state.step==='shoot'){if(state.sim)setupViewfinder();else openCam()}
   if(state.screen==='shot'&&state.step==='roles')spinWheel();
+  if(camPoster()&&!state.poster)openCam();
+  state.fresh=-1;
 }
 
 function spinWheel(){
@@ -975,7 +1084,7 @@ const ACT={
   home(){
     menuOpen=false;armed='';
     const from=PAGES.includes(state.screen)?state.from:state.screen;
-    if(from!=='home')state.back=from==='shot'||from==='edit'?from:null;
+    if(from!=='home')state.back=from==='shot'||from==='edit'||from==='poster'?from:null;
     stopCam();state.screen='home';render();window.scrollTo(0,0);
   },
   resume(){state.screen=state.back;state.back=null;render();window.scrollTo(0,0)},
@@ -998,15 +1107,16 @@ const ACT={
   avatar(v){const i=+v,t=state.team,k=t.indexOf(i);if(k>=0)t.splice(k,1);else if(t.length<5)t.push(i);sfx.tick();render()},
   pick(v){const [key,i]=v.split(':');const arr={who:WHO,where:WHERE,what:WHAT}[key];state.story[key]=arr[+i];sfx.tick();render()},
   randomStory(){const r=a=>a[Math.floor(Math.random()*a.length)];state.story={who:r(WHO),where:r(WHERE),what:r(WHAT)};sfx.yay();render()},
-  startShots(){state.screen='shot';state.shot=0;state.step='roles';state.shots=[];state.prop=null;state.feeling=null;state.lens='medium';state.take=1;state.sim=state.level==='gan';render();if(!state.sim)getStream().then(s=>{if($('#cam').hidden)s.getVideoTracks().forEach(t=>{t.enabled=false})}).catch(()=>{})},
+  startShots(){state.screen='shot';state.shot=0;state.step='roles';state.shots=[];state.prop=null;state.feeling=null;state.lens='medium';state.take=1;state.edited=false;state.poster=null;state.fresh=-1;state.sim=state.level==='gan';render();if(!state.sim)getStream().then(s=>{if($('#cam').hidden)s.getVideoTracks().forEach(t=>{t.enabled=false})}).catch(()=>{})},
   nextStep(){advance()},
   prop(v){state.prop=PROPS[+v];sfx.tick();setTimeout(advance,350);render()},
   feeling(v){state.feeling=FEELINGS[+v];sfx.tick();setTimeout(advance,350);render()},
   clap(v,b){b.classList.add('snap');sfx.clap();setTimeout(advance,650)},
   action(){const m=SHOTS[state.shot];sfx.beep();say('אקשן!');say(m.say+(state.sim?'':' '+m.how),true);advance()},
-  speak(){const m=SHOTS[state.shot];say(m.say+(state.sim?'':' '+m.how))},
+  speak(){if(camPoster())return say(posterSay());const m=SHOTS[state.shot];say(m.say+(state.sim?'':' '+m.how))},
   async camShutter(v,b){
     if(shotImg||b.disabled||!$('#camVideo').videoWidth)return;
+    if(camPoster())return posterShot();
     b.disabled=true;const hero=await heroLayer(SHOTS[state.shot].lens);
     const g=grabFrame(hero.canvas);shotImg=g.img;sfx.shutter();
     const f=$('#camFlash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
@@ -1017,11 +1127,14 @@ const ACT={
     await sleep(reduce?0:700);
     camText(true);camButtons('review');say(SHOTS[state.shot].ask);
   },
-  camKeep(){if(!shotImg)return;state.shots[state.shot]={img:shotImg};shotImg=null;closeCam();sfx.yay();state.step='done';render();window.scrollTo(0,0)},
+  camKeep(){if(!shotImg)return;if(camPoster()){state.poster={img:shotImg};shotImg=null;closeCam();stopCam();render();cheer();return}state.fresh=state.shot;state.shots[state.shot]={img:shotImg};shotImg=null;closeCam();sfx.yay();state.step='done';render();window.scrollTo(0,0)},
   camRetake(){state.take++;openCam()},
   camRetry(){openCam()},
   camFlip(){facing=facing==='user'?'environment':'user';stopCam();openCam()},
-  camSim(){state.sim=true;closeCam();render()},
+  async posterDraw(){camTok++;shotImg=null;closeCam();stopCam();await drawPoster();render();cheer()},
+  async prize(){closeTheater();if(!state.poster&&state.sim)await drawPoster();state.screen='poster';render();window.scrollTo(0,0);if(state.poster)cheer()},
+  posterAgain(){state.poster=null;render()},
+  camSim(){if(camPoster())return ACT.posterDraw();state.sim=true;closeCam();render()},
   lens(v){
     const wasLow=state.lens==='low';state.lens=v;sfx.tick();
     document.querySelectorAll('.lens').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
@@ -1041,7 +1154,7 @@ const ACT={
       return;
     }
     state.shots[state.shot]={img:capture()};
-    setTimeout(()=>{sfx.yay();state.step='done';render()},380);
+    setTimeout(()=>{sfx.yay();state.fresh=state.shot;state.step='done';render()},380);
   },
   nextShot(){
     state.take=1;
@@ -1056,13 +1169,14 @@ const ACT={
     const p=+v;
     if(state.sel===null){state.sel=p}
     else if(state.sel===p){state.sel=null}
-    else{const o=state.order;[o[state.sel],o[p]]=[o[p],o[state.sel]];state.sel=null;sfx.tick()}
+    else{const o=state.order;[o[state.sel],o[p]]=[o[p],o[state.sel]];state.sel=null;sfx.tick();if(inStory())sfx.yay()}
     render();
   },
-  premiere(){premiere()},
+  tale(v){say(caption(+v))},
+  premiere(){state.edited=true;premiere()},
   closeTheater(){closeTheater()},
   again(){premiere()},
-  newFilm(){closeTheater();state.shots=[];state.story={who:null,where:null,what:null};state.screen='story';render()},
+  newFilm(){closeTheater();state.shots=[];state.edited=false;state.poster=null;state.story={who:null,where:null,what:null};state.screen='story';render()},
   sound(){state.sound=!state.sound;renderTop();try{if(!state.sound)speechSynthesis.cancel()}catch(e){}},
   notes(){state.notes=!state.notes;closeMenu();renderNotes();if(state.notes)$('#notes').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
 };
@@ -1101,14 +1215,13 @@ async function premiere(){
   }
   if(tok!==showToken)return;
   sfx.yay();
-  const team=state.team.map(i=>AVATARS[i].e).join('');
-  st.innerHTML=`<div class="credits stack">
-    <h2>${state.story.who.e} הסרט של הצוות</h2>
-    <div class="team">${team}</div>
-    <p style="margin:0;opacity:.85">מי צילם כל שוט:</p>
-    <table><tbody>${SHOTS.map((s,i)=>`<tr><td>${LENS[s.lens].e}</td><td>${LENS[s.lens].size}</td><td style="font-family:var(--emoji);font-size:1.4rem">${kidFor('camera',i).e}</td></tr>`).join('')}</tbody></table>
+  st.innerHTML=`<div class="credits stack" style="width:100%">
+    <h2>${filmName()}</h2>
     <p style="margin:0;opacity:.85">כל אחד בצוות היה במאי, צלם ושחקן!</p>
-    <div class="row" style="justify-content:center"><button class="big" data-act="again">▶ שוב</button><button class="big green" data-act="newFilm">סרט חדש</button></div>
+    ${deck()}
+    <div class="marquee" style="font-size:1.6rem">אספתם את כל הכרטיסים!</div>
+    <button class="big red" data-act="prize">🎁 לפתוח את הפרס</button>
+    <div class="row" style="justify-content:center"><button class="chip-btn" style="color:var(--ink)" data-act="again">▶ הסרט שוב</button><button class="chip-btn" style="color:var(--ink)" data-act="newFilm">סרט חדש</button></div>
   </div>`;
 }
 function renderNotesPremiere(){const d=NOTES.premiere;$('#notes').innerHTML=`<div class="eyebrow">הסבר למבוגרים · לא מופיע לילדים</div><h3>${d[0]}</h3>${d[1]}`}
