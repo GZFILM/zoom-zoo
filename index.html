@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>זום-זו · ZOOM ZOO LAB</title>
 <meta name="description" content="מעבדת הקולנוע הקטנה: ארבע חיות מלמדות ילדים איך מצלמים סרט ביחד.">
-<meta name="theme-color" content="#DDEFFF">
+<meta name="theme-color" content="#F6B862">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icons/zoomzoo-icon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/zoomzoo-icon-48.png">
@@ -21,23 +21,23 @@
 <body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Varela+Round&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;700;800&display=swap">
 <style>
 /* Layout: one phone-sized app column (what the kids hold), with an "explanation for adults" panel beside it on wide screens and below it on phones */
 :root{
-  --sky:#DDEFFF;
-  --paper:#FFFFFF;
-  --ink:#1B2152;
-  --muted:#58608C;
-  --line:#BCD5EF;
-  --curtain:#D93848;
-  --sun:#FFC83D;
-  --sun-deep:#D9A21A;
+  --sky:#F3B05A;
+  --paper:#FFF9F1;
+  --ink:#0E1114;
+  --muted:#6B5A45;
+  --line:#EBD2AB;
+  --curtain:#E0402F;
+  --sun:#F0A94C;
+  --sun-deep:#B9741C;
   --leaf:#1FA463;
-  --amber:#FFB000;
-  --night:#140C18;
-  --display:"Secular One","Rubik","Arial Hebrew",system-ui,sans-serif;
-  --body:"Varela Round","Rubik","Arial Hebrew",system-ui,sans-serif;
+  --amber:#F0A94C;
+  --night:#0E1114;
+  --display:"Fredoka","Rubik","Arial Hebrew",system-ui,sans-serif;
+  --body:"Heebo","Rubik","Arial Hebrew",system-ui,sans-serif;
   --emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
   color-scheme:light;
 }
@@ -52,17 +52,113 @@ body{
 }
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
-h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;line-height:1.15}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance;line-height:1.15}
 
 .shell{display:grid;gap:20px;max-width:1060px;margin:0 auto;grid-template-columns:minmax(0,1fr)}
 @media (min-width:900px){.shell{grid-template-columns:minmax(0,520px) minmax(0,1fr);align-items:start}}
 
-.app{background:var(--paper);border-radius:28px;box-shadow:0 8px 0 var(--line);padding:16px;width:100%;max-width:520px;margin-inline:auto;min-width:0;display:flex;flex-direction:column;gap:14px}
+.app{background:var(--paper);border-radius:28px;box-shadow:0 8px 0 #C97F22;padding:16px;width:100%;max-width:520px;margin-inline:auto;min-width:0;display:flex;flex-direction:column;gap:14px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.brand{font-family:var(--display);font-size:1.2rem;display:flex;flex-direction:column;line-height:1.1}
-.brand small{font-family:var(--body);font-size:.75rem;color:var(--muted)}
-.tag{font-size:.7rem;background:var(--ink);color:var(--paper);border-radius:99px;padding:2px 10px;letter-spacing:.04em;align-self:flex-start;margin-top:4px}
-.top-btns{display:flex;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1}
+.brand img{width:44px;height:44px;border-radius:12px;display:block}
+.top{position:relative;z-index:31;flex-wrap:nowrap}
+.top-btns{display:flex;gap:8px;margin-inline-start:auto}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:48px;padding:8px 14px;border:0;border-radius:999px;background:var(--ink);color:#FFF6EC;font-weight:700}
+.tbtn.round{padding:0}
+.ico{width:24px;height:24px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.la{width:1.15em;height:1.15em;vertical-align:-.22em;display:inline-block}
+
+/* menu: same parts as the other G.Z aLAB apps */
+.menuveil{position:fixed;inset:0;z-index:30;background:rgba(14,17,20,.5);border:0;padding:0;cursor:default}
+.menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:31;width:min(340px,calc(100vw - 32px));max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow:auto;background:var(--paper);color:var(--ink);border-radius:20px;box-shadow:0 18px 50px rgba(14,17,20,.45);padding:8px;display:flex;flex-direction:column}
+.menu [role=menuitem]{display:flex;align-items:center;gap:14px;width:100%;flex:none;text-align:start;background:none;border:0;border-radius:14px;padding:8px 12px;min-height:54px}
+.menu [role=menuitem]:hover,.menu [role=menuitem]:focus-visible{background:#FFEBCB}
+.menu [role=menuitem]:focus-visible{outline-offset:-4px}
+.menu .ico{color:#B8690F}
+.menu b{display:block;font-weight:700;font-size:1.05rem;line-height:1.3}
+.menu small{display:block;font-size:.85rem;color:var(--muted);line-height:1.3}
+.menu .armed small{color:#B3261A;font-weight:700}
+.menufoot{border-top:1px solid var(--line);margin-top:4px;padding:8px 12px 4px;font-size:.8rem;color:var(--muted)}
+.toast{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 24px);background:var(--ink);color:#FFF6EC;border:2px solid var(--amber);border-radius:16px;padding:12px 20px;width:max-content;max-width:calc(100vw - 32px);text-align:center;font-weight:500}
+.newver{display:flex;align-items:center;gap:10px;background:#FFEBCB;color:var(--ink);border-radius:16px;padding:6px 14px 6px 8px;width:min(620px,100%)}
+.newver span{flex:1}
+.newver button{border:0;border-radius:99px;background:var(--ink);color:#FFF6EC;min-height:44px;min-width:44px;padding:4px 14px}
+
+/* news, install, about */
+.page h2{font-size:1.8rem}.page h3{font-size:1.25rem;margin-top:6px}
+.page p,.page ul{margin:0}.page ul{padding-inline-start:20px}.page li{margin-bottom:6px}
+.page .appicon{width:112px;height:112px;border-radius:26px;display:block;margin:0 auto}
+.rel{border-top:2px solid var(--line);padding-top:12px}.rel b{font-family:var(--display);font-size:1.15rem}.rel span{display:inline-block;color:var(--muted);margin-inline-start:8px}
+.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start;margin:0}
+.stepn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--amber);display:grid;place-items:center;font-family:var(--display);font-weight:700}
+
+/* opening: the app icon comes alive. Amber sky, the animals, and the dark band with the G.Z aLAB signature */
+body.home{padding:0}
+.home .shell{max-width:none;gap:0;grid-template-columns:minmax(0,1fr)}
+.home .app{max-width:none;padding:0;border-radius:0;box-shadow:none;background:none;gap:0;min-height:100vh;min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.home .top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 38px);left:max(40px,env(safe-area-inset-left,0px));right:max(40px,env(safe-area-inset-right,0px))}
+.home .brand,.home .app>.sig{display:none}
+.home .top-btns{width:100%;justify-content:space-between;flex-direction:row-reverse}
+.home .menu{inset-inline:0 auto}
+.home #screen{flex:1;gap:0}
+.home .notes{margin:16px}
+.gate{flex:1;display:flex;flex-direction:column}
+.sky{position:relative;flex:1;display:flex;flex-direction:column;min-width:0;background:linear-gradient(#F6B862,#E99A38);overflow:hidden}
+.finder{position:absolute;inset:16px;pointer-events:none;animation:focus .9s .1s cubic-bezier(.2,1.5,.4,1) both}
+.finder i{position:absolute;width:44px;height:44px;border:0 solid #FFF6EC}
+.finder i:nth-child(1){top:0;left:0;border-width:8px 0 0 8px;border-top-left-radius:14px}
+.finder i:nth-child(2){top:0;right:0;border-width:8px 8px 0 0;border-top-right-radius:14px}
+.finder i:nth-child(3){bottom:0;left:0;border-width:0 0 8px 8px;border-bottom-left-radius:14px}
+.finder i:nth-child(4){bottom:0;right:0;border-width:0 8px 8px 0;border-bottom-right-radius:14px}
+@keyframes focus{from{transform:scale(1.25);opacity:0}}
+.title{position:relative;text-align:center;padding:92px 24px 0}
+.title h1{font-size:clamp(5.2rem,min(27vw,24vh),13rem);line-height:.86;font-weight:700;white-space:nowrap}
+.title h1 span{display:inline-block;animation:zoom .65s calc(var(--n)*.09s + .15s) cubic-bezier(.2,1.5,.4,1) both}
+@keyframes zoom{from{transform:scale(3.2);opacity:0}}
+.title .en{display:block;direction:ltr;font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,3.6vw,2rem);letter-spacing:.2em;margin:10px -.2em 0 0}
+.scene{position:relative;flex:1 1 0;min-height:230px;width:100%;display:block;margin-top:12px}
+.scene.tall{display:none}
+.an{animation:rise .75s calc(var(--d)*.16s + .6s) cubic-bezier(.2,1.25,.4,1) both}
+.an>g{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.an1{--d:2}.an2{--d:0}.an3{--d:4}.an4{--d:1}.an5{--d:5}
+@keyframes rise{from{transform:translateY(900px)}}
+.an>.hop{animation:hop .55s ease-out}
+@keyframes hop{30%{transform:translateY(-46px)}60%{transform:translateY(0)}78%{transform:translateY(-14px)}}
+.recdot{animation:blink 1.2s steps(2) infinite}
+.band{background:var(--ink);color:#FFF6EC;padding:18px 20px calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.band h2{font-size:1.7rem}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(620px,100%)}
+.level{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;border-radius:24px;padding:12px 8px 14px;background:#FFF6EC;color:var(--ink);font-family:var(--display);font-weight:700;font-size:1.9rem;line-height:1.1;box-shadow:0 6px 0 #B9A58A;transition:transform .08s}
+.level.real{background:var(--amber);box-shadow:0 6px 0 #A96A17}
+.level:active{transform:translateY(5px);box-shadow:none}
+.level svg{width:92px;height:74px}
+.level small{font-family:var(--body);font-weight:500;font-size:1.05rem}
+.band .resume{width:min(620px,100%)}
+.band .fine{margin:0;opacity:.75}
+.band .sig{color:#FFF6EC;font-size:1.3rem;font-weight:700;padding:0}
+.band .sig .line{color:#FFF6EC;opacity:.6;font-weight:400}
+@media (orientation:portrait){.scene.wide{display:none}.scene.tall{display:block}}
+@media (orientation:landscape) and (min-height:521px){
+  .title{padding-top:34px}.title h1{font-size:clamp(5.2rem,22vh,12rem)}
+  .band{padding-top:14px;gap:10px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}
+  .band .levels{width:min(860px,100%)}.band .fine{display:none}
+  .level{flex-direction:row;justify-content:center;gap:4px 14px;padding:8px 14px}.level svg{width:70px;height:56px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .gate{flex-direction:row-reverse}.band{flex:0 0 40%;min-width:0;justify-content:center;gap:10px;padding-block:10px}.band h2{font-size:1.3rem}.band .fine{display:none}
+  .levels{gap:8px}.level{font-size:1.4rem;padding:8px 4px}.level svg{width:64px;height:50px}.level small{font-size:.85rem}
+  .home .top{left:40px;right:calc(40% + 40px)}.home #btnMenu{padding:0}.home #btnMenu span{display:none}
+  .title{padding-top:34px}.title h1{font-size:min(26vh,11vw)}.title .en{font-size:.85rem;margin-top:4px}.scene{min-height:0;margin-top:4px}
+}
+@media (max-width:430px){.level{font-size:1.6rem}}
+@media (orientation:portrait) and (max-height:700px){
+  .title{padding-top:88px}.title h1{font-size:4.6rem}.title .en{font-size:1rem;margin-top:4px}.scene{min-height:190px;margin-top:6px}
+  .band{padding-top:10px;gap:8px}.band h2{font-size:1.35rem}.band .fine{display:none}.level{padding:6px 4px 8px}.level svg{width:60px;height:46px}.level small{font-size:.95rem}
+}
+/* game screens: one centred column; wider on an upright tablet */
+body:not(.home) .shell:has(.notes[hidden]){grid-template-columns:minmax(0,1fr)}
+@media (orientation:portrait) and (min-width:700px){body:not(.home) .app{max-width:660px;padding:22px;gap:18px;font-size:1.1rem}}
 .chip-btn{border:2px solid var(--line);background:var(--paper);border-radius:99px;padding:6px 12px;font-size:.85rem}
 .chip-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
@@ -70,14 +166,14 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;l
 .reel{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--night);border-radius:12px;padding:10px 8px;position:relative}
 .reel::before,.reel::after{content:"";position:absolute;left:6px;right:6px;height:4px;background:repeating-linear-gradient(90deg,var(--paper) 0 6px,transparent 6px 14px);opacity:.6}
 .reel::before{top:3px}.reel::after{bottom:3px}
-.frame{aspect-ratio:3/2;border-radius:4px;background:#2B2233;display:grid;place-items:center;font-family:var(--emoji);font-size:1.3rem;overflow:hidden;position:relative;border:2px solid transparent}
+.frame{aspect-ratio:3/2;border-radius:4px;background:#23282E;display:grid;place-items:center;font-family:var(--emoji);font-size:1.3rem;overflow:hidden;position:relative;border:2px solid transparent}
 .frame img{width:100%;height:100%;object-fit:cover;display:block}
 .frame.now{border-color:var(--sun)}
 .frame .badge{position:absolute;bottom:1px;left:3px;font-size:.8rem}
 
 /* generic pieces */
 .lead{color:var(--muted);margin:4px 0 0}
-.big{font-family:var(--display);font-size:1.35rem;border:none;border-radius:18px;padding:14px 22px;background:var(--sun);color:var(--ink);box-shadow:0 5px 0 var(--sun-deep);transition:transform .08s}
+.big{font-family:var(--display);font-weight:600;font-size:1.35rem;border:none;border-radius:18px;padding:14px 22px;background:var(--sun);color:var(--ink);box-shadow:0 5px 0 var(--sun-deep);transition:transform .08s}
 .big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sun-deep)}
 .big[disabled]{opacity:.4;cursor:not-allowed}
 .big.red{background:var(--curtain);color:var(--paper);box-shadow:0 5px 0 #9E2230}
@@ -90,43 +186,36 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;l
 .tile{border:3px solid var(--line);background:var(--paper);border-radius:18px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.85rem}
 .tile .em{font-family:var(--emoji);font-size:2.1rem;line-height:1.2}
 .tile.on{border-color:var(--leaf);background:#E3F7EC}
-.qlabel{font-family:var(--display);font-size:1.15rem;margin-bottom:6px}
+.qlabel{font-family:var(--display);font-weight:600;font-size:1.15rem;margin-bottom:6px}
 
-.hero{background:linear-gradient(160deg,var(--night),#3A1F3A);color:var(--paper);border-radius:22px;padding:22px 18px;display:flex;flex-direction:column;gap:14px}
-.hero h1{font-size:2rem}
-.hero p{margin:0;opacity:.85}
-.zoo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.zoo div{background:rgba(255,255,255,.08);border-radius:14px;padding:8px 2px;text-align:center;font-size:.8rem}
-.zoo .em{font-family:var(--emoji);font-size:2rem;display:block}
-
-.story-line{background:#FFF4CF;border-radius:14px;padding:10px 14px;font-family:var(--display);font-size:1.1rem}
+.story-line{font-weight:600;background:#FFEBCB;border-radius:14px;padding:10px 14px;font-family:var(--display);font-size:1.1rem}
 
 /* roles */
 .roles{display:flex;flex-direction:column;gap:8px}
 .role{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:8px 12px}
 .role .re{font-family:var(--emoji);font-size:1.7rem}
-.role b{font-family:var(--display);font-weight:400;font-size:1.05rem;display:block}
+.role b{font-family:var(--display);font-weight:600;font-size:1.05rem;display:block}
 .role small{color:var(--muted)}
-.kid{font-family:var(--emoji);font-size:2rem;background:#EEF5FF;border-radius:50%;width:56px;height:56px;display:grid;place-items:center}
+.kid{font-family:var(--emoji);font-size:2rem;background:#FFEBCB;border-radius:50%;width:56px;height:56px;display:grid;place-items:center}
 
 .turn{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);border-radius:18px;padding:10px 14px}
 .turn .kid{background:var(--paper)}
-.turn b{font-family:var(--display);font-weight:400;font-size:1.2rem;display:block}
+.turn b{font-family:var(--display);font-weight:600;font-size:1.2rem;display:block}
 .turn small{opacity:.8}
 
 .shot-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .shot-head h2{font-size:1.4rem}
-.pill{background:#EEF5FF;border-radius:99px;padding:3px 12px;font-size:.85rem;white-space:nowrap}
+.pill{background:#FFEBCB;border-radius:99px;padding:3px 12px;font-size:.85rem;white-space:nowrap}
 
 .mission{display:flex;gap:10px;align-items:center}
 .mission .em{font-family:var(--emoji);font-size:3rem;line-height:1}
-.bubble{background:#FFF4CF;border-radius:16px;padding:10px 14px;position:relative;flex:1;min-width:0;font-size:1.05rem}
+.bubble{background:#FFEBCB;border-radius:16px;padding:10px 14px;position:relative;flex:1;min-width:0;font-size:1.05rem}
 .speak{border:none;background:transparent;font-family:var(--emoji);font-size:1.4rem;padding:4px}
 
 /* viewfinder */
 .vf{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:3/2;max-width:100%}
 .vf canvas{width:100%;height:100%;display:block}
-.vf svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vf>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .vf .rec{position:absolute;top:8px;right:10px;color:#fff;font-size:.8rem;display:flex;gap:5px;align-items:center;text-shadow:0 1px 2px #000}
 .vf .rec::before{content:"";width:9px;height:9px;border-radius:50%;background:#FF3B3B;animation:blink 1s steps(2) infinite}
 .vf .lenslabel{position:absolute;bottom:8px;left:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:99px;padding:2px 10px;font-size:.85rem}
@@ -141,7 +230,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;l
 .lens{border:3px solid var(--line);background:var(--paper);border-radius:16px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;font-size:.78rem;line-height:1.2}
 .lens .em{font-family:var(--emoji);font-size:1.9rem;line-height:1.25}
 .lens small{color:var(--muted);font-size:.7rem}
-.lens.on{border-color:var(--ink);background:#EEF5FF}
+.lens.on{border-color:var(--ink);background:#FFEBCB}
 .wiggle{animation:wiggle .5s ease-in-out 2}
 @keyframes wiggle{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
 
@@ -149,18 +238,13 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;l
 .shutter:active{transform:scale(.94)}
 .hint{min-height:1.5em;text-align:center;color:var(--curtain);font-weight:bold}
 
-.levels{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.level{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 8px;font-size:1.6rem;line-height:1.2}
-.level .em{font-family:var(--emoji);font-size:3.2rem;line-height:1.2}
-.level small{font-family:var(--body);font-size:1rem}
-
 /* real camera, full screen */
 .cam{position:fixed;inset:0;z-index:40;background:var(--night);color:#fff;display:grid;gap:12px;justify-items:center;align-content:center;grid-template-columns:minmax(0,1fr);
   padding:calc(env(safe-area-inset-top,0px) + 12px) max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(12px,env(safe-area-inset-left,0px))}
 .cam-top{display:flex;align-items:center;gap:10px;width:100%;max-width:760px}
 .cam-top .em{font-family:var(--emoji);font-size:2.8rem;line-height:1}
 .cam-top .bubble{color:var(--ink)}
-.cam-top .bubble b{display:block;font-family:var(--display);font-weight:400;font-size:1.15rem;line-height:1.25}
+.cam-top .bubble b{display:block;font-family:var(--display);font-weight:600;font-size:1.15rem;line-height:1.25}
 .cam-view{width:min(100%,calc((100vh - 270px)*1.5));width:min(100%,calc((100dvh - 270px)*1.5))}
 .cam-view video,.cam-view>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cam-view video.mirror{transform:scaleX(-1)}
@@ -190,7 +274,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;l
 .action-btn{width:170px;height:170px;border-radius:50%;margin:8px auto;display:grid;place-items:center;font-size:2rem}
 
 .result img{width:100%;border-radius:16px;display:block;border:4px solid var(--ink)}
-.cut{font-family:var(--display);font-size:2.4rem;color:var(--curtain);text-align:center;line-height:1}
+.cut{font-weight:700;font-family:var(--display);font-size:2.4rem;color:var(--curtain);text-align:center;line-height:1}
 
 /* edit */
 .slots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -201,13 +285,13 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;l
 .slot.sel{border-color:var(--curtain);transform:scale(.96)}
 
 /* notes panel */
-.notes{border:2px dashed #8FB3D9;border-radius:22px;padding:18px;background:rgba(255,255,255,.5);min-width:0}
+.notes{border-radius:22px;padding:18px;background:rgba(255,249,241,.85);min-width:0}
 .notes h3{font-size:1.15rem;margin-bottom:8px}
 .notes .eyebrow{font-size:.75rem;letter-spacing:.06em;color:var(--muted)}
 .notes p{margin:0 0 10px;max-width:62ch}
 .notes ul{margin:0 0 10px;padding-inline-start:20px}
 .notes li{margin-bottom:4px}
-.notes .real{background:#FFF4CF;border-radius:12px;padding:10px 12px;font-size:.92rem}
+.notes .real{background:#FFEBCB;border-radius:12px;padding:10px 12px;font-size:.92rem}
 
 .sig{direction:ltr;text-align:center;font-family:var(--display);font-size:1rem;letter-spacing:.04em;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:0;padding-top:4px}
 .sig .a{color:var(--amber)}
@@ -220,8 +304,8 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;l
 .theater.open .curtain.l{transform:translateX(-96%)}
 .theater.open .curtain.r{transform:translateX(96%)}
 .stage{position:relative;z-index:1;width:min(760px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
-.marquee{font-family:var(--display);font-size:2.2rem;color:var(--sun)}
-.leader{width:min(60vw,260px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;background:#E8E1D0;color:#222;font-family:var(--display);font-size:7rem;border:8px solid #fff}
+.marquee{font-weight:700;font-family:var(--display);font-size:2.2rem;color:var(--sun)}
+.leader{font-weight:700;width:min(60vw,260px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;background:#E8E1D0;color:#222;font-family:var(--display);font-size:7rem;border:8px solid #fff}
 .leader::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(0,0,0,.28) var(--a),transparent 0);animation:sweep .9s linear}
 .leader span{position:relative}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
@@ -230,7 +314,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;l
 .slide .pic{overflow:hidden;border-radius:10px;border:6px solid #fff;aspect-ratio:3/2}
 .slide img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 2.8s ease-out forwards}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
-.slide figcaption{font-family:var(--display);font-size:1.6rem;margin-top:10px}
+.slide figcaption{font-weight:600;font-family:var(--display);font-size:1.6rem;margin-top:10px}
 .credits h2{color:var(--sun);font-size:2rem}
 .credits .team{font-family:var(--emoji);font-size:2.6rem;letter-spacing:.1em}
 .credits table{margin:0 auto;border-collapse:collapse}
@@ -239,25 +323,21 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;l
 .x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:max(12px,env(safe-area-inset-left,0px));z-index:5;background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:99px;padding:6px 14px}
 
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
 }
 </style>
 
 <div class="shell" dir="rtl">
   <main class="app">
-    <header class="top">
-      <div class="brand">זום-זו 🐘<small><span dir="ltr">ZOOM ZOO LAB</span> · מעבדת הקולנוע הקטנה</small><span class="tag">סקיצה · אב-טיפוס</span></div>
-      <div class="top-btns">
-        <button class="chip-btn" id="btnSound" data-act="sound" aria-pressed="true">🔊 קול</button>
-        <button class="chip-btn" id="btnNotes" data-act="notes" aria-pressed="true">הסבר למבוגרים</button>
-      </div>
-    </header>
+    <header class="top" id="top"></header>
     <div class="reel" id="reel" hidden></div>
     <section id="screen" class="stack" aria-live="polite"></section>
-    <footer class="sig"><span>G.Z <span class="a">a</span>LAB</span><span class="line">APPS BY GAL ZIV MOTION LAB · v2</span></footer>
+    <footer class="sig"><span>G.Z <span class="a">a</span>LAB</span><span class="line">APPS BY GAL ZIV MOTION LAB · <span class="ver"></span></span></footer>
   </main>
   <aside class="notes" id="notes"></aside>
 </div>
+
+<div id="toast" class="toast" role="status" hidden></div>
 
 <div id="theater" class="theater" dir="rtl" hidden>
   <div class="curtain l"></div><div class="curtain r"></div>
@@ -281,6 +361,15 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;l
 
 <script>
 (function(){
+/* ---------- version: shown in the menu and at the bottom. With every update: raise it, add to CHANGES, and raise CACHE in sw.js ---------- */
+var APP_VERSION='3';
+var APP_DATE='03.12.2026';
+var APP_URL='https://gzfilm.github.io/zoom-zoo/';
+var CHANGES=[
+  {v:'3',d:'03.12.2026',items:['מסך פתיחה חדש: הקוף מצלם את החבורה. אפשר גם ללחוץ על החיות','תפריט חדש: התקנה במסך הבית, שיתוף, רענון, בדיקת עדכונים ועוד','הפיל, החתול, העכבר והצפרדע מצוירים מחדש','יצאתם הביתה באמצע סרט? אפשר להמשיך אותו']},
+  {v:'2',d:'03.12.2026',items:['כיתה א׳: מצלמים במצלמה אמיתית, עם קו מקווקו בצורת הגיבור','גן: מצלמים סצנה מצוירת, בלי מצלמה','אריה הצטרף לגיבורים']},
+  {v:'1',d:'03.12.2026',items:['זום-זו בכתובת משלה, עם אייקון משלה. עובדת גם בלי אינטרנט, אחרי פתיחה ראשונה']}
+];
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -292,11 +381,17 @@ const WHAT=[{e:'🔍',n:'מחפש משהו שאבד'},{e:'💎',n:'מוצא או
 const PROPS=[{e:'💎',n:'אוצר'},{e:'🎩',n:'כובע קסמים'},{e:'🎈',n:'בלון'},{e:'🍪',n:'עוגייה'}];
 const FEELINGS=[{k:'wow',e:'😮',n:'מופתע'},{k:'laugh',e:'😂',n:'צוחק'},{k:'sad',e:'😢',n:'עצוב'},{k:'angry',e:'😠',n:'כועס'}];
 
+const LA={
+ "wide": "<svg class=\"la\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#F0A94C\"/><ellipse cx=\"22\" cy=\"46\" rx=\"17\" ry=\"22\" fill=\"#0E1114\"/><ellipse cx=\"78\" cy=\"46\" rx=\"17\" ry=\"22\" fill=\"#0E1114\"/><ellipse cx=\"22\" cy=\"47\" rx=\"9.5\" ry=\"14\" fill=\"#FCDDB0\"/><ellipse cx=\"78\" cy=\"47\" rx=\"9.5\" ry=\"14\" fill=\"#FCDDB0\"/><path d=\"M27 46Q27 17 50 17T73 46V72Q72 90 50 90T27 72Z\" fill=\"#0E1114\"/><circle cx=\"40\" cy=\"42\" r=\"4.6\" fill=\"#FFF6EC\"/><circle cx=\"60\" cy=\"42\" r=\"4.6\" fill=\"#FFF6EC\"/><path d=\"M43 53V68Q43 82 57 82H62Q68 82 68 77T62 72H59Q57 72 57 69V53\" fill=\"none\" stroke=\"#F0A94C\" stroke-width=\"3.4\" stroke-linecap=\"round\"/></svg>",
+ "medium": "<svg class=\"la\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#F9D9A4\"/><path d=\"M19 50L20 17Q21 13 25 15L44 27H56L75 15Q79 13 80 17L81 50Z\" fill=\"#D9711C\"/><path d=\"M26 35L27 24 37 30ZM74 35L73 24 63 30Z\" fill=\"#FCDDB0\"/><path d=\"M50 24Q84 24 84 55T50 86 16 55 50 24Z\" fill=\"#D9711C\"/><path d=\"M50 24V36M40 25L42 34M60 25L58 34\" stroke=\"#0E1114\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"50\" cy=\"67\" rx=\"20\" ry=\"15\" fill=\"#FFF6EC\"/><circle cx=\"35\" cy=\"50\" r=\"6.5\" fill=\"#0E1114\"/><circle cx=\"37.275\" cy=\"47.725\" r=\"2.21\" fill=\"#FFF6EC\"/><circle cx=\"65\" cy=\"50\" r=\"6.5\" fill=\"#0E1114\"/><circle cx=\"67.275\" cy=\"47.725\" r=\"2.21\" fill=\"#FFF6EC\"/><path d=\"M45 59H55L50 65Z\" fill=\"#0E1114\" stroke=\"#0E1114\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M39 69Q45 75 50 68Q55 75 61 69\" fill=\"none\" stroke=\"#0E1114\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><path d=\"M24 64L7 61M24 70L9 74M76 64L93 61M76 70L91 74\" stroke=\"#0E1114\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></svg>",
+ "close": "<svg class=\"la\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#F0A94C\"/><circle cx=\"24\" cy=\"30\" r=\"20\" fill=\"#FFF6EC\"/><circle cx=\"76\" cy=\"30\" r=\"20\" fill=\"#FFF6EC\"/><circle cx=\"24\" cy=\"30\" r=\"11\" fill=\"#F6B862\"/><circle cx=\"76\" cy=\"30\" r=\"11\" fill=\"#F6B862\"/><circle cx=\"50\" cy=\"57\" r=\"32\" fill=\"#FFF6EC\"/><circle cx=\"38\" cy=\"51\" r=\"6\" fill=\"#0E1114\"/><circle cx=\"40.1\" cy=\"48.9\" r=\"2.04\" fill=\"#FFF6EC\"/><circle cx=\"62\" cy=\"51\" r=\"6\" fill=\"#0E1114\"/><circle cx=\"64.1\" cy=\"48.9\" r=\"2.04\" fill=\"#FFF6EC\"/><circle cx=\"50\" cy=\"64\" r=\"6\" fill=\"#E0402F\"/><path d=\"M39 73Q50 82 61 73\" fill=\"none\" stroke=\"#0E1114\" stroke-width=\"3.6\" stroke-linecap=\"round\"/></svg>",
+ "low": "<svg class=\"la\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#F9D9A4\"/><circle cx=\"31\" cy=\"31\" r=\"17\" fill=\"#2F9E5B\"/><circle cx=\"69\" cy=\"31\" r=\"17\" fill=\"#2F9E5B\"/><ellipse cx=\"50\" cy=\"58\" rx=\"39\" ry=\"29\" fill=\"#2F9E5B\"/><circle cx=\"31\" cy=\"30\" r=\"11.5\" fill=\"#FFF6EC\"/><circle cx=\"69\" cy=\"30\" r=\"11.5\" fill=\"#FFF6EC\"/><circle cx=\"31\" cy=\"28\" r=\"6.5\" fill=\"#0E1114\"/><circle cx=\"33.275\" cy=\"25.725\" r=\"2.21\" fill=\"#FFF6EC\"/><circle cx=\"69\" cy=\"28\" r=\"6.5\" fill=\"#0E1114\"/><circle cx=\"71.275\" cy=\"25.725\" r=\"2.21\" fill=\"#FFF6EC\"/><circle cx=\"45\" cy=\"50\" r=\"2\" fill=\"#0E1114\"/><circle cx=\"55\" cy=\"50\" r=\"2\" fill=\"#0E1114\"/><path d=\"M24 60Q50 82 76 60\" fill=\"none\" stroke=\"#0E1114\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"
+};
 const LENS={
-  wide:{e:'🐘',n:'פיל',size:'שוט רחב'},
-  medium:{e:'🐱',n:'חתול',size:'שוט בינוני'},
-  close:{e:'🐭',n:'עכבר',size:'קלוז-אפ'},
-  low:{e:'🐸',n:'צפרדע',size:'מלמטה'}
+  wide:{e:LA.wide,n:'פיל',size:'שוט רחב'},
+  medium:{e:LA.medium,n:'חתול',size:'שוט בינוני'},
+  close:{e:LA.close,n:'עכבר',size:'קלוז-אפ'},
+  low:{e:LA.low,n:'צפרדע',size:'מלמטה'}
 };
 const LENS_ORDER=['wide','medium','close','low'];
 const SHOTS=[
@@ -315,7 +410,7 @@ const ROLE={
   clapper:{e:'🎬',n:'קלאפר',job:'מוחא/ת בקלאפר'}
 };
 
-const state={screen:'home',team:[],story:{who:null,where:null,what:null},shot:0,step:'roles',lens:'medium',shots:[],order:[],prop:null,feeling:null,sel:null,sound:true,notes:true,level:'gan',sim:true,take:1};
+const state={screen:'home',team:[],story:{who:null,where:null,what:null},shot:0,step:'roles',lens:'medium',shots:[],order:[],prop:null,feeling:null,sel:null,sound:true,notes:false,level:'gan',back:null,from:'home',sim:true,take:1};
 
 function roleList(){return state.team.length>=5?['director','camera','actor','props','clapper']:['director','camera','actor','props'];}
 function kidFor(role,s){
@@ -569,9 +664,9 @@ function camButtons(mode){
 }
 function camText(review){
   const m=SHOTS[state.shot],L=LENS[m.lens];
-  $('#camAni').textContent=L.e;
+  $('#camAni').innerHTML=L.e;
   $('#camSay').innerHTML=review?`<b>${m.ask}</b>מחליטים ביחד, כל הצוות.`:`<b>${m.say}</b>${m.how}`;
-  $('#camTake').textContent=`${L.e} ${L.size} · טייק ${state.take}`;
+  $('#camTake').innerHTML=`${L.e} ${L.size} · טייק ${state.take}`;
 }
 async function openCam(){
   const v=$('#camVideo'),msg=$('#camMsg'),at=state.shot;
@@ -619,19 +714,112 @@ document.addEventListener('visibilitychange',()=>{
 /* ---------- views ---------- */
 function tile(act,v,em,label,on){return `<button class="tile${on?' on':''}" data-act="${act}" data-v="${v}" aria-pressed="${on?'true':'false'}"><span class="em">${em}</span>${label}</button>`}
 
+/* the opening scene: the monkey films the group from the app icon (drawings from icon/concepts/zz-final.js) */
+const GROUP="<g class=\"an an1\"><g data-act=\"poke\" data-v=\"0\"><path d=\"M646 600 L628 330 H722 L728 600Z\" fill=\"#FCDDB0\"/><g fill=\"#C8761F\"><ellipse cx=\"664\" cy=\"452\" rx=\"20\" ry=\"26\"/><ellipse cx=\"710\" cy=\"408\" rx=\"15\" ry=\"20\"/><ellipse cx=\"648\" cy=\"388\" rx=\"12\" ry=\"16\"/></g><path d=\"M634 228 Q560 192 548 226 Q566 272 634 262Z M716 228 Q790 192 802 226 Q784 272 716 262Z\" fill=\"#FCDDB0\"/><path d=\"M646 190 V136 M704 190 V136\" stroke=\"#0E1114\" stroke-width=\"18\" stroke-linecap=\"round\"/><circle cx=\"646\" cy=\"128\" r=\"17\" fill=\"#0E1114\"/><circle cx=\"704\" cy=\"128\" r=\"17\" fill=\"#0E1114\"/><path d=\"M610 230 Q612 168 675 168 Q738 168 740 230 L728 330 Q720 384 675 384 Q630 384 622 330Z\" fill=\"#FCDDB0\"/><ellipse cx=\"675\" cy=\"336\" rx=\"60\" ry=\"46\" fill=\"#FFF6EC\"/><circle cx=\"656\" cy=\"322\" r=\"7\" fill=\"#0E1114\"/><circle cx=\"694\" cy=\"322\" r=\"7\" fill=\"#0E1114\"/><path d=\"M648 346 Q675 368 702 346\" fill=\"none\" stroke=\"#0E1114\" stroke-width=\"10\" stroke-linecap=\"round\"/><circle cx=\"640\" cy=\"242\" r=\"17\" fill=\"#0E1114\"/><circle cx=\"710\" cy=\"242\" r=\"17\" fill=\"#0E1114\"/><circle cx=\"645\" cy=\"236\" r=\"5\" fill=\"#FFF6EC\"/><circle cx=\"715\" cy=\"236\" r=\"5\" fill=\"#FFF6EC\"/><rect x=\"646\" y=\"590\" width=\"82\" height=\"300\" fill=\"#FCDDB0\"/></g></g><g class=\"an an2\"><g data-act=\"poke\" data-v=\"1\"><g transform=\"translate(-524 -116) scale(1.2)\"><path d=\"M584 900 Q584 700 724 700 Q864 700 864 900Z\" fill=\"#0E1114\"/><ellipse cx=\"590\" cy=\"560\" rx=\"78\" ry=\"96\" fill=\"#0E1114\"/><ellipse cx=\"858\" cy=\"560\" rx=\"78\" ry=\"96\" fill=\"#0E1114\"/><ellipse cx=\"590\" cy=\"564\" rx=\"46\" ry=\"64\" fill=\"#FCDDB0\"/><ellipse cx=\"858\" cy=\"564\" rx=\"46\" ry=\"64\" fill=\"#FCDDB0\"/><path d=\"M616 560 Q620 430 724 430 Q828 430 832 560 V900 H616Z\" fill=\"#0E1114\"/><circle cx=\"680\" cy=\"540\" r=\"15\" fill=\"#FFF6EC\"/><circle cx=\"768\" cy=\"540\" r=\"15\" fill=\"#FFF6EC\"/><path d=\"M690 586 V652 Q690 722 752 722 H788 Q810 722 810 701 Q810 680 788 680 H772 Q756 680 756 664 V586\" fill=\"none\" stroke=\"#F0A94C\" stroke-width=\"11\" stroke-linecap=\"round\"/></g></g></g><g class=\"an an3\"><g data-act=\"poke\" data-v=\"2\"><g transform=\"translate(-638 -560) scale(1.15)\"><circle cx=\"822\" cy=\"740\" r=\"28\" fill=\"#FFF6EC\"/><circle cx=\"900\" cy=\"740\" r=\"28\" fill=\"#FFF6EC\"/><circle cx=\"861\" cy=\"790\" r=\"52\" fill=\"#FFF6EC\"/><circle cx=\"844\" cy=\"784\" r=\"8\" fill=\"#0E1114\"/><circle cx=\"878\" cy=\"784\" r=\"8\" fill=\"#0E1114\"/><circle cx=\"861\" cy=\"808\" r=\"9\" fill=\"#E0402F\"/><circle cx=\"820\" cy=\"736\" r=\"14\" fill=\"#F0A94C\"/><circle cx=\"902\" cy=\"736\" r=\"14\" fill=\"#F0A94C\"/><path d=\"M842 822 Q861 836 880 822\" fill=\"none\" stroke=\"#0E1114\" stroke-width=\"7\" stroke-linecap=\"round\"/></g></g></g><g class=\"an an4\"><g data-act=\"poke\" data-v=\"3\"><g transform=\"translate(-6 34)\"><g transform=\"translate(742 640) scale(1.12)\"><rect x=\"-78\" y=\"70\" width=\"156\" height=\"240\" fill=\"#FFF6EC\"/><path d=\"M-78 168 L-24 190 L-78 206Z M78 168 L24 190 L78 206Z\" fill=\"#0E1114\"/><g stroke=\"#0E1114\" stroke-width=\"14\" stroke-linejoin=\"round\"><path d=\"M-64 -112 Q-124 -150 -108 -208 Q-54 -190 -34 -128Z M64 -112 Q124 -150 108 -208 Q54 -190 34 -128Z\" fill=\"#FFF6EC\"/></g><path d=\"M-34 -110 V-176 Q-18 -206 0 -182 Q18 -206 34 -176 V-110Z\" fill=\"#0E1114\"/><path d=\"M-100 -80 Q-96 -128 0 -134 Q96 -128 100 -80 Q90 30 72 100 H-72 Q-90 30 -100 -80Z\" fill=\"#FFF6EC\"/><path d=\"M-20 -134 H20 L0 -50Z M-100 -92 L-50 -84 L-99 -62Z M100 -92 L50 -84 L99 -62Z M-92 -8 L-36 8 L-84 24Z M92 -8 L36 8 L84 24Z\" fill=\"#0E1114\"/><circle cx=\"-50\" cy=\"-38\" r=\"19\" fill=\"#0E1114\"/><circle cx=\"50\" cy=\"-38\" r=\"19\" fill=\"#0E1114\"/><circle cx=\"-44\" cy=\"-45\" r=\"6\" fill=\"#FFF6EC\"/><circle cx=\"56\" cy=\"-45\" r=\"6\" fill=\"#FFF6EC\"/><ellipse cx=\"0\" cy=\"88\" rx=\"88\" ry=\"58\" fill=\"#0E1114\"/><circle cx=\"-30\" cy=\"72\" r=\"9\" fill=\"#FFF6EC\"/><circle cx=\"30\" cy=\"72\" r=\"9\" fill=\"#FFF6EC\"/><path d=\"M-38 102 Q0 128 38 102\" fill=\"none\" stroke=\"#FFF6EC\" stroke-width=\"11\" stroke-linecap=\"round\"/></g></g></g></g>";
+const MONKEY="<g class=\"an an5\"><g data-act=\"poke\" data-v=\"4\"><rect x=\"160\" y=\"540\" width=\"300\" height=\"480\" rx=\"140\" fill=\"#0E1114\"/><circle cx=\"118\" cy=\"392\" r=\"78\" fill=\"#0E1114\"/><circle cx=\"118\" cy=\"392\" r=\"42\" fill=\"#FCDDB0\"/><circle cx=\"494\" cy=\"392\" r=\"78\" fill=\"#0E1114\"/><circle cx=\"494\" cy=\"392\" r=\"42\" fill=\"#FCDDB0\"/><circle cx=\"306\" cy=\"380\" r=\"196\" fill=\"#0E1114\"/><path d=\"M306 168 Q286 120 320 92 M318 176 Q330 130 366 124\" fill=\"none\" stroke=\"#0E1114\" stroke-width=\"22\" stroke-linecap=\"round\"/><circle cx=\"244\" cy=\"362\" r=\"84\" fill=\"#FCDDB0\"/><circle cx=\"368\" cy=\"362\" r=\"84\" fill=\"#FCDDB0\"/><ellipse cx=\"306\" cy=\"462\" rx=\"132\" ry=\"94\" fill=\"#FCDDB0\"/><circle cx=\"374\" cy=\"362\" r=\"28\" fill=\"#0E1114\"/><circle cx=\"384\" cy=\"352\" r=\"9\" fill=\"#FFF6EC\"/><path d=\"M208 372 Q240 340 274 372\" fill=\"none\" stroke=\"#0E1114\" stroke-width=\"18\" stroke-linecap=\"round\"/><circle cx=\"290\" cy=\"432\" r=\"8\" fill=\"#0E1114\"/><circle cx=\"322\" cy=\"432\" r=\"8\" fill=\"#0E1114\"/><path d=\"M236 476 Q306 548 376 476\" fill=\"none\" stroke=\"#0E1114\" stroke-width=\"18\" stroke-linecap=\"round\"/><circle cx=\"640\" cy=\"392\" r=\"92\" fill=\"#FFF6EC\" stroke=\"#0E1114\" stroke-width=\"22\" stroke-linejoin=\"round\"/><circle cx=\"640\" cy=\"346\" r=\"18.400000000000002\" fill=\"#0E1114\" transform=\"rotate(0 640 392)\"/><circle cx=\"640\" cy=\"346\" r=\"18.400000000000002\" fill=\"#0E1114\" transform=\"rotate(120 640 392)\"/><circle cx=\"640\" cy=\"346\" r=\"18.400000000000002\" fill=\"#0E1114\" transform=\"rotate(240 640 392)\"/><circle cx=\"640\" cy=\"392\" r=\"9.200000000000001\" fill=\"#0E1114\"/><circle cx=\"812\" cy=\"412\" r=\"74\" fill=\"#FFF6EC\" stroke=\"#0E1114\" stroke-width=\"22\" stroke-linejoin=\"round\"/><circle cx=\"812\" cy=\"375\" r=\"14.8\" fill=\"#0E1114\" transform=\"rotate(0 812 412)\"/><circle cx=\"812\" cy=\"375\" r=\"14.8\" fill=\"#0E1114\" transform=\"rotate(120 812 412)\"/><circle cx=\"812\" cy=\"375\" r=\"14.8\" fill=\"#0E1114\" transform=\"rotate(240 812 412)\"/><circle cx=\"812\" cy=\"412\" r=\"7.4\" fill=\"#0E1114\"/><path d=\"M874 560 L962 510 V686 L874 640Z\" fill=\"#FFF6EC\" stroke=\"#0E1114\" stroke-width=\"22\" stroke-linejoin=\"round\"/><rect x=\"560\" y=\"490\" width=\"316\" height=\"206\" rx=\"28\" fill=\"#FFF6EC\" stroke=\"#0E1114\" stroke-width=\"22\" stroke-linejoin=\"round\"/><circle class=\"recdot\" cx=\"806\" cy=\"556\" r=\"20\" fill=\"#E0402F\"/><path d=\"M380 660 Q480 800 640 728\" fill=\"none\" stroke=\"#0E1114\" stroke-width=\"76\" stroke-linecap=\"round\"/><g fill=\"#FCDDB0\" stroke=\"#0E1114\" stroke-width=\"14\"><rect x=\"622\" y=\"626\" width=\"46\" height=\"112\" rx=\"23\"/><rect x=\"664\" y=\"622\" width=\"46\" height=\"116\" rx=\"23\"/><rect x=\"706\" y=\"630\" width=\"46\" height=\"106\" rx=\"23\"/></g></g></g>";
 function vHome(){
-  return `<div class="hero">
-    <h1>בואו נעשה סרט!</h1>
-    <p>ארבע חיות מלמדות איך מצלמים. כל חיה היא סוג אחר של שוט.</p>
-    <div class="zoo">${LENS_ORDER.map(k=>`<div><span class="em">${LENS[k].e}</span>${LENS[k].n}<br><small>${LENS[k].size}</small></div>`).join('')}</div>
+  const title=[...'זום-זו'].map((c,i)=>'<span style="--n:'+i+'">'+c+'</span>').join('');
+  return `<div class="gate"><div class="sky">
+    <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="title"><h1 aria-label="זום-זו">${title}</h1><span class="en">ZOOM ZOO LAB</span></div>
+    <svg class="scene wide" viewBox="0 96 1640 776" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g transform="translate(730 0)">${GROUP}</g><g transform="translate(0 106) scale(.8)">${MONKEY}</g></svg>
+    <svg class="scene tall" viewBox="0 0 1000 1150" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g transform="translate(90 -100)">${GROUP}</g><path d="M-900 760Q300 600 1000 690T1900 700V1400H-900Z" fill="#D9862A"/><g transform="translate(30 522) scale(.66)">${MONKEY}</g></svg>
   </div>
-  <div class="qlabel center" style="margin:0">מי משחק היום?</div>
-  <div class="levels">
-    <button class="big level" data-act="level" data-v="gan"><span class="em">🎨</span>גן<small>מצלמים ציור</small></button>
-    <button class="big green level" data-act="level" data-v="alef"><span class="em">📷</span>כיתה א׳<small>מצלמים באמת</small></button>
-  </div>
-  <p class="center lead" style="margin:0">4–5 ילדים · טאבלט אחד · סרט אחד</p>`;
+  <div class="band">
+    ${newVer?'<div class="newver" role="status"><span>האפליקציה עודכנה לגרסה '+APP_VERSION+'</span><button data-act="page" data-v="news">מה חדש?</button><button data-act="seen" aria-label="סגירה">✕</button></div>':''}
+    ${state.back?'<button class="big green resume" data-act="resume">להמשיך את הסרט שהתחלנו</button>':''}
+    <h2>מי עושה היום סרט?</h2>
+    <div class="levels">
+      <button class="level" data-act="level" data-v="gan"><svg viewBox="0 0 124 100" aria-hidden="true"><rect x="10" y="10" width="88" height="80" rx="10" fill="#FCDDB0" stroke="#0E1114" stroke-width="7"/><circle cx="34" cy="34" r="9" fill="#E0402F"/><path d="M14 86L42 52 60 70 74 56 94 78V86Z" fill="#2F9E5B"/><g transform="rotate(38 92 48)"><rect x="83" y="2" width="18" height="60" rx="5" fill="#F0A94C" stroke="#0E1114" stroke-width="6"/><path d="M83 62H101L92 84Z" fill="#FFF6EC" stroke="#0E1114" stroke-width="6" stroke-linejoin="round"/></g></svg><span>גן</span><small>מצלמים ציור</small></button>
+      <button class="level real" data-act="level" data-v="alef"><svg viewBox="0 0 124 100" aria-hidden="true"><g fill="#FFF6EC" stroke="#0E1114" stroke-width="7" stroke-linejoin="round"><circle cx="34" cy="26" r="21"/><circle cx="76" cy="31" r="16"/><path d="M90 66L117 50V92L90 76Z"/><rect x="13" y="46" width="80" height="46" rx="9"/></g><circle cx="34" cy="26" r="5" fill="#0E1114"/><circle cx="76" cy="31" r="4" fill="#0E1114"/><circle cx="76" cy="60" r="6" fill="#E0402F"/></svg><span>כיתה א׳</span><small>מצלמים באמת</small></button>
+    </div>
+    <p class="fine">4–5 ילדים, טאבלט אחד, סרט אחד</p>
+    <div class="sig"><span>G.Z <span class="a">a</span>LAB</span><span class="line">APPS BY GAL ZIV MOTION LAB · v${APP_VERSION}</span></div>
+  </div></div>`;
 }
+
+/* ---------- menu, install, share, updates (same parts as the other G.Z aLAB apps) ---------- */
+let menuOpen=false,armed='',newVer=false,installPrompt=null,toastT=0;
+try{const seen=localStorage.getItem('zoomzoo-seenver');if(seen&&seen!==APP_VERSION)newVer=true;if(!seen)localStorage.setItem('zoomzoo-seenver',APP_VERSION)}catch(e){}
+function seenNow(){newVer=false;try{localStorage.setItem('zoomzoo-seenver',APP_VERSION)}catch(e){}}
+const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const IS_ANDROID=/Android/i.test(navigator.userAgent);
+const IOS_SAFARI=IS_IOS&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
+function isInstalled(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
+window.addEventListener('appinstalled',()=>{installPrompt=null;toast('זום-זו הותקנה! מעכשיו פותחים מהאייקון.')});
+function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},3500)}
+const ico=d=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
+const MI={
+  menu:ico('<path d="M4 7h16M4 12h16M4 17h16"/>'),
+  home:ico('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
+  install:ico('<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/>'),
+  share:ico('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>'),
+  refresh:ico('<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>'),
+  update:ico('<path d="M12 3v12M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/>'),
+  news:ico('<path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/>'),
+  adults:ico('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20q0-6 6.5-6t6.5 6"/><circle cx="17.5" cy="11" r="2.5"/><path d="M17.5 16q4 0 4 4"/>'),
+  about:ico('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),
+  on:ico('<path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M15.5 9q2 3 0 6M18.5 6.5q4 5.5 0 11"/>'),
+  off:ico('<path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>')
+};
+const PAGES=['news','install','about'];
+const inFilm=()=>state.shots.some(Boolean);
+function menuPanel(){
+  const it=(act,v,ic,label,sub)=>'<button role="menuitem" data-act="'+act+'" data-v="'+v+'"'+(armed===act?' class="armed"':'')+'>'+ic+'<span><b>'+label+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span></button>';
+  return '<button class="menuveil" data-act="menu" aria-label="סגירת התפריט" tabindex="-1"></button><nav class="menu" id="mainmenu" role="menu" aria-label="תפריט">'
+    +it('home','',MI.home,'בית',state.screen!=='home'&&inFilm()?'אפשר לחזור ולהמשיך את הסרט':'מסך הפתיחה')
+    +(isInstalled()?'':it('install','',MI.install,'התקנה במסך הבית','עם האייקון של זום-זו'))
+    +it('share','',MI.share,'שיתוף','שליחת הקישור להורים ולחברים')
+    +it('refresh','',MI.refresh,'רענון',armed==='refresh'?'הסרט שצילמתם יימחק. לוחצים שוב כדי לרענן':'אם משהו נתקע')
+    +it('update','',MI.update,'בדיקת עדכונים','גרסה '+APP_VERSION)
+    +it('page','news',MI.news,'מה חדש','')
+    +it('notes','',MI.adults,'הסבר למבוגרים',state.notes?'מוצג עכשיו. לוחצים כדי להסתיר':'מה לומדים בכל שלב')
+    +it('page','about',MI.about,'אודות ופרטיות','')
+    +'<div class="menufoot">עדכון אחרון: '+APP_DATE+' · גרסה '+APP_VERSION+'</div></nav>';
+}
+function renderTop(){
+  $('#top').innerHTML='<div class="brand"><img src="icons/zoomzoo-icon-192.png" alt="">זום-זו</div><div class="top-btns">'
+    +'<button class="tbtn round" id="btnSound" data-act="sound" aria-pressed="'+state.sound+'" aria-label="קול">'+(state.sound?MI.on:MI.off)+'</button>'
+    +'<button class="tbtn" id="btnMenu" data-act="menu" aria-label="תפריט" aria-expanded="'+menuOpen+'" aria-controls="mainmenu">'+MI.menu+'<span>תפריט</span></button></div>'+(menuOpen?menuPanel():'');
+}
+function closeMenu(){menuOpen=false;armed='';renderTop()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen){closeMenu();$('#btnMenu').focus()}});
+const backBtn='<button class="big" data-act="pageBack">חזרה</button>';
+function vNews(){
+  return '<div class="page stack"><h2>מה חדש בזום-זו</h2><p class="lead">האפליקציה מתעדכנת לבד בכל פתיחה עם אינטרנט. אין צורך להתקין מחדש.</p>'
+    +CHANGES.map(c=>'<div class="rel"><b>גרסה '+c.v+'</b><span>'+c.d+'</span><ul>'+c.items.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('')+backBtn+'</div>';
+}
+const SHARE_ICON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F7FD8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-5px" aria-label="כפתור השיתוף"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+function vInstall(){
+  const steps=IS_IOS&&!IOS_SAFARI?['פותחים את הקישור הזה ב-<b>Safari</b> (המצפן הכחול). משם מוסיפים למסך הבית.','לוחצים על כפתור השיתוף '+SHARE_ICON+'.','בוחרים <b>"הוסף למסך הבית"</b>, ואז <b>"הוסף"</b>.']
+    :IS_IOS?['לוחצים על כפתור השיתוף '+SHARE_ICON+'. באייפון הוא בתחתית המסך, ובאייפד למעלה ליד שורת הכתובת.','גוללים מעט למטה ובוחרים <b>"הוסף למסך הבית"</b>.','השם "זום-זו" כבר כתוב. לוחצים <b>"הוסף"</b>.']
+    :IS_ANDROID?['לוחצים על <b>שלוש הנקודות ⋮</b> למעלה בדפדפן Chrome.','בוחרים <b>"הוספה למסך הבית"</b> או <b>"התקנת האפליקציה"</b>.','אם יש בחירה, לוחצים <b>"התקנה"</b> ולא "יצירת קיצור דרך". רק ככה מקבלים את האייקון של זום-זו.']
+    :['פותחים את הכתובת בטאבלט או בטלפון:<br><b dir="ltr">'+APP_URL.replace('https://','')+'</b>','<b>אייפון ואייפד:</b> ב-Safari, כפתור השיתוף, ואז "הוסף למסך הבית".','<b>אנדרואיד:</b> ב-Chrome, שלוש הנקודות, ואז "התקנת האפליקציה".'];
+  return '<div class="page stack"><img class="appicon" src="icons/zoomzoo-icon-192.png" alt="האייקון של זום-זו"><h2 class="center">זום-זו במסך הבית</h2><p class="lead center">ככה המשחק נפתח כמו אפליקציה: על כל המסך, וגם בלי אינטרנט.</p><ol class="steps">'
+    +steps.map((s,i)=>'<li><span class="stepn">'+(i+1)+'</span><span>'+s+'</span></li>').join('')+'</ol>'+backBtn+'</div>';
+}
+function vAbout(){
+  return '<div class="page stack"><h2>אודות זום-זו</h2><p>מעבדת הקולנוע הקטנה, לגן ולכיתה א׳. צוות של 4–5 ילדים עושה סרט ביחד: בוחרים סיפור, מתחלפים בתפקידים, מצלמים ארבעה שוטים, עורכים ומקרינים.</p>'
+    +'<p>ארבע חיות מלמדות איך מצלמים:</p><ul style="list-style:none;padding:0">'+LENS_ORDER.map(k=>'<li><span style="font-size:1.9rem">'+LENS[k].e+'</span> <b>'+LENS[k].n+':</b> '+LENS[k].size+'</li>').join('')+'</ul>'
+    +'<h3>פרטיות</h3><ul><li><b>התמונות נשארות במכשיר.</b> הן לא נשלחות לשום מקום, ונמחקות כשסוגרים את האפליקציה.</li><li>אין שמות של ילדים, אין הרשמה ואין פרסומות.</li><li>המצלמה פועלת רק בכיתה א׳, ורק אחרי אישור.</li></ul>'
+    +'<p class="lead">גרסה '+APP_VERSION+' · '+APP_DATE+'</p><p class="lead" dir="ltr" style="text-align:right">© 2026 G.Z aLAB</p>'+backBtn+'</div>';
+}
+function checkUpdate(){
+  if(!navigator.onLine){toast('אין חיבור לאינטרנט. נסו שוב כשיש וויי-פיי.');return}
+  toast('בודקים עדכונים…');
+  fetch('index.html?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{
+    const m=t.match(/var APP_VERSION='([^']+)'/);
+    if(!m)throw new Error('noversion');
+    if(m[1]===APP_VERSION){toast('יש לכם את הגרסה העדכנית ('+APP_VERSION+') ✓');return}
+    if(inFilm()){toast('יש גרסה חדשה ('+m[1]+'). מסיימים את הסרט, ואז לוחצים על רענון.');return}
+    toast('נמצאה גרסה '+m[1]+'. מעדכנים…');
+    const done=()=>setTimeout(()=>location.reload(),900);
+    try{navigator.serviceWorker.getRegistration().then(g=>g&&g.update()).then(done,done)}catch(e){done()}
+  }).catch(()=>toast('לא הצלחתי לבדוק. נסו שוב בעוד רגע.'));
+}
+
+
 function vTeam(){
   const n=state.team.length,ok=n>=4&&n<=5;
   return `<div><h2>מי בצוות?</h2><p class="lead">כל ילד לוחץ על חיה אחת. בלי שמות.</p></div>
@@ -720,7 +908,7 @@ function vShot(){
 function vEdit(){
   return `<div><h2>חדר העריכה ✂️</h2><p class="lead">אוי! השוטים התערבבו. לחצו על תמונה ואז על תמונה אחרת כדי להחליף ביניהן.</p></div>
   <div class="slots">${state.order.map((si,pos)=>`<button class="slot${state.sel===pos?' sel':''}" data-act="slot" data-v="${pos}" aria-label="מקום ${pos+1}"><img src="${state.shots[si].img}" alt=""><span class="num">${pos+1}</span><span class="ani">${LENS[SHOTS[si].lens].e}</span></button>`).join('')}</div>
-  <div class="story-line">${state.order.map(i=>LENS[SHOTS[i].lens].e).join(' ← ')}</div>
+  <div class="story-line"><span style="font-size:1.8rem">${state.order.map(i=>LENS[SHOTS[i].lens].e).join(" ← ")}</span></div>
   <button class="big red" data-act="premiere">🍿 להקרנת הבכורה</button>`;
 }
 
@@ -733,14 +921,14 @@ function renderReel(){
 }
 
 const NOTES={
-  home:['ברוכים הבאים לסקיצה','<p>זה אב-טיפוס לחיץ שמראה את <b>הזרימה</b> של מצב הקבוצה, מההתחלה ועד הקרנת הבכורה. אפשר לעבור עליו לבד ולשחק את כל התפקידים.</p><p>ארבע החיות הן "שפת הצילום" של האפליקציה: ילד בן 6 לא זוכר "קלוז-אפ", אבל זוכר שהעכבר רוצה להיות ממש קרוב.</p><ul><li><b>גן:</b> מצלמים סצנה מצוירת, ולומדים איזו חיה היא איזה שוט. בלי מצלמה.</li><li><b>כיתה א׳:</b> מצלמים במצלמה של הטאבלט, וזזים בעצמם קרוב, רחוק ונמוך.</li></ul><div class="real"><b>המצלמה בכיתה א׳:</b> בפעם הראשונה הדפדפן יבקש אישור למצלמה. התמונות לא נשלחות לשום מקום ולא נשמרות: כשסוגרים את האפליקציה הן נמחקות.</div>'],
+  home:['איך זה עובד','<p>צוות של 4–5 ילדים עושה סרט קצר ביחד, מהסיפור ועד הקרנת הבכורה. כדאי לעבור פעם אחת לבד לפני שמשחקים עם הילדים.</p><p>ארבע החיות הן "שפת הצילום" של האפליקציה: ילד בן 6 לא זוכר "קלוז-אפ", אבל זוכר שהעכבר רוצה להיות ממש קרוב.</p><ul><li><b>גן:</b> מצלמים סצנה מצוירת, ולומדים איזו חיה היא איזה שוט. בלי מצלמה.</li><li><b>כיתה א׳:</b> מצלמים במצלמה של הטאבלט, וזזים בעצמם קרוב, רחוק ונמוך.</li></ul><div class="real"><b>המצלמה בכיתה א׳:</b> בפעם הראשונה הדפדפן יבקש אישור למצלמה. התמונות לא נשלחות לשום מקום ולא נשמרות: כשסוגרים את האפליקציה הן נמחקות.</div>'],
   team:['שלב 1: הרכבת צוות','<p>כל ילד בוחר חיה. <b>אין שמות ואין תמונות של הילדים</b>, וזה חוסך בעיות פרטיות בבית ספר.</p><ul><li>5 ילדים: 5 תפקידים (במאי, צלם, שחקן, תפאורה, קלאפר).</li><li>4 ילדים: התפאורה והקלאפר מתאחדים לתפקיד אחד.</li></ul>'],
-  story:['שלב 2: קלפי סיפור','<p>במקום לכתוב תסריט, בוחרים 3 קלפים: מי, איפה, ומה קורה. זה כל מה שילד בכיתה א\' צריך כדי שיהיה סיפור.</p><p>כפתור ההגרלה עוזר לקבוצות שמתווכחות יותר מדי. 🙂</p><div class="real">באפליקציה האמיתית הקלפים יכולים להיות גם קלפים מודפסים על השולחן.</div>'],
+  story:['שלב 2: קלפי סיפור','<p>במקום לכתוב תסריט, בוחרים 3 קלפים: מי, איפה, ומה קורה. זה כל מה שילד בכיתה א\' צריך כדי שיהיה סיפור.</p><p>כפתור ההגרלה עוזר לקבוצות שמתווכחות יותר מדי. 🙂</p><div class="real">אפשר להשתמש גם בקלפים מודפסים על השולחן.</div>'],
   'shot-roles':['שלב 3: הגלגל מחלק תפקידים','<p>לפני כל שוט התפקידים זזים צעד אחד. אחרי 4 שוטים <b>כל ילד היה צלם, במאי, שחקן ותפאורה</b>.</p><p>האפליקציה מחליטה, לא הילדים ולא המורה, וככה כמעט אין ריב על מי מחזיק את הטלפון.</p>'],
   'shot-setup':['תפקיד לפני הצילום','<p>גם מי שלא מצלם עושה משהו אמיתי: התפאורה בוחרת חפץ (שוט 2), והשחקן/ית בוחר/ת רגש ועושה את הפרצוף (שוט 3).</p><p>ילדים ביישנים יכולים לבחור להיות מאחורי המצלמה, ועדיין להיות חלק.</p>'],
   'shot-clap':['טקס הקלאפר','<p>זה מה שקורה בסט אמיתי, והילדים מתים על זה. הקלאפר מלמד <b>סדר ותשומת לב</b>: כולם שקטים, מוחאים, ורק אז מתחילים.</p><div class="real">אפשר גם להדפיס קלאפר מנייר לכל קבוצה.</div>'],
   'shot-action':['"אקשן!"','<p>לבמאי/ת יש רגע משלו: לבדוק שכולם מוכנים ולצעוק "אקשן!". זה מלמד אחריות והובלה, בלי צורך לקרוא או לכתוב.</p>'],
-  'shot-shoot':['הצילום עצמו','<p><b>בגן:</b> החיה מבקשת שוט, והצלם/ת בוחר/ת את החיה הנכונה. אם טעו, החיה רומזת בעדינות.</p><p><b>בכיתה א׳:</b> הקו המקווקו הוא בצורת הגיבור. מכניסים לתוכו חבר או צעצוע, ואחרי הצילום הגיבור מופיע במקומו. אין כפתורי זום: הצלם/ת הולך/ת קרוב, רחוק או יורד/ת נמוך. אחר כך כל הצוות מסתכל ומחליט: קאט, או עוד טייק.</p><ul><li>🐘 פיל: שוט רחב, רואים את כל המקום.</li><li>🐱 חתול: שוט בינוני, מהבטן ומעלה.</li><li>🐭 עכבר: קלוז-אפ, רק הפנים.</li><li>🐸 צפרדע: מצלמים מלמטה, הגיבור נראה ענק.</li></ul><div class="real">אין מצלמה, או שלא אישרו אותה? אפשר לבחור "לצלם ציור במקום" ולהמשיך לשחק.</div>'],
+  'shot-shoot':['הצילום עצמו','<p><b>בגן:</b> החיה מבקשת שוט, והצלם/ת בוחר/ת את החיה הנכונה. אם טעו, החיה רומזת בעדינות.</p><p><b>בכיתה א׳:</b> הקו המקווקו הוא בצורת הגיבור. מכניסים לתוכו חבר או צעצוע, ואחרי הצילום הגיבור מופיע במקומו. אין כפתורי זום: הצלם/ת הולך/ת קרוב, רחוק או יורד/ת נמוך. אחר כך כל הצוות מסתכל ומחליט: קאט, או עוד טייק.</p><ul><li>'+LA.wide+' פיל: שוט רחב, רואים את כל המקום.</li><li>'+LA.medium+' חתול: שוט בינוני, מהבטן ומעלה.</li><li>'+LA.close+' עכבר: קלוז-אפ, רק הפנים.</li><li>'+LA.low+' צפרדע: מצלמים מלמטה, הגיבור נראה ענק.</li></ul><div class="real">אין מצלמה, או שלא אישרו אותה? אפשר לבחור "לצלם ציור במקום" ולהמשיך לשחק.</div>'],
   'shot-done':['קאט!','<p>כל שוט מסתיים בחגיגה קטנה ובתמונה שנכנסת לפס הפילם למעלה. הילדים רואים את הסרט נבנה.</p>'],
   edit:['שלב 4: חדר העריכה','<p>האפליקציה מערבבת את השוטים בכוונה. הילדים מסדרים אותם מחדש, וזה <b>שיעור העריכה הראשון</b> שלהם: הסדר משנה את הסיפור.</p><p>אין תשובה "נכונה". סדר אחר יוצר סרט אחר, וגם זה בסדר.</p>'],
   premiere:['שלב 5: הקרנת בכורה','<p>וילון, ספירה לאחור של סרט ישן, מוזיקה, כתוביות. בכיתה מקרינים את כל הסרטים על המסך הגדול כמו פסטיבל.</p>']
@@ -754,7 +942,8 @@ function renderNotes(){
 }
 
 function render(){
-  const fn={home:vHome,team:vTeam,story:vStory,shot:vShot,edit:vEdit}[state.screen];
+  const fn={home:vHome,team:vTeam,story:vStory,shot:vShot,edit:vEdit,news:vNews,install:vInstall,about:vAbout}[state.screen];
+  document.body.classList.toggle('home',state.screen==='home');renderTop();
   $('#screen').innerHTML=fn();
   renderReel();renderNotes();
   if(state.screen==='shot'&&state.step==='shoot'){if(state.sim)setupViewfinder();else openCam()}
@@ -777,12 +966,35 @@ function spinWheel(){
 
 /* ---------- actions ---------- */
 function stepsFor(s){return (s===1||s===2)?['roles','setup','clap','action','shoot','done']:['roles','clap','action','shoot','done']}
-function advance(){const st=stepsFor(state.shot);state.step=st[st.indexOf(state.step)+1];render();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+function advance(){if(state.screen!=='shot')return;const st=stepsFor(state.shot);state.step=st[st.indexOf(state.step)+1];render();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
 function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 
 const ACT={
   go(v){state.screen=v;render()},
-  level(v){state.level=v;state.sim=v==='gan';state.screen='team';sfx.tick();render()},
+  menu(){armed='';menuOpen=!menuOpen;renderTop();(menuOpen?$('#mainmenu [role=menuitem]'):$('#btnMenu')).focus()},
+  home(){
+    menuOpen=false;armed='';
+    const from=PAGES.includes(state.screen)?state.from:state.screen;
+    if(from!=='home')state.back=from==='shot'||from==='edit'?from:null;
+    stopCam();state.screen='home';render();window.scrollTo(0,0);
+  },
+  resume(){state.screen=state.back;state.back=null;render();window.scrollTo(0,0)},
+  page(v){menuOpen=false;if(v==='news')seenNow();if(!PAGES.includes(state.screen))state.from=state.screen;state.screen=v;render();window.scrollTo(0,0)},
+  pageBack(){state.screen=state.from;render();window.scrollTo(0,0)},
+  seen(){seenNow();render()},
+  install(){
+    if(!installPrompt)return ACT.page('install');
+    const p=installPrompt;installPrompt=null;closeMenu();p.prompt();
+  },
+  share(){
+    closeMenu();const url=APP_URL+'?s='+APP_VERSION;
+    if(navigator.share){navigator.share({title:'זום-זו',text:'זום-זו: ילדים עושים סרט ביחד, וארבע חיות מלמדות אותם איך מצלמים.',url}).catch(()=>{});return}
+    try{navigator.clipboard.writeText(url).then(()=>toast('הקישור הועתק. אפשר להדביק אותו בוואטסאפ או במייל.'),()=>toast(url))}catch(e){toast(url)}
+  },
+  refresh(){if(inFilm()&&armed!=='refresh'){armed='refresh';renderTop();return}location.reload()},
+  update(){closeMenu();checkUpdate()},
+  poke(v,b){b.classList.remove('hop');void b.getBoundingClientRect();b.classList.add('hop');[[392,523],[130,98],[1046,1318],[330,440],[587,784]][v].forEach((f,i)=>tone(f,i*.12,.22,.12))},
+  level(v){state.back=null;state.shots=[];state.level=v;state.sim=v==='gan';state.screen='team';sfx.tick();render()},
   avatar(v){const i=+v,t=state.team,k=t.indexOf(i);if(k>=0)t.splice(k,1);else if(t.length<5)t.push(i);sfx.tick();render()},
   pick(v){const [key,i]=v.split(':');const arr={who:WHO,where:WHERE,what:WHAT}[key];state.story[key]=arr[+i];sfx.tick();render()},
   randomStory(){const r=a=>a[Math.floor(Math.random()*a.length)];state.story={who:r(WHO),where:r(WHERE),what:r(WHAT)};sfx.yay();render()},
@@ -813,7 +1025,7 @@ const ACT={
   lens(v){
     const wasLow=state.lens==='low';state.lens=v;sfx.tick();
     document.querySelectorAll('.lens').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-    $('#lensLabel').textContent=LENS[v].e+' '+LENS[v].size;
+    $('#lensLabel').innerHTML=LENS[v].e+' '+LENS[v].size;
     if(wasLow!==(v==='low')){const el=$('#vf');el.classList.remove('whip');void el.offsetWidth;el.classList.add('whip')}
     $('#hint').textContent='';
   },
@@ -823,7 +1035,7 @@ const ACT={
     sfx.shutter();
     if(state.lens!==m.lens){
       const want=LENS[m.lens],got=LENS[state.lens];
-      $('#hint').textContent=`${want.e} "זה צילום של ${got.n}… אני ה${want.n}! נסו את הכפתור שלי"`;
+      $('#hint').innerHTML=`${want.e} "זה צילום של ${got.n}… אני ה${want.n}! נסו את הכפתור שלי"`;
       sfx.oops();
       const b=$('#lens-'+m.lens);b.classList.remove('wiggle');void b.offsetWidth;b.classList.add('wiggle');
       return;
@@ -850,9 +1062,9 @@ const ACT={
   premiere(){premiere()},
   closeTheater(){closeTheater()},
   again(){premiere()},
-  newFilm(){closeTheater();state.story={who:null,where:null,what:null};state.screen='story';render()},
-  sound(){state.sound=!state.sound;const b=$('#btnSound');b.setAttribute('aria-pressed',state.sound);b.textContent=state.sound?'🔊 קול':'🔇 שקט';try{if(!state.sound)speechSynthesis.cancel()}catch(e){}},
-  notes(){state.notes=!state.notes;$('#btnNotes').setAttribute('aria-pressed',state.notes);renderNotes()}
+  newFilm(){closeTheater();state.shots=[];state.story={who:null,where:null,what:null};state.screen='story';render()},
+  sound(){state.sound=!state.sound;renderTop();try{if(!state.sound)speechSynthesis.cancel()}catch(e){}},
+  notes(){state.notes=!state.notes;closeMenu();renderNotes();if(state.notes)$('#notes').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
 };
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
@@ -902,6 +1114,7 @@ async function premiere(){
 function renderNotesPremiere(){const d=NOTES.premiere;$('#notes').innerHTML=`<div class="eyebrow">הסבר למבוגרים · לא מופיע לילדים</div><h3>${d[0]}</h3>${d[1]}`}
 function closeTheater(){showToken++;const T=$('#theater');T.classList.remove('open');T.hidden=true;try{speechSynthesis.cancel()}catch(e){}renderNotes()}
 
+$('.sig .ver').textContent='v'+APP_VERSION;
 render();
 })();
 </script>

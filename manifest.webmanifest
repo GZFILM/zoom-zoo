@@ -7,8 +7,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#DDEFFF",
-  "theme_color": "#DDEFFF",
+  "background_color": "#F0A94C",
+  "theme_color": "#F6B862",
   "icons": [
     {
       "src": "icons/zoomzoo-icon-192.png",
