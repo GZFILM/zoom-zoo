@@ -149,6 +149,36 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;l
 .shutter:active{transform:scale(.94)}
 .hint{min-height:1.5em;text-align:center;color:var(--curtain);font-weight:bold}
 
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.level{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 8px;font-size:1.6rem;line-height:1.2}
+.level .em{font-family:var(--emoji);font-size:3.2rem;line-height:1.2}
+.level small{font-family:var(--body);font-size:1rem}
+
+/* real camera, full screen */
+.cam{position:fixed;inset:0;z-index:40;background:var(--night);color:#fff;display:grid;gap:12px;justify-items:center;align-content:center;grid-template-columns:minmax(0,1fr);
+  padding:calc(env(safe-area-inset-top,0px) + 12px) max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(12px,env(safe-area-inset-left,0px))}
+.cam-top{display:flex;align-items:center;gap:10px;width:100%;max-width:760px}
+.cam-top .em{font-family:var(--emoji);font-size:2.8rem;line-height:1}
+.cam-top .bubble{color:var(--ink)}
+.cam-top .bubble b{display:block;font-family:var(--display);font-weight:400;font-size:1.15rem;line-height:1.25}
+.cam-view{width:min(100%,calc((100vh - 270px)*1.5));width:min(100%,calc((100dvh - 270px)*1.5))}
+.cam-view video,.cam-view>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cam-view video.mirror{transform:scaleX(-1)}
+#camHero.pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+.cam-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;background:var(--night);font-size:1.05rem}
+.cam-btns{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:104px}
+.cam-btns .shutter{margin:0;border-color:#fff;box-shadow:0 0 0 4px var(--night),0 0 0 7px rgba(255,255,255,.45)}
+.cam-btns .shutter[disabled]{opacity:.35}
+.cam-side{width:56px;height:56px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;font-size:1.4rem;font-family:var(--emoji)}
+@media (orientation:landscape) and (max-height:700px){
+  .cam{grid-template-columns:minmax(0,1fr) minmax(170px,230px);grid-template-rows:1fr auto;align-content:stretch;align-items:center}
+  .cam-view{grid-column:1;grid-row:1/3;width:min(100%,calc((100vh - 24px)*1.5));width:min(100%,calc((100dvh - 24px)*1.5))}
+  .cam-top{grid-column:2;grid-row:1;flex-direction:column;align-items:stretch;text-align:center;gap:6px}
+  .cam-top .bubble{flex:none}
+  .cam-btns{grid-column:2;grid-row:2}
+}
+
 /* clapperboard */
 .clap{width:min(300px,100%);margin:6px auto;cursor:pointer;border:none;background:none;padding:0;display:block}
 .clap .stick{height:40px;background:repeating-linear-gradient(120deg,#111 0 22px,#fff 22px 44px);border-radius:6px 6px 0 0;transform-origin:right bottom;transform:rotate(-24deg);transition:transform .12s ease-in}
@@ -224,7 +254,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;l
     </header>
     <div class="reel" id="reel" hidden></div>
     <section id="screen" class="stack" aria-live="polite"></section>
-    <footer class="sig"><span>G.Z <span class="a">a</span>LAB</span><span class="line">APPS BY GAL ZIV MOTION LAB · v1</span></footer>
+    <footer class="sig"><span>G.Z <span class="a">a</span>LAB</span><span class="line">APPS BY GAL ZIV MOTION LAB · v2</span></footer>
   </main>
   <aside class="notes" id="notes"></aside>
 </div>
@@ -235,6 +265,20 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;l
   <div class="stage" id="stage"></div>
 </div>
 
+<div id="cam" class="cam" dir="rtl" hidden>
+  <div class="cam-top"><span class="em" id="camAni"></span><div class="bubble" id="camSay"></div></div>
+  <div class="vf cam-view" id="camView">
+    <video id="camVideo" playsinline muted autoplay></video>
+    <img id="camShot" alt="התמונה שצולמה" hidden>
+    <img id="camHero" alt="" hidden>
+    <svg id="camGuide" viewBox="0 0 300 200" aria-hidden="true"></svg>
+    <span class="rec" id="camRec">REC</span><span class="lenslabel" id="camTake"></span>
+    <div class="flash" id="camFlash"></div>
+    <div class="cam-msg" id="camMsg" hidden></div>
+  </div>
+  <div class="cam-btns" id="camBtns"></div>
+</div>
+
 <script>
 (function(){
 const $=s=>document.querySelector(s);
@@ -242,11 +286,11 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const AVATARS=[{e:'🐰',n:'ארנב'},{e:'🦁',n:'אריה'},{e:'🐼',n:'פנדה'},{e:'🦊',n:'שועל'},{e:'🐵',n:'קוף'},{e:'🐧',n:'פינגווין'},{e:'🦄',n:'חד-קרן'},{e:'🐢',n:'צב'}];
-const WHO=[{e:'🐲',n:'דרקון'},{e:'🐶',n:'כלב'},{e:'🤖',n:'רובוט'},{e:'🧙',n:'קוסם'}];
+const WHO=[{k:'dragon',e:'🐲',n:'דרקון'},{k:'lion',e:'🦁',n:'אריה'},{k:'dog',e:'🐶',n:'כלב'},{k:'robot',e:'🤖',n:'רובוט'},{k:'wizard',e:'🧙',n:'קוסם'}];
 const WHERE=[{k:'space',e:'🚀',n:'בחלל'},{k:'sea',e:'🌊',n:'בים'},{k:'kitchen',e:'🍳',n:'במטבח'},{k:'forest',e:'🌳',n:'ביער'}];
 const WHAT=[{e:'🔍',n:'מחפש משהו שאבד'},{e:'💎',n:'מוצא אוצר'},{e:'🎭',n:'מתחפש'}];
 const PROPS=[{e:'💎',n:'אוצר'},{e:'🎩',n:'כובע קסמים'},{e:'🎈',n:'בלון'},{e:'🍪',n:'עוגייה'}];
-const FEELINGS=[{e:'😮',n:'מופתע'},{e:'😂',n:'צוחק'},{e:'😢',n:'עצוב'},{e:'😠',n:'כועס'}];
+const FEELINGS=[{k:'wow',e:'😮',n:'מופתע'},{k:'laugh',e:'😂',n:'צוחק'},{k:'sad',e:'😢',n:'עצוב'},{k:'angry',e:'😠',n:'כועס'}];
 
 const LENS={
   wide:{e:'🐘',n:'פיל',size:'שוט רחב'},
@@ -256,10 +300,10 @@ const LENS={
 };
 const LENS_ORDER=['wide','medium','close','low'];
 const SHOTS=[
-  {lens:'wide',q:'איפה אנחנו?',say:'הפיל רוצה לראות את כל המקום!'},
-  {lens:'medium',q:'מי הגיבור?',say:'החתול רוצה לראות את הגיבור מהבטן ומעלה!'},
-  {lens:'close',q:'מה הוא מרגיש?',say:'העכבר רוצה לראות רק את הפנים, ממש קרוב!'},
-  {lens:'low',q:'הסוף!',say:'הצפרדע רוצה לצלם מלמטה, כמו גיבור-על!'}
+  {lens:'wide',how:'הולכים אחורה, עד שחבר או צעצוע נכנס כולו לתוך הקו.',ask:'רואים את כל המקום?',q:'איפה אנחנו?',say:'הפיל רוצה לראות את כל המקום!'},
+  {lens:'medium',how:'מתקרבים, עד שהחבר ממלא את הקו מהבטן ומעלה.',ask:'רואים את הגיבור מהבטן ומעלה?',q:'מי הגיבור?',say:'החתול רוצה לראות את הגיבור מהבטן ומעלה!'},
+  {lens:'close',how:'מתקרבים עוד ועוד, עד שהפנים ממלאות את הקו.',ask:'רואים רק את הפנים?',q:'מה הוא מרגיש?',say:'העכבר רוצה לראות רק את הפנים, ממש קרוב!'},
+  {lens:'low',how:'יורדים נמוך-נמוך, ומכוונים למעלה עד שהחבר בתוך הקו.',ask:'הגיבור נראה ענק?',q:'הסוף!',say:'הצפרדע רוצה לצלם מלמטה, כמו גיבור-על!'}
 ];
 const RECTS={wide:[0,0,1200,800],medium:[420,270,600,400],close:[555,390,330,220],low:[0,0,1200,800]};
 
@@ -271,7 +315,7 @@ const ROLE={
   clapper:{e:'🎬',n:'קלאפר',job:'מוחא/ת בקלאפר'}
 };
 
-const state={screen:'home',team:[],story:{who:null,where:null,what:null},shot:0,step:'roles',lens:'medium',shots:[],order:[],prop:null,feeling:null,sel:null,sound:true,notes:true};
+const state={screen:'home',team:[],story:{who:null,where:null,what:null},shot:0,step:'roles',lens:'medium',shots:[],order:[],prop:null,feeling:null,sel:null,sound:true,notes:true,level:'gan',sim:true,take:1};
 
 function roleList(){return state.team.length>=5?['director','camera','actor','props','clapper']:['director','camera','actor','props'];}
 function kidFor(role,s){
@@ -420,6 +464,158 @@ function capture(){
   return out.toDataURL('image/jpeg',0.85);
 }
 
+/* ---------- real camera ---------- */
+/* pictures stay in the page's memory only: nothing is uploaded or saved */
+/* the story's hero, full body (400x600). The dashed line is traced from this drawing, so line and hero always match */
+const INK='#1B2152';
+function heroFace(m,x,y,g){
+  const l=x-g,r=x+g,line='fill="none" stroke="'+INK+'" stroke-width="10" stroke-linecap="round"';
+  const eye=(cx,R)=>'<circle cx="'+cx+'" cy="'+y+'" r="'+(R+9)+'" fill="#fff"/><circle cx="'+cx+'" cy="'+y+'" r="'+R+'" fill="'+INK+'"/><circle cx="'+(cx+5)+'" cy="'+(y-6)+'" r="5" fill="#fff"/>';
+  const M=y+62;
+  if(m==='wow')return eye(l,17)+eye(r,17)+'<ellipse cx="'+x+'" cy="'+(M+4)+'" rx="17" ry="23" fill="'+INK+'"/>';
+  if(m==='laugh')return '<path d="M'+(l-18)+' '+(y+6)+'q18-26 36 0M'+(r-18)+' '+(y+6)+'q18-26 36 0" '+line+'/><path d="M'+(x-38)+' '+(M-12)+'h76q-4 46-38 46t-38-46z" fill="'+INK+'"/><path d="M'+(x-18)+' '+(M+22)+'q18-18 36 0-18 18-36 0z" fill="#FF6B7A"/>';
+  if(m==='sad')return eye(l,13)+eye(r,13)+'<path d="M'+(l-20)+' '+(y-22)+'l34-14M'+(r+20)+' '+(y-22)+'l-34-14M'+(x-26)+' '+(M+14)+'q26-28 52 0" '+line+'/><path d="M'+(l-6)+' '+(y+26)+'q-14 22 0 26 14-4 0-26z" fill="#4DB5F5"/>';
+  if(m==='angry')return eye(l,13)+eye(r,13)+'<path d="M'+(l-20)+' '+(y-36)+'l38 16M'+(r+20)+' '+(y-36)+'l-38 16M'+(x-28)+' '+(M+8)+'q28-18 56 0" '+line+'/>';
+  return eye(l,13)+eye(r,13)+'<path d="M'+(x-32)+' '+(M-8)+'q32 34 64 0" '+line+'/>';
+}
+function heroSVG(k,m){
+  const O='stroke="'+INK+'" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"';
+  const legs=c=>'<g fill="'+c+'" '+O+'><rect x="138" y="440" width="54" height="130" rx="24"/><rect x="208" y="440" width="54" height="130" rx="24"/><ellipse cx="158" cy="570" rx="42" ry="20"/><ellipse cx="242" cy="570" rx="42" ry="20"/></g>';
+  const arms=c=>'<g fill="'+c+'" '+O+'><rect x="62" y="310" width="48" height="126" rx="24" transform="rotate(28 110 320)"/><rect x="290" y="310" width="48" height="126" rx="24" transform="rotate(-28 290 320)"/></g>';
+  const body=(c,b)=>'<path d="M200 270q92 0 96 120t-96 112q-100 8-96-112t96-120z" fill="'+c+'" '+O+'/><ellipse cx="200" cy="402" rx="58" ry="74" fill="'+b+'"/>';
+  let a='';
+  if(k==='dragon'){
+    const c='#35B56A';
+    a='<path d="M110 330Q20 220 14 330q30-6 36 26 26-16 60 14zM290 330q90-110 96 0-30-6-36 26-26-16-60 14z" fill="#FF9F43" '+O+'/><path d="M276 470q80 50 104-30l14 40q-20 90-130 50z" fill="'+c+'" '+O+'/>'
+     +legs(c)+arms(c)+body(c,'#FFF0B8')+'<path d="M160 376h80M152 410h96M162 444h76" stroke="#E5C76B" stroke-width="7" stroke-linecap="round"/>'
+     +'<path d="M120 96Q92 40 124 12q8 42 40 60zM280 96q28-56-4-84-8 42-40 60z" fill="#FFF6EC" '+O+'/><path d="M174 62l26-50 26 50z" fill="#FF9F43" '+O+'/>'
+     +'<path d="M200 54q112 0 112 104 0 30-14 48 6 76-98 76t-98-76q-14-18-14-48 0-104 112-104z" fill="'+c+'" '+O+'/><circle cx="182" cy="188" r="6" fill="'+INK+'"/><circle cx="218" cy="188" r="6" fill="'+INK+'"/>'+heroFace(m,200,146,46);
+  }else if(k==='lion'){
+    const c='#FFC24B';let mane='';
+    for(let n=0;n<12;n++)mane+='<circle cx="200" cy="44" r="40" transform="rotate('+n*30+' 200 164)"/>';
+    a='<path d="M286 460q90 10 78-90" fill="none" stroke="'+INK+'" stroke-width="28" stroke-linecap="round"/><path d="M286 460q90 10 78-90" fill="none" stroke="'+c+'" stroke-width="13" stroke-linecap="round"/><circle cx="364" cy="362" r="24" fill="#C8641F" '+O+'/>'
+     +legs(c)+arms(c)+body(c,'#FFF0B8')+'<g fill="#C8641F" '+O+'>'+mane+'</g><circle cx="200" cy="164" r="122" fill="#C8641F"/>'
+     +'<circle cx="126" cy="90" r="26" fill="'+c+'" '+O+'/><circle cx="274" cy="90" r="26" fill="'+c+'" '+O+'/><circle cx="200" cy="168" r="98" fill="'+c+'" '+O+'/><path d="M182 182h36q0 14-18 22-18-8-18-22z" fill="'+INK+'"/>'+heroFace(m,200,150,42);
+  }else if(k==='dog'){
+    const c='#D9955B';
+    a='<path d="M284 450q70-10 74-80" fill="none" stroke="'+INK+'" stroke-width="36" stroke-linecap="round"/><path d="M284 450q70-10 74-80" fill="none" stroke="'+c+'" stroke-width="20" stroke-linecap="round"/>'
+     +legs(c)+arms(c)+body(c,'#FFF6EC')+'<path d="M130 286q70 40 140 0l-4 30q-66 34-132 0z" fill="#E0402F" '+O+'/><circle cx="200" cy="330" r="17" fill="#FFC83D" '+O+'/>'
+     +'<path d="M200 44q106 0 106 112t-106 122q-106-10-106-122t106-112z" fill="'+c+'" '+O+'/><ellipse cx="200" cy="218" rx="62" ry="50" fill="#FFF6EC"/>'
+     +'<path d="M122 62Q44 50 46 150q4 70 42 66 34-10 34-154zM278 62q78-12 76 88-4 70-42 66-34-10-34-154z" fill="#8A5226" '+O+'/><ellipse cx="200" cy="184" rx="22" ry="15" fill="'+INK+'"/>'+heroFace(m,200,146,42).replace(/$/,'');
+  }else if(k==='robot'){
+    const c='#9DB4D6';
+    a=legs(c)+arms(c)+'<rect x="104" y="280" width="192" height="200" rx="30" fill="'+c+'" '+O+'/><rect x="140" y="318" width="120" height="84" rx="14" fill="#1B2152"/><circle cx="170" cy="360" r="13" fill="#FF5A5A"/><circle cx="200" cy="360" r="13" fill="#FFC83D"/><circle cx="230" cy="360" r="13" fill="#35D07F"/><path d="M144 436h112" stroke="'+INK+'" stroke-width="8" stroke-linecap="round"/>'
+     +'<path d="M200 66V28" stroke="'+INK+'" stroke-width="12"/><circle cx="200" cy="24" r="18" fill="#FF5A5A" '+O+'/><rect x="58" y="126" width="40" height="72" rx="14" fill="#FFC83D" '+O+'/><rect x="302" y="126" width="40" height="72" rx="14" fill="#FFC83D" '+O+'/>'
+     +'<rect x="88" y="62" width="224" height="206" rx="46" fill="'+c+'" '+O+'/><rect x="112" y="92" width="176" height="152" rx="30" fill="#DCE8F8"/>'+heroFace(m,200,144,42);
+  }else{
+    const c='#4B5FD6',f='#FFD9B0';
+    a='<g fill="#6B3F1D" '+O+'><ellipse cx="158" cy="570" rx="42" ry="20"/><ellipse cx="242" cy="570" rx="42" ry="20"/></g>'+arms(c)+'<path d="M346 566L336 300" stroke="'+INK+'" stroke-width="22" stroke-linecap="round"/><path d="M346 566L336 300" stroke="#A8692F" stroke-width="10" stroke-linecap="round"/><path d="M336 246l14 30 32 4-24 22 6 32-28-16-28 16 6-32-24-22 32-4z" fill="#FFC83D" '+O+'/>'
+     +'<path d="M146 270h108l58 286q-112 24-224 0z" fill="'+c+'" '+O+'/><path d="M112 440h176l5 24H107z" fill="#FFC83D"/>'
+     +'<circle cx="200" cy="178" r="94" fill="'+f+'" '+O+'/><path d="M108 190q-8 150 92 190 100-40 92-190-20 34-54 34h-76q-34 0-54-34z" fill="#fff" '+O+'/>'
+     +'<path d="M96 128q50-34 72-120 8-16 34-4 20 12 40 60 14 36 62 64 20 16-104 16t-104-16z" fill="'+c+'" '+O+'/><path d="M196 62l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#FFC83D"/>'+heroFace(m,200,176,40);
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="800" height="1200">'+a+'</svg>';
+}
+const layers={};
+function heroLayer(lens){
+  const k=state.story.who.k,m=state.feeling&&lens!=='wide'&&lens!=='medium'?state.feeling.k:'smile',key=[k,m,lens].join();
+  return layers[key]||(layers[key]=(async()=>{
+    const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(heroSVG(k,m));await im.decode();
+    const o=document.createElement('canvas');o.width=1200;o.height=800;const c=o.getContext('2d');
+    const put=(sc,top)=>c.drawImage(im,600-200*sc,top,400*sc,600*sc);
+    if(lens==='wide')put(.9,210);
+    else if(lens==='medium')put(1.95,20);
+    else if(lens==='close')put(2.75,10);
+    else{ /* seen from below: the feet are near and big, the head is far and small */
+      const t=im.width/400,H=780,a=.62,b=1.75,ln=Math.log(b/a);
+      const tmp=document.createElement('canvas');tmp.width=im.width;tmp.height=im.height;tmp.getContext('2d').drawImage(im,0,0);
+      for(let y=0;y<H;y++){const w=a+(b-a)*y/H,f=z=>Math.log((a+(b-a)*z/H)/a)/ln*600*t,s0=f(y),s1=f(y+1),dw=400*1.35*w;c.drawImage(tmp,0,s0,im.width,Math.max(1,s1-s0),600-dw/2,20+y,dw,1.5)}
+    }
+    return {canvas:o,url:o.toDataURL(),outline:traceOutline(o)};
+  })());
+}
+function traceOutline(cv){
+  const W=304,H=204,o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');c.drawImage(cv,2,2,300,200);
+  const d=c.getImageData(0,0,W,H).data,on=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&d[(y*W+x)*4+3]>90;
+  let sx=-1,sy=0;for(let y=0;y<H&&sx<0;y++)for(let x=0;x<W;x++)if(on(x,y)){sx=x;sy=y;break}
+  const N=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]],pts=[];
+  let x=sx,y=sy,dir=0;
+  for(let n=0;n<4000;n++){
+    pts.push([x-1.5,y-1.5]);let k=0;
+    for(;k<8;k++){const q=(dir+6+k)%8;if(on(x+N[q][0],y+N[q][1])){x+=N[q][0];y+=N[q][1];dir=q;break}}
+    if(k===8||(x===sx&&y===sy&&n>8))break;
+  }
+  const p=pts.filter((_,i)=>i%3===0),P=p.map((_,i)=>{const a=p[(i+p.length-1)%p.length],b=p[i],e=p[(i+1)%p.length];return [(a[0]+b[0]+e[0])/3,(a[1]+b[1]+e[1])/3].map(v=>v.toFixed(1)).join(' ')});
+  return 'M'+P.join('L')+'Z';
+}
+let stream=null,opening=null,facing='environment',shotImg=null;
+const liveTrack=()=>stream&&stream.getVideoTracks().find(t=>t.readyState==='live');
+function getStream(){
+  if(liveTrack())return Promise.resolve(stream);
+  if(opening)return opening;
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return Promise.reject(new Error('nocam'));
+  opening=navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:facing},width:{ideal:1920},height:{ideal:1080}}})
+    .then(s=>{stream=s;if(state.screen!=='shot')stopCam();return s})
+    .finally(()=>{opening=null});
+  return opening;
+}
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('#camVideo').srcObject=null}
+function camButtons(mode){
+  $('#camBtns').innerHTML=mode==='review'
+    ?'<button class="big green" data-act="camKeep">✅ כן, קאט!</button><button class="big" data-act="camRetake">🔁 עוד טייק</button>'
+    :mode==='error'
+    ?'<button class="big green" data-act="camRetry">לנסות שוב</button><button class="big" data-act="camSim">לצלם ציור במקום</button>'
+    :'<button class="cam-side" data-act="camFlip" aria-label="להחליף מצלמה">🔄</button><button class="shutter" id="camShutter" data-act="camShutter" aria-label="צלם" disabled>צלם</button><button class="cam-side" data-act="speak" aria-label="להשמיע">🔊</button>';
+}
+function camText(review){
+  const m=SHOTS[state.shot],L=LENS[m.lens];
+  $('#camAni').textContent=L.e;
+  $('#camSay').innerHTML=review?`<b>${m.ask}</b>מחליטים ביחד, כל הצוות.`:`<b>${m.say}</b>${m.how}`;
+  $('#camTake').textContent=`${L.e} ${L.size} · טייק ${state.take}`;
+}
+async function openCam(){
+  const v=$('#camVideo'),msg=$('#camMsg'),at=state.shot;
+  const here=()=>!$('#cam').hidden&&state.shot===at&&!shotImg;
+  shotImg=null;$('#cam').hidden=false;$('#camShot').hidden=true;$('#camRec').hidden=false;
+  $('#camHero').hidden=true;$('#camGuide').innerHTML='';$('#camFlash').classList.remove('go');
+  heroLayer(SHOTS[at].lens).then(h=>{if(here()){const d='d="'+h.outline+'" fill="none" stroke-linecap="round" stroke-linejoin="round"';$('#camGuide').innerHTML='<path '+d+' stroke="#140C18" stroke-opacity=".45" stroke-width="5.5"/><path '+d+' stroke="#fff" stroke-width="3" stroke-dasharray="7 6.5"/>'}});
+  camText(false);camButtons('shoot');
+  msg.hidden=false;msg.textContent='פותחים את המצלמה… אם מופיעה שאלה, לוחצים "אישור".';
+  try{
+    const s=await getStream();
+    if(!here())return;
+    s.getVideoTracks().forEach(t=>{t.enabled=true;t.onended=()=>{if(here()&&!document.hidden)openCam()}});
+    v.classList.toggle('mirror',facing==='user');
+    if(v.srcObject!==s)v.srcObject=s;
+    await v.play().catch(()=>{});
+    for(let i=0;i<100&&!v.videoWidth;i++)await sleep(50);
+    if(!here())return;
+    if(!v.videoWidth)throw new Error('novideo');
+    msg.hidden=true;const b=$('#camShutter');if(b)b.disabled=false;
+  }catch(e){
+    if(!here())return;
+    stopCam();
+    msg.textContent=e.name==='NotAllowedError'?'המצלמה חסומה. מבקשים ממבוגר לאשר לאתר להשתמש במצלמה (הסמל שליד שורת הכתובת), ואז מנסים שוב.'
+      :e.name==='NotReadableError'?'אפליקציה אחרת משתמשת עכשיו במצלמה. סוגרים אותה ומנסים שוב.'
+      :'לא מצאנו מצלמה במכשיר הזה.';
+    camButtons('error');
+  }
+}
+function closeCam(){$('#cam').hidden=true;if(stream)stream.getVideoTracks().forEach(t=>{t.enabled=false})}
+function grabFrame(hero){
+  const v=$('#camVideo'),W=1200,H=800,o=document.createElement('canvas');o.width=W;o.height=H;
+  const k=Math.max(W/v.videoWidth,H/v.videoHeight),w=v.videoWidth*k,h=v.videoHeight*k,c=o.getContext('2d');
+  if(facing==='user'){c.translate(W,0);c.scale(-1,1)}
+  c.drawImage(v,(W-w)/2,(H-h)/2,w,h);
+  const raw=o.toDataURL('image/jpeg',0.85);
+  c.setTransform(1,0,0,1,0,0);c.drawImage(hero,0,0);
+  return {raw,img:o.toDataURL('image/jpeg',0.85)};
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)stopCam();
+  else if(!$('#cam').hidden&&!shotImg)openCam();
+});
+
 /* ---------- views ---------- */
 function tile(act,v,em,label,on){return `<button class="tile${on?' on':''}" data-act="${act}" data-v="${v}" aria-pressed="${on?'true':'false'}"><span class="em">${em}</span>${label}</button>`}
 
@@ -429,14 +625,17 @@ function vHome(){
     <p>ארבע חיות מלמדות איך מצלמים. כל חיה היא סוג אחר של שוט.</p>
     <div class="zoo">${LENS_ORDER.map(k=>`<div><span class="em">${LENS[k].e}</span>${LENS[k].n}<br><small>${LENS[k].size}</small></div>`).join('')}</div>
   </div>
-  <div class="row" style="justify-content:space-between">
-    <div><b>מצב קבוצה</b><br><small class="lead">4–5 ילדים · טלפון אחד · סרט אחד</small></div>
-    <button class="big" data-act="go" data-v="team">מתחילים 🎬</button>
-  </div>`;
+  <div class="qlabel center" style="margin:0">מי משחק היום?</div>
+  <div class="levels">
+    <button class="big level" data-act="level" data-v="gan"><span class="em">🎨</span>גן<small>מצלמים ציור</small></button>
+    <button class="big green level" data-act="level" data-v="alef"><span class="em">📷</span>כיתה א׳<small>מצלמים באמת</small></button>
+  </div>
+  <p class="center lead" style="margin:0">4–5 ילדים · טאבלט אחד · סרט אחד</p>`;
 }
 function vTeam(){
   const n=state.team.length,ok=n>=4&&n<=5;
   return `<div><h2>מי בצוות?</h2><p class="lead">כל ילד לוחץ על חיה אחת. בלי שמות.</p></div>
+  <div class="row"><span class="pill">${state.level==='gan'?"🎨 גן":"📷 כיתה א׳"}</span><button class="chip-btn" data-act="go" data-v="home">להחליף</button></div>
   <div class="tiles">${AVATARS.map((a,i)=>tile('avatar',i,a.e,a.n,state.team.includes(i))).join('')}</div>
   <div class="row" style="justify-content:space-between">
     <span class="pill">בצוות: ${n} ${ok?'✅':'· צריך 4 או 5'}</span>
@@ -475,6 +674,7 @@ function vShot(){
   if(st==='setup'){
     if(state.shot===1){
       return `${shotHead()}${turnCard('props','בחר/י חפץ לסצנה')}
+      ${state.sim?'':'<p class="lead" style="margin:0">מחפשים מסביב משהו דומה ומביאים אותו לסט:</p>'}
       <div class="tiles">${PROPS.map((p,i)=>tile('prop',i,p.e,p.n,state.prop===p)).join('')}</div>`;
     }
     return `${shotHead()}${turnCard('actor','מה הגיבור מרגיש?')}
@@ -495,6 +695,7 @@ function vShot(){
     <p class="center lead" style="margin:0">השחקן/ית בעמדה? הצלם/ת מוכן/ה? אז…</p>
     <button class="big red action-btn" data-act="action">אקשן!</button>`;
   }
+  if(st==='shoot'&&!state.sim)return `${shotHead()}${turnCard('camera','המצלמה אצלך')}`;
   if(st==='shoot'){
     return `${shotHead()}${turnCard('camera','בחר/י חיה ולחץ/י לצלם')}
     <div class="mission"><span class="em">${L.e}</span><div class="bubble">${m.say}</div><button class="speak" data-act="speak" aria-label="להשמיע">🔊</button></div>
@@ -532,14 +733,14 @@ function renderReel(){
 }
 
 const NOTES={
-  home:['ברוכים הבאים לסקיצה','<p>זה אב-טיפוס לחיץ שמראה את <b>הזרימה</b> של מצב הקבוצה, מההתחלה ועד הקרנת הבכורה. אפשר לעבור עליו לבד ולשחק את כל התפקידים.</p><p>ארבע החיות הן "שפת הצילום" של האפליקציה: ילד בן 6 לא זוכר "קלוז-אפ", אבל זוכר שהעכבר רוצה להיות ממש קרוב.</p><div class="real"><b>מה מדומה כאן:</b> במקום מצלמת הטלפון יש ציור של סצנה. באפליקציה האמיתית הילדים מצלמים את העולם, וזזים בעצמם קרוב ורחוק.</div>'],
+  home:['ברוכים הבאים לסקיצה','<p>זה אב-טיפוס לחיץ שמראה את <b>הזרימה</b> של מצב הקבוצה, מההתחלה ועד הקרנת הבכורה. אפשר לעבור עליו לבד ולשחק את כל התפקידים.</p><p>ארבע החיות הן "שפת הצילום" של האפליקציה: ילד בן 6 לא זוכר "קלוז-אפ", אבל זוכר שהעכבר רוצה להיות ממש קרוב.</p><ul><li><b>גן:</b> מצלמים סצנה מצוירת, ולומדים איזו חיה היא איזה שוט. בלי מצלמה.</li><li><b>כיתה א׳:</b> מצלמים במצלמה של הטאבלט, וזזים בעצמם קרוב, רחוק ונמוך.</li></ul><div class="real"><b>המצלמה בכיתה א׳:</b> בפעם הראשונה הדפדפן יבקש אישור למצלמה. התמונות לא נשלחות לשום מקום ולא נשמרות: כשסוגרים את האפליקציה הן נמחקות.</div>'],
   team:['שלב 1: הרכבת צוות','<p>כל ילד בוחר חיה. <b>אין שמות ואין תמונות של הילדים</b>, וזה חוסך בעיות פרטיות בבית ספר.</p><ul><li>5 ילדים: 5 תפקידים (במאי, צלם, שחקן, תפאורה, קלאפר).</li><li>4 ילדים: התפאורה והקלאפר מתאחדים לתפקיד אחד.</li></ul>'],
   story:['שלב 2: קלפי סיפור','<p>במקום לכתוב תסריט, בוחרים 3 קלפים: מי, איפה, ומה קורה. זה כל מה שילד בכיתה א\' צריך כדי שיהיה סיפור.</p><p>כפתור ההגרלה עוזר לקבוצות שמתווכחות יותר מדי. 🙂</p><div class="real">באפליקציה האמיתית הקלפים יכולים להיות גם קלפים מודפסים על השולחן.</div>'],
   'shot-roles':['שלב 3: הגלגל מחלק תפקידים','<p>לפני כל שוט התפקידים זזים צעד אחד. אחרי 4 שוטים <b>כל ילד היה צלם, במאי, שחקן ותפאורה</b>.</p><p>האפליקציה מחליטה, לא הילדים ולא המורה, וככה כמעט אין ריב על מי מחזיק את הטלפון.</p>'],
   'shot-setup':['תפקיד לפני הצילום','<p>גם מי שלא מצלם עושה משהו אמיתי: התפאורה בוחרת חפץ (שוט 2), והשחקן/ית בוחר/ת רגש ועושה את הפרצוף (שוט 3).</p><p>ילדים ביישנים יכולים לבחור להיות מאחורי המצלמה, ועדיין להיות חלק.</p>'],
   'shot-clap':['טקס הקלאפר','<p>זה מה שקורה בסט אמיתי, והילדים מתים על זה. הקלאפר מלמד <b>סדר ותשומת לב</b>: כולם שקטים, מוחאים, ורק אז מתחילים.</p><div class="real">אפשר גם להדפיס קלאפר מנייר לכל קבוצה.</div>'],
   'shot-action':['"אקשן!"','<p>לבמאי/ת יש רגע משלו: לבדוק שכולם מוכנים ולצעוק "אקשן!". זה מלמד אחריות והובלה, בלי צורך לקרוא או לכתוב.</p>'],
-  'shot-shoot':['הצילום עצמו','<p>החיה מבקשת שוט מסוים, והצלם/ת בוחר/ת את החיה הנכונה. אם הבחירה לא נכונה, החיה רומזת בעדינות, בלי "טעות!" אדום.</p><ul><li>🐘 פיל: שוט רחב, רואים את כל המקום.</li><li>🐱 חתול: שוט בינוני, מהבטן ומעלה.</li><li>🐭 עכבר: קלוז-אפ, רק הפנים.</li><li>🐸 צפרדע: מצלמים מלמטה, הגיבור נראה ענק.</li></ul><div class="real"><b>באפליקציה האמיתית</b> אין כפתורי זום: הילד הולך קרוב או רחוק, או מתכופף לגובה של צפרדע. הכפתורים כאן רק מדמים את זה.</div>'],
+  'shot-shoot':['הצילום עצמו','<p><b>בגן:</b> החיה מבקשת שוט, והצלם/ת בוחר/ת את החיה הנכונה. אם טעו, החיה רומזת בעדינות.</p><p><b>בכיתה א׳:</b> הקו המקווקו הוא בצורת הגיבור. מכניסים לתוכו חבר או צעצוע, ואחרי הצילום הגיבור מופיע במקומו. אין כפתורי זום: הצלם/ת הולך/ת קרוב, רחוק או יורד/ת נמוך. אחר כך כל הצוות מסתכל ומחליט: קאט, או עוד טייק.</p><ul><li>🐘 פיל: שוט רחב, רואים את כל המקום.</li><li>🐱 חתול: שוט בינוני, מהבטן ומעלה.</li><li>🐭 עכבר: קלוז-אפ, רק הפנים.</li><li>🐸 צפרדע: מצלמים מלמטה, הגיבור נראה ענק.</li></ul><div class="real">אין מצלמה, או שלא אישרו אותה? אפשר לבחור "לצלם ציור במקום" ולהמשיך לשחק.</div>'],
   'shot-done':['קאט!','<p>כל שוט מסתיים בחגיגה קטנה ובתמונה שנכנסת לפס הפילם למעלה. הילדים רואים את הסרט נבנה.</p>'],
   edit:['שלב 4: חדר העריכה','<p>האפליקציה מערבבת את השוטים בכוונה. הילדים מסדרים אותם מחדש, וזה <b>שיעור העריכה הראשון</b> שלהם: הסדר משנה את הסיפור.</p><p>אין תשובה "נכונה". סדר אחר יוצר סרט אחר, וגם זה בסדר.</p>'],
   premiere:['שלב 5: הקרנת בכורה','<p>וילון, ספירה לאחור של סרט ישן, מוזיקה, כתוביות. בכיתה מקרינים את כל הסרטים על המסך הגדול כמו פסטיבל.</p>']
@@ -556,7 +757,7 @@ function render(){
   const fn={home:vHome,team:vTeam,story:vStory,shot:vShot,edit:vEdit}[state.screen];
   $('#screen').innerHTML=fn();
   renderReel();renderNotes();
-  if(state.screen==='shot'&&state.step==='shoot')setupViewfinder();
+  if(state.screen==='shot'&&state.step==='shoot'){if(state.sim)setupViewfinder();else openCam()}
   if(state.screen==='shot'&&state.step==='roles')spinWheel();
 }
 
@@ -581,16 +782,34 @@ function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math
 
 const ACT={
   go(v){state.screen=v;render()},
+  level(v){state.level=v;state.sim=v==='gan';state.screen='team';sfx.tick();render()},
   avatar(v){const i=+v,t=state.team,k=t.indexOf(i);if(k>=0)t.splice(k,1);else if(t.length<5)t.push(i);sfx.tick();render()},
   pick(v){const [key,i]=v.split(':');const arr={who:WHO,where:WHERE,what:WHAT}[key];state.story[key]=arr[+i];sfx.tick();render()},
   randomStory(){const r=a=>a[Math.floor(Math.random()*a.length)];state.story={who:r(WHO),where:r(WHERE),what:r(WHAT)};sfx.yay();render()},
-  startShots(){state.screen='shot';state.shot=0;state.step='roles';state.shots=[];state.prop=null;state.feeling=null;state.lens='medium';render()},
+  startShots(){state.screen='shot';state.shot=0;state.step='roles';state.shots=[];state.prop=null;state.feeling=null;state.lens='medium';state.take=1;state.sim=state.level==='gan';render();if(!state.sim)getStream().then(s=>{if($('#cam').hidden)s.getVideoTracks().forEach(t=>{t.enabled=false})}).catch(()=>{})},
   nextStep(){advance()},
   prop(v){state.prop=PROPS[+v];sfx.tick();setTimeout(advance,350);render()},
   feeling(v){state.feeling=FEELINGS[+v];sfx.tick();setTimeout(advance,350);render()},
   clap(v,b){b.classList.add('snap');sfx.clap();setTimeout(advance,650)},
-  action(){sfx.beep();say('אקשן!');say(SHOTS[state.shot].say,true);advance()},
-  speak(){say(SHOTS[state.shot].say)},
+  action(){const m=SHOTS[state.shot];sfx.beep();say('אקשן!');say(m.say+(state.sim?'':' '+m.how),true);advance()},
+  speak(){const m=SHOTS[state.shot];say(m.say+(state.sim?'':' '+m.how))},
+  async camShutter(v,b){
+    if(shotImg||b.disabled||!$('#camVideo').videoWidth)return;
+    b.disabled=true;const hero=await heroLayer(SHOTS[state.shot].lens);
+    const g=grabFrame(hero.canvas);shotImg=g.img;sfx.shutter();
+    const f=$('#camFlash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+    const i=$('#camShot');i.src=g.raw;i.hidden=false;$('#camRec').hidden=true;$('#camGuide').innerHTML='';
+    $('#camBtns').innerHTML='';
+    await sleep(reduce?0:650);
+    const H=$('#camHero');H.src=hero.url;H.hidden=false;H.classList.remove('pop');void H.offsetWidth;H.classList.add('pop');sfx.yay();
+    await sleep(reduce?0:700);
+    camText(true);camButtons('review');say(SHOTS[state.shot].ask);
+  },
+  camKeep(){if(!shotImg)return;state.shots[state.shot]={img:shotImg};shotImg=null;closeCam();sfx.yay();state.step='done';render();window.scrollTo(0,0)},
+  camRetake(){state.take++;openCam()},
+  camRetry(){openCam()},
+  camFlip(){facing=facing==='user'?'environment':'user';stopCam();openCam()},
+  camSim(){state.sim=true;closeCam();render()},
   lens(v){
     const wasLow=state.lens==='low';state.lens=v;sfx.tick();
     document.querySelectorAll('.lens').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
@@ -613,7 +832,9 @@ const ACT={
     setTimeout(()=>{sfx.yay();state.step='done';render()},380);
   },
   nextShot(){
+    state.take=1;
     if(state.shot===3){
+      stopCam();
       let o;do{o=shuffle([0,1,2,3])}while(o.join()==='0,1,2,3');
       state.order=o;state.sel=null;state.screen='edit';render();return;
     }

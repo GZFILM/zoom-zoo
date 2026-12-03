@@ -1,6 +1,6 @@
 // ZOOM ZOO LAB offline support.
 // Internet first, so updates arrive right away. Without Wi-Fi it opens the copy saved on the tablet.
-const CACHE = 'zoomzoo-v1';   // bump to clear old copies on every device
+const CACHE = 'zoomzoo-v2';   // bump to clear old copies on every device
 const FILES = ['./', 'index.html', 'manifest.webmanifest',
   'icons/zoomzoo-icon-192.png', 'icons/zoomzoo-icon-512.png', 'icons/zoomzoo-icon-180.png'];
 
