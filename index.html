@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>זום-זו · ZOOM ZOO LAB</title>
+<meta name="description" content="מעבדת הקולנוע הקטנה: ארבע חיות מלמדות ילדים איך מצלמים סרט ביחד.">
+<meta name="theme-color" content="#DDEFFF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/zoomzoo-icon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/zoomzoo-icon-48.png">
+<link rel="apple-touch-icon" href="icons/zoomzoo-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="זום-זו">
+<meta property="og:title" content="זום-זו · ZOOM ZOO LAB">
+<meta property="og:description" content="מעבדת הקולנוע הקטנה: ארבע חיות מלמדות ילדים איך מצלמים סרט ביחד.">
+<meta property="og:image" content="https://gzfilm.github.io/zoom-zoo/icons/zoomzoo-icon-512.png">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Varela+Round&display=swap">
+<style>
+/* Layout: one phone-sized app column (what the kids hold), with an "explanation for adults" panel beside it on wide screens and below it on phones */
+:root{
+  --sky:#DDEFFF;
+  --paper:#FFFFFF;
+  --ink:#1B2152;
+  --muted:#58608C;
+  --line:#BCD5EF;
+  --curtain:#D93848;
+  --sun:#FFC83D;
+  --sun-deep:#D9A21A;
+  --leaf:#1FA463;
+  --amber:#FFB000;
+  --night:#140C18;
+  --display:"Secular One","Rubik","Arial Hebrew",system-ui,sans-serif;
+  --body:"Varela Round","Rubik","Arial Hebrew",system-ui,sans-serif;
+  --emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--sky);color:var(--ink)}
+body{
+  font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:16px 40px;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;line-height:1.15}
+
+.shell{display:grid;gap:20px;max-width:1060px;margin:0 auto;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.shell{grid-template-columns:minmax(0,520px) minmax(0,1fr);align-items:start}}
+
+.app{background:var(--paper);border-radius:28px;box-shadow:0 8px 0 var(--line);padding:16px;width:100%;max-width:520px;margin-inline:auto;min-width:0;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:1.2rem;display:flex;flex-direction:column;line-height:1.1}
+.brand small{font-family:var(--body);font-size:.75rem;color:var(--muted)}
+.tag{font-size:.7rem;background:var(--ink);color:var(--paper);border-radius:99px;padding:2px 10px;letter-spacing:.04em;align-self:flex-start;margin-top:4px}
+.top-btns{display:flex;gap:6px}
+.chip-btn{border:2px solid var(--line);background:var(--paper);border-radius:99px;padding:6px 12px;font-size:.85rem}
+.chip-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* film strip progress */
+.reel{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--night);border-radius:12px;padding:10px 8px;position:relative}
+.reel::before,.reel::after{content:"";position:absolute;left:6px;right:6px;height:4px;background:repeating-linear-gradient(90deg,var(--paper) 0 6px,transparent 6px 14px);opacity:.6}
+.reel::before{top:3px}.reel::after{bottom:3px}
+.frame{aspect-ratio:3/2;border-radius:4px;background:#2B2233;display:grid;place-items:center;font-family:var(--emoji);font-size:1.3rem;overflow:hidden;position:relative;border:2px solid transparent}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.frame.now{border-color:var(--sun)}
+.frame .badge{position:absolute;bottom:1px;left:3px;font-size:.8rem}
+
+/* generic pieces */
+.lead{color:var(--muted);margin:4px 0 0}
+.big{font-family:var(--display);font-size:1.35rem;border:none;border-radius:18px;padding:14px 22px;background:var(--sun);color:var(--ink);box-shadow:0 5px 0 var(--sun-deep);transition:transform .08s}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sun-deep)}
+.big[disabled]{opacity:.4;cursor:not-allowed}
+.big.red{background:var(--curtain);color:var(--paper);box-shadow:0 5px 0 #9E2230}
+.big.green{background:var(--leaf);color:var(--paper);box-shadow:0 5px 0 #137445}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.center{text-align:center}
+.stack{display:flex;flex-direction:column;gap:14px}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.tile{border:3px solid var(--line);background:var(--paper);border-radius:18px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.85rem}
+.tile .em{font-family:var(--emoji);font-size:2.1rem;line-height:1.2}
+.tile.on{border-color:var(--leaf);background:#E3F7EC}
+.qlabel{font-family:var(--display);font-size:1.15rem;margin-bottom:6px}
+
+.hero{background:linear-gradient(160deg,var(--night),#3A1F3A);color:var(--paper);border-radius:22px;padding:22px 18px;display:flex;flex-direction:column;gap:14px}
+.hero h1{font-size:2rem}
+.hero p{margin:0;opacity:.85}
+.zoo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.zoo div{background:rgba(255,255,255,.08);border-radius:14px;padding:8px 2px;text-align:center;font-size:.8rem}
+.zoo .em{font-family:var(--emoji);font-size:2rem;display:block}
+
+.story-line{background:#FFF4CF;border-radius:14px;padding:10px 14px;font-family:var(--display);font-size:1.1rem}
+
+/* roles */
+.roles{display:flex;flex-direction:column;gap:8px}
+.role{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:8px 12px}
+.role .re{font-family:var(--emoji);font-size:1.7rem}
+.role b{font-family:var(--display);font-weight:400;font-size:1.05rem;display:block}
+.role small{color:var(--muted)}
+.kid{font-family:var(--emoji);font-size:2rem;background:#EEF5FF;border-radius:50%;width:56px;height:56px;display:grid;place-items:center}
+
+.turn{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);border-radius:18px;padding:10px 14px}
+.turn .kid{background:var(--paper)}
+.turn b{font-family:var(--display);font-weight:400;font-size:1.2rem;display:block}
+.turn small{opacity:.8}
+
+.shot-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.shot-head h2{font-size:1.4rem}
+.pill{background:#EEF5FF;border-radius:99px;padding:3px 12px;font-size:.85rem;white-space:nowrap}
+
+.mission{display:flex;gap:10px;align-items:center}
+.mission .em{font-family:var(--emoji);font-size:3rem;line-height:1}
+.bubble{background:#FFF4CF;border-radius:16px;padding:10px 14px;position:relative;flex:1;min-width:0;font-size:1.05rem}
+.speak{border:none;background:transparent;font-family:var(--emoji);font-size:1.4rem;padding:4px}
+
+/* viewfinder */
+.vf{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:3/2;max-width:100%}
+.vf canvas{width:100%;height:100%;display:block}
+.vf svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vf .rec{position:absolute;top:8px;right:10px;color:#fff;font-size:.8rem;display:flex;gap:5px;align-items:center;text-shadow:0 1px 2px #000}
+.vf .rec::before{content:"";width:9px;height:9px;border-radius:50%;background:#FF3B3B;animation:blink 1s steps(2) infinite}
+.vf .lenslabel{position:absolute;bottom:8px;left:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:99px;padding:2px 10px;font-size:.85rem}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:flash .45s ease-out}
+.vf.whip canvas{animation:whip .35s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+@keyframes whip{0%{filter:blur(8px)}100%{filter:blur(0)}}
+@keyframes blink{50%{opacity:0}}
+
+.lenses{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lens{border:3px solid var(--line);background:var(--paper);border-radius:16px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;font-size:.78rem;line-height:1.2}
+.lens .em{font-family:var(--emoji);font-size:1.9rem;line-height:1.25}
+.lens small{color:var(--muted);font-size:.7rem}
+.lens.on{border-color:var(--ink);background:#EEF5FF}
+.wiggle{animation:wiggle .5s ease-in-out 2}
+@keyframes wiggle{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+
+.shutter{width:84px;height:84px;border-radius:50%;border:6px solid var(--ink);background:var(--curtain);box-shadow:0 0 0 4px var(--paper),0 0 0 7px var(--line);margin:4px auto 0;display:block;font-size:0}
+.shutter:active{transform:scale(.94)}
+.hint{min-height:1.5em;text-align:center;color:var(--curtain);font-weight:bold}
+
+/* clapperboard */
+.clap{width:min(300px,100%);margin:6px auto;cursor:pointer;border:none;background:none;padding:0;display:block}
+.clap .stick{height:40px;background:repeating-linear-gradient(120deg,#111 0 22px,#fff 22px 44px);border-radius:6px 6px 0 0;transform-origin:right bottom;transform:rotate(-24deg);transition:transform .12s ease-in}
+.clap.snap .stick{transform:rotate(0)}
+.clap .body{background:#111;color:#fff;border-radius:0 0 10px 10px;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;text-align:right;font-size:.95rem}
+.clap .body span{border-bottom:1px solid #555;padding-bottom:3px}
+.clap .body .wide{grid-column:1/-1;font-family:var(--display);font-size:1.2rem}
+
+.action-btn{width:170px;height:170px;border-radius:50%;margin:8px auto;display:grid;place-items:center;font-size:2rem}
+
+.result img{width:100%;border-radius:16px;display:block;border:4px solid var(--ink)}
+.cut{font-family:var(--display);font-size:2.4rem;color:var(--curtain);text-align:center;line-height:1}
+
+/* edit */
+.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.slot{border:4px solid var(--line);border-radius:16px;padding:0;background:var(--night);overflow:hidden;position:relative;aspect-ratio:3/2}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.slot .num{position:absolute;top:6px;right:6px;background:var(--sun);color:var(--ink);font-family:var(--display);border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.slot .ani{position:absolute;bottom:4px;left:6px;font-family:var(--emoji);font-size:1.3rem}
+.slot.sel{border-color:var(--curtain);transform:scale(.96)}
+
+/* notes panel */
+.notes{border:2px dashed #8FB3D9;border-radius:22px;padding:18px;background:rgba(255,255,255,.5);min-width:0}
+.notes h3{font-size:1.15rem;margin-bottom:8px}
+.notes .eyebrow{font-size:.75rem;letter-spacing:.06em;color:var(--muted)}
+.notes p{margin:0 0 10px;max-width:62ch}
+.notes ul{margin:0 0 10px;padding-inline-start:20px}
+.notes li{margin-bottom:4px}
+.notes .real{background:#FFF4CF;border-radius:12px;padding:10px 12px;font-size:.92rem}
+
+.sig{direction:ltr;text-align:center;font-family:var(--display);font-size:1rem;letter-spacing:.04em;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:0;padding-top:4px}
+.sig .a{color:var(--amber)}
+.sig span.line{font-family:var(--body);font-size:.6rem;letter-spacing:.14em;color:var(--muted)}
+
+/* theater */
+.theater{position:fixed;inset:0;z-index:50;background:var(--night);color:#fff;display:grid;place-items:center;overflow:hidden;padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
+.curtain{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#B82838 0 26px,#E04454 26px 40px,#9E2230 40px 52px);transition:transform 1.6s cubic-bezier(.6,0,.2,1);z-index:3}
+.curtain.l{left:0}.curtain.r{right:0}
+.theater.open .curtain.l{transform:translateX(-96%)}
+.theater.open .curtain.r{transform:translateX(96%)}
+.stage{position:relative;z-index:1;width:min(760px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.marquee{font-family:var(--display);font-size:2.2rem;color:var(--sun)}
+.leader{width:min(60vw,260px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;background:#E8E1D0;color:#222;font-family:var(--display);font-size:7rem;border:8px solid #fff}
+.leader::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(0,0,0,.28) var(--a),transparent 0);animation:sweep .9s linear}
+.leader span{position:relative}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes sweep{from{--a:0deg}to{--a:360deg}}
+.slide{margin:0;width:100%}
+.slide .pic{overflow:hidden;border-radius:10px;border:6px solid #fff;aspect-ratio:3/2}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 2.8s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+.slide figcaption{font-family:var(--display);font-size:1.6rem;margin-top:10px}
+.credits h2{color:var(--sun);font-size:2rem}
+.credits .team{font-family:var(--emoji);font-size:2.6rem;letter-spacing:.1em}
+.credits table{margin:0 auto;border-collapse:collapse}
+.credits td{padding:4px 12px;border-bottom:1px solid rgba(255,255,255,.15)}
+.credits td:first-child{font-family:var(--emoji);font-size:1.4rem}
+.x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:max(12px,env(safe-area-inset-left,0px));z-index:5;background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:99px;padding:6px 14px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+
+<div class="shell" dir="rtl">
+  <main class="app">
+    <header class="top">
+      <div class="brand">זום-זו 🐘<small><span dir="ltr">ZOOM ZOO LAB</span> · מעבדת הקולנוע הקטנה</small><span class="tag">סקיצה · אב-טיפוס</span></div>
+      <div class="top-btns">
+        <button class="chip-btn" id="btnSound" data-act="sound" aria-pressed="true">🔊 קול</button>
+        <button class="chip-btn" id="btnNotes" data-act="notes" aria-pressed="true">הסבר למבוגרים</button>
+      </div>
+    </header>
+    <div class="reel" id="reel" hidden></div>
+    <section id="screen" class="stack" aria-live="polite"></section>
+    <footer class="sig"><span>G.Z <span class="a">a</span>LAB</span><span class="line">APPS BY GAL ZIV MOTION LAB · v1</span></footer>
+  </main>
+  <aside class="notes" id="notes"></aside>
+</div>
+
+<div id="theater" class="theater" dir="rtl" hidden>
+  <div class="curtain l"></div><div class="curtain r"></div>
+  <button class="x" data-act="closeTheater">✕ סגירה</button>
+  <div class="stage" id="stage"></div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const AVATARS=[{e:'🐰',n:'ארנב'},{e:'🦁',n:'אריה'},{e:'🐼',n:'פנדה'},{e:'🦊',n:'שועל'},{e:'🐵',n:'קוף'},{e:'🐧',n:'פינגווין'},{e:'🦄',n:'חד-קרן'},{e:'🐢',n:'צב'}];
+const WHO=[{e:'🐲',n:'דרקון'},{e:'🐶',n:'כלב'},{e:'🤖',n:'רובוט'},{e:'🧙',n:'קוסם'}];
+const WHERE=[{k:'space',e:'🚀',n:'בחלל'},{k:'sea',e:'🌊',n:'בים'},{k:'kitchen',e:'🍳',n:'במטבח'},{k:'forest',e:'🌳',n:'ביער'}];
+const WHAT=[{e:'🔍',n:'מחפש משהו שאבד'},{e:'💎',n:'מוצא אוצר'},{e:'🎭',n:'מתחפש'}];
+const PROPS=[{e:'💎',n:'אוצר'},{e:'🎩',n:'כובע קסמים'},{e:'🎈',n:'בלון'},{e:'🍪',n:'עוגייה'}];
+const FEELINGS=[{e:'😮',n:'מופתע'},{e:'😂',n:'צוחק'},{e:'😢',n:'עצוב'},{e:'😠',n:'כועס'}];
+
+const LENS={
+  wide:{e:'🐘',n:'פיל',size:'שוט רחב'},
+  medium:{e:'🐱',n:'חתול',size:'שוט בינוני'},
+  close:{e:'🐭',n:'עכבר',size:'קלוז-אפ'},
+  low:{e:'🐸',n:'צפרדע',size:'מלמטה'}
+};
+const LENS_ORDER=['wide','medium','close','low'];
+const SHOTS=[
+  {lens:'wide',q:'איפה אנחנו?',say:'הפיל רוצה לראות את כל המקום!'},
+  {lens:'medium',q:'מי הגיבור?',say:'החתול רוצה לראות את הגיבור מהבטן ומעלה!'},
+  {lens:'close',q:'מה הוא מרגיש?',say:'העכבר רוצה לראות רק את הפנים, ממש קרוב!'},
+  {lens:'low',q:'הסוף!',say:'הצפרדע רוצה לצלם מלמטה, כמו גיבור-על!'}
+];
+const RECTS={wide:[0,0,1200,800],medium:[420,270,600,400],close:[555,390,330,220],low:[0,0,1200,800]};
+
+const ROLE={
+  director:{e:'📣',n:'במאי/ת',job:'אומר/ת "אקשן!"'},
+  camera:{e:'🎥',n:'צלם/ת',job:'בוחר/ת חיה ומצלם/ת'},
+  actor:{e:'🎭',n:'שחקן/ית',job:'משחק/ת ובוחר/ת רגש'},
+  props:{e:'🧸',n:'תפאורה',job:'מביא/ה חפץ לסצנה'},
+  clapper:{e:'🎬',n:'קלאפר',job:'מוחא/ת בקלאפר'}
+};
+
+const state={screen:'home',team:[],story:{who:null,where:null,what:null},shot:0,step:'roles',lens:'medium',shots:[],order:[],prop:null,feeling:null,sel:null,sound:true,notes:true};
+
+function roleList(){return state.team.length>=5?['director','camera','actor','props','clapper']:['director','camera','actor','props'];}
+function kidFor(role,s){
+  if(s===undefined)s=state.shot;
+  const roles=roleList();
+  const r=(state.team.length<5&&role==='clapper')?'props':role;
+  const i=roles.indexOf(r);
+  return AVATARS[state.team[(i+s)%state.team.length]];
+}
+function roleTitle(r){
+  if(r==='props'&&state.team.length<5)return 'תפאורה + קלאפר';
+  return ROLE[r].n;
+}
+
+/* ---------- sound & voice ---------- */
+let AC=null;
+function ac(){
+  if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}
+  if(AC&&AC.state==='suspended'){AC.resume().catch(()=>{})}
+  return AC;
+}
+function noise(dur,vol,hp){
+  const a=ac();if(!a||!state.sound)return;
+  const len=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+  const src=a.createBufferSource();src.buffer=b;
+  const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;
+  const g=a.createGain();g.gain.value=vol;
+  src.connect(f);f.connect(g);g.connect(a.destination);src.start();
+}
+function tone(freq,t0,dur,vol,type){
+  const a=ac();if(!a||!state.sound)return;
+  const o=a.createOscillator(),g=a.createGain();
+  o.type=type||'triangle';o.frequency.value=freq;
+  const t=a.currentTime+t0;
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol||0.14,t+0.02);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+0.05);
+}
+const sfx={
+  shutter(){noise(0.1,0.5,1600);setTimeout(()=>noise(0.06,0.4,2600),90)},
+  clap(){noise(0.2,0.9,700)},
+  yay(){[523,659,784,1046].forEach((f,i)=>tone(f,i*0.09,0.28))},
+  oops(){tone(330,0,0.2);tone(262,0.16,0.32)},
+  beep(){tone(880,0,0.16,0.12,'sine')},
+  tick(){tone(1200,0,0.04,0.05,'square')},
+  tune(){[392,494,587,784,659,587,494,587,659,784,988,784].forEach((f,i)=>tone(f,i*0.26,0.34,0.09))}
+};
+function say(text,queue){
+  if(!state.sound)return;
+  try{
+    if(!queue)speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);u.lang='he-IL';u.rate=0.95;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- scene drawing (stands in for the real phone camera) ---------- */
+function rand(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+function emoji(ctx,ch,x,y,size){ctx.font=size+'px '+getComputedStyle(document.documentElement).getPropertyValue('--emoji');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ch,x,y)}
+function drawBackground(ctx,where,horizon){
+  const W=1200,H=800;
+  let g;
+  if(where==='space'){
+    g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0B1033');g.addColorStop(1,'#33307A');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    const r=rand(7);ctx.fillStyle='#fff';
+    for(let i=0;i<110;i++){ctx.globalAlpha=0.4+r()*0.6;ctx.beginPath();ctx.arc(r()*W,r()*horizon,1+r()*2.4,0,7);ctx.fill()}
+    ctx.globalAlpha=1;
+    emoji(ctx,'🪐',1010,150,140);emoji(ctx,'🛰️',240,140,80);
+    ctx.fillStyle='#9AA0BF';ctx.fillRect(0,horizon,W,H-horizon);
+    ctx.fillStyle='#7E84A6';
+    [[150,horizon+80,60],[480,horizon+170,40],[1050,horizon+120,70]].forEach(c=>{ctx.beginPath();ctx.ellipse(c[0],c[1],c[2],c[2]*0.35,0,0,7);ctx.fill()});
+    emoji(ctx,'🚀',230,horizon-60,120);
+  }else if(where==='sea'){
+    g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7FCBFF');g.addColorStop(1,'#E2F5FF');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#FFD447';ctx.beginPath();ctx.arc(1010,140,72,0,7);ctx.fill();
+    ctx.fillStyle='#2E8BD8';ctx.fillRect(0,horizon-190,W,190);
+    ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=5;
+    for(let y=horizon-160;y<horizon;y+=45){ctx.beginPath();for(let x=0;x<=W;x+=40){ctx.lineTo(x,y+Math.sin(x/40)*7)}ctx.stroke()}
+    ctx.fillStyle='#F3D58A';ctx.fillRect(0,horizon,W,H-horizon);
+    emoji(ctx,'⛵',240,horizon-150,110);emoji(ctx,'🐚',300,horizon+150,60);emoji(ctx,'🦀',1080,horizon+170,70);
+  }else if(where==='kitchen'){
+    ctx.fillStyle='#FFE6C9';ctx.fillRect(0,0,W,horizon);
+    ctx.strokeStyle='rgba(180,120,80,.22)';ctx.lineWidth=2;
+    for(let x=0;x<W;x+=60){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,horizon);ctx.stroke()}
+    for(let y=0;y<horizon;y+=60){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+    ctx.fillStyle='#8FD0FF';ctx.fillRect(110,110,280,210);ctx.strokeStyle='#fff';ctx.lineWidth=14;ctx.strokeRect(110,110,280,210);
+    ctx.beginPath();ctx.moveTo(250,110);ctx.lineTo(250,320);ctx.stroke();
+    ctx.fillStyle='#C98A55';ctx.fillRect(0,horizon,W,H-horizon);
+    ctx.fillStyle='#A86C3B';ctx.fillRect(0,horizon,W,22);
+    emoji(ctx,'🍳',230,horizon-40,90);emoji(ctx,'🥕',360,horizon-30,60);emoji(ctx,'☕',1080,horizon-36,70);
+  }else{
+    g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#9FDBFF');g.addColorStop(1,'#E8F8FF');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#8CD48C';ctx.beginPath();ctx.ellipse(300,horizon+20,520,190,0,0,7);ctx.fill();
+    ctx.fillStyle='#74C474';ctx.beginPath();ctx.ellipse(950,horizon+30,520,170,0,0,7);ctx.fill();
+    [[110,horizon-90,210],[300,horizon-120,170],[1080,horizon-110,220],[930,horizon-150,150],[480,horizon-150,130]].forEach(t=>emoji(ctx,'🌲',t[0],t[1],t[2]));
+    ctx.fillStyle='#5DB55D';ctx.fillRect(0,horizon,W,H-horizon);
+    emoji(ctx,'🍄',300,horizon+140,60);emoji(ctx,'🦋',1000,200,60);
+  }
+}
+function drawScene(ctx,low){
+  const st=state.story;
+  ctx.save();
+  if(low){
+    drawBackground(ctx,st.where.k,705);
+    // hero seen from below: huge, slightly stretched upward
+    ctx.save();ctx.translate(600,760);ctx.scale(1,1.12);emoji(ctx,st.who.e,0,-290,560);ctx.restore();
+    emoji(ctx,'✨',220,220,90);emoji(ctx,'✨',990,260,70);emoji(ctx,'⭐',880,120,60);
+  }else{
+    drawBackground(ctx,st.where.k,560);
+    emoji(ctx,st.who.e,720,500,260);
+    if(state.prop)emoji(ctx,state.prop.e,905,600,110);
+    if(state.feeling){
+      ctx.fillStyle='#fff';ctx.strokeStyle='#1B2152';ctx.lineWidth=5;
+      ctx.beginPath();ctx.arc(830,438,44,0,7);ctx.fill();ctx.stroke();
+      emoji(ctx,state.feeling.e,830,442,62);
+    }
+  }
+  ctx.restore();
+}
+function makeWorld(low){const c=document.createElement('canvas');c.width=1200;c.height=800;drawScene(c.getContext('2d'),low);return c}
+
+let vf=null;
+function setupViewfinder(){
+  const c=$('#vfCanvas');if(!c)return;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  const w=c.clientWidth||480;
+  c.width=Math.round(w*dpr);c.height=Math.round(w*dpr*2/3);
+  vf={c,ctx:c.getContext('2d'),world:makeWorld(false),low:makeWorld(true),cur:RECTS[state.lens].slice()};
+  const loop=()=>{
+    if(!vf||!document.body.contains(vf.c)){vf=null;return}
+    const t=RECTS[state.lens];
+    for(let i=0;i<4;i++)vf.cur[i]+=(t[i]-vf.cur[i])*(reduce?1:0.16);
+    const isLow=state.lens==='low',src=isLow?vf.low:vf.world,r=isLow?RECTS.low:vf.cur;
+    vf.ctx.drawImage(src,r[0],r[1],r[2],r[3],0,0,vf.c.width,vf.c.height);
+    requestAnimationFrame(loop);
+  };
+  loop();
+}
+function capture(){
+  const out=document.createElement('canvas');out.width=900;out.height=600;
+  const isLow=state.lens==='low',src=isLow?vf.low:vf.world,r=RECTS[state.lens];
+  out.getContext('2d').drawImage(src,r[0],r[1],r[2],r[3],0,0,900,600);
+  return out.toDataURL('image/jpeg',0.85);
+}
+
+/* ---------- views ---------- */
+function tile(act,v,em,label,on){return `<button class="tile${on?' on':''}" data-act="${act}" data-v="${v}" aria-pressed="${on?'true':'false'}"><span class="em">${em}</span>${label}</button>`}
+
+function vHome(){
+  return `<div class="hero">
+    <h1>בואו נעשה סרט!</h1>
+    <p>ארבע חיות מלמדות איך מצלמים. כל חיה היא סוג אחר של שוט.</p>
+    <div class="zoo">${LENS_ORDER.map(k=>`<div><span class="em">${LENS[k].e}</span>${LENS[k].n}<br><small>${LENS[k].size}</small></div>`).join('')}</div>
+  </div>
+  <div class="row" style="justify-content:space-between">
+    <div><b>מצב קבוצה</b><br><small class="lead">4–5 ילדים · טלפון אחד · סרט אחד</small></div>
+    <button class="big" data-act="go" data-v="team">מתחילים 🎬</button>
+  </div>`;
+}
+function vTeam(){
+  const n=state.team.length,ok=n>=4&&n<=5;
+  return `<div><h2>מי בצוות?</h2><p class="lead">כל ילד לוחץ על חיה אחת. בלי שמות.</p></div>
+  <div class="tiles">${AVATARS.map((a,i)=>tile('avatar',i,a.e,a.n,state.team.includes(i))).join('')}</div>
+  <div class="row" style="justify-content:space-between">
+    <span class="pill">בצוות: ${n} ${ok?'✅':'· צריך 4 או 5'}</span>
+    <button class="big" data-act="go" data-v="story" ${ok?'':'disabled'}>הצוות מוכן</button>
+  </div>`;
+}
+function storyLine(){
+  const s=state.story;
+  if(!(s.who&&s.where&&s.what))return 'בחרו קלף מכל שורה…';
+  return `פעם אחת, ${s.who.e} ${s.who.n} ${s.where.n} ${s.what.n}.`;
+}
+function vStory(){
+  const s=state.story,done=s.who&&s.where&&s.what;
+  const rowOf=(key,arr,q)=>`<div><div class="qlabel">${q}</div><div class="tiles">${arr.map((x,i)=>tile('pick',key+':'+i,x.e,x.n,s[key]===x)).join('')}</div></div>`;
+  return `<div class="row" style="justify-content:space-between"><h2>קלפי סיפור</h2><button class="chip-btn" data-act="randomStory">🎲 הגרלה</button></div>
+  ${rowOf('who',WHO,'מי?')}${rowOf('where',WHERE,'איפה?')}${rowOf('what',WHAT,'מה קורה?')}
+  <div class="story-line">${storyLine()}</div>
+  <button class="big" data-act="startShots" ${done?'':'disabled'}>לסט הצילום 🎥</button>`;
+}
+function shotHead(){
+  const m=SHOTS[state.shot],L=LENS[m.lens];
+  return `<div class="shot-head"><h2>שוט ${state.shot+1}: ${m.q}</h2><span class="pill">${L.e} ${L.n}</span></div>`;
+}
+function turnCard(role,extra){
+  const k=kidFor(role);
+  return `<div class="turn"><span class="kid">${k.e}</span><div><b>תור של ה${k.n}</b><small>${ROLE[role].e} ${roleTitle(role==='clapper'?'clapper':role)}${extra?' · '+extra:''}</small></div></div>`;
+}
+function vShot(){
+  const st=state.step,m=SHOTS[state.shot],L=LENS[m.lens];
+  if(st==='roles'){
+    return `${shotHead()}
+    <p class="lead" style="margin:0">🎡 הגלגל מחליט מי עושה מה בשוט הזה:</p>
+    <div class="roles">${roleList().map(r=>`<div class="role"><span class="re">${ROLE[r].e}</span><div><b>${roleTitle(r)}</b><small>${r==='props'&&state.team.length<5?'מביא/ה חפץ ומוחא/ת בקלאפר':ROLE[r].job}</small></div><span class="kid" data-final="${kidFor(r).e}">${kidFor(r).e}</span></div>`).join('')}</div>
+    <button class="big" data-act="nextStep">יאללה! 👉</button>`;
+  }
+  if(st==='setup'){
+    if(state.shot===1){
+      return `${shotHead()}${turnCard('props','בחר/י חפץ לסצנה')}
+      <div class="tiles">${PROPS.map((p,i)=>tile('prop',i,p.e,p.n,state.prop===p)).join('')}</div>`;
+    }
+    return `${shotHead()}${turnCard('actor','מה הגיבור מרגיש?')}
+    <p class="lead" style="margin:0">תעשה/י את הפרצוף בעצמך, ואז תלחץ/י:</p>
+    <div class="tiles">${FEELINGS.map((f,i)=>tile('feeling',i,f.e,f.n,state.feeling===f)).join('')}</div>`;
+  }
+  if(st==='clap'){
+    return `${shotHead()}${turnCard('clapper','לחצו על הקלאפר!')}
+    <button class="clap" data-act="clap" aria-label="למחוא בקלאפר"><div class="stick"></div><div class="body">
+      <span class="wide">${state.story.who.e} הסרט של הצוות</span>
+      <span>סצנה ${state.shot+1}</span><span>טייק 1</span>
+      <span>במאי/ת: ${kidFor('director').e}</span><span>צלם/ת: ${kidFor('camera').e}</span>
+    </div></button>
+    <p class="center lead" style="margin:0">אומרים בקול: "סצנה ${state.shot+1}, טייק 1!" ומוחאים 👏</p>`;
+  }
+  if(st==='action'){
+    return `${shotHead()}${turnCard('director','כולם מוכנים?')}
+    <p class="center lead" style="margin:0">השחקן/ית בעמדה? הצלם/ת מוכן/ה? אז…</p>
+    <button class="big red action-btn" data-act="action">אקשן!</button>`;
+  }
+  if(st==='shoot'){
+    return `${shotHead()}${turnCard('camera','בחר/י חיה ולחץ/י לצלם')}
+    <div class="mission"><span class="em">${L.e}</span><div class="bubble">${m.say}</div><button class="speak" data-act="speak" aria-label="להשמיע">🔊</button></div>
+    <div class="vf" id="vf"><canvas id="vfCanvas"></canvas>
+      <svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+        <g stroke="rgba(255,255,255,.45)" stroke-width="1" vector-effect="non-scaling-stroke"><line x1="100" y1="0" x2="100" y2="200"/><line x1="200" y1="0" x2="200" y2="200"/><line x1="0" y1="66.7" x2="300" y2="66.7"/><line x1="0" y1="133.3" x2="300" y2="133.3"/></g>
+        <g stroke="#fff" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"><path d="M10 30V10H40"/><path d="M260 10H290V30"/><path d="M10 170V190H40"/><path d="M260 190H290V170"/></g>
+      </svg>
+      <span class="rec">REC</span><span class="lenslabel" id="lensLabel">${LENS[state.lens].e} ${LENS[state.lens].size}</span><div class="flash" id="flash"></div>
+    </div>
+    <div class="lenses">${LENS_ORDER.map(k=>`<button class="lens${state.lens===k?' on':''}" data-act="lens" data-v="${k}" id="lens-${k}" aria-pressed="${state.lens===k}"><span class="em">${LENS[k].e}</span>${LENS[k].n}<small>${LENS[k].size}</small></button>`).join('')}</div>
+    <button class="shutter" data-act="shutter" aria-label="צלם">צלם</button>
+    <div class="hint" id="hint"></div>`;
+  }
+  // done
+  const last=state.shot===3;
+  return `<div class="cut">קאט! 👏</div>
+  <div class="result"><img src="${state.shots[state.shot].img}" alt="השוט שצולם"></div>
+  <div class="mission"><span class="em">${L.e}</span><div class="bubble">יופי! זה בדיוק שוט של ${L.n}. צילם/ה: ${kidFor('camera').e}</div></div>
+  <button class="big green" data-act="nextShot">${last?'לחדר העריכה ✂️':'לשוט הבא 👉 (התפקידים מתחלפים)'}</button>`;
+}
+function vEdit(){
+  return `<div><h2>חדר העריכה ✂️</h2><p class="lead">אוי! השוטים התערבבו. לחצו על תמונה ואז על תמונה אחרת כדי להחליף ביניהן.</p></div>
+  <div class="slots">${state.order.map((si,pos)=>`<button class="slot${state.sel===pos?' sel':''}" data-act="slot" data-v="${pos}" aria-label="מקום ${pos+1}"><img src="${state.shots[si].img}" alt=""><span class="num">${pos+1}</span><span class="ani">${LENS[SHOTS[si].lens].e}</span></button>`).join('')}</div>
+  <div class="story-line">${state.order.map(i=>LENS[SHOTS[i].lens].e).join(' ← ')}</div>
+  <button class="big red" data-act="premiere">🍿 להקרנת הבכורה</button>`;
+}
+
+function renderReel(){
+  const r=$('#reel');
+  if(state.screen!=='shot'&&state.screen!=='edit'){r.hidden=true;return}
+  r.hidden=false;
+  r.innerHTML=SHOTS.map((s,i)=>{const got=state.shots[i];const now=state.screen==='shot'&&i===state.shot;
+    return `<div class="frame${now?' now':''}">${got?`<img src="${got.img}" alt="">`:LENS[s.lens].e}${got?`<span class="badge">${LENS[s.lens].e}</span>`:''}</div>`}).join('');
+}
+
+const NOTES={
+  home:['ברוכים הבאים לסקיצה','<p>זה אב-טיפוס לחיץ שמראה את <b>הזרימה</b> של מצב הקבוצה, מההתחלה ועד הקרנת הבכורה. אפשר לעבור עליו לבד ולשחק את כל התפקידים.</p><p>ארבע החיות הן "שפת הצילום" של האפליקציה: ילד בן 6 לא זוכר "קלוז-אפ", אבל זוכר שהעכבר רוצה להיות ממש קרוב.</p><div class="real"><b>מה מדומה כאן:</b> במקום מצלמת הטלפון יש ציור של סצנה. באפליקציה האמיתית הילדים מצלמים את העולם, וזזים בעצמם קרוב ורחוק.</div>'],
+  team:['שלב 1: הרכבת צוות','<p>כל ילד בוחר חיה. <b>אין שמות ואין תמונות של הילדים</b>, וזה חוסך בעיות פרטיות בבית ספר.</p><ul><li>5 ילדים: 5 תפקידים (במאי, צלם, שחקן, תפאורה, קלאפר).</li><li>4 ילדים: התפאורה והקלאפר מתאחדים לתפקיד אחד.</li></ul>'],
+  story:['שלב 2: קלפי סיפור','<p>במקום לכתוב תסריט, בוחרים 3 קלפים: מי, איפה, ומה קורה. זה כל מה שילד בכיתה א\' צריך כדי שיהיה סיפור.</p><p>כפתור ההגרלה עוזר לקבוצות שמתווכחות יותר מדי. 🙂</p><div class="real">באפליקציה האמיתית הקלפים יכולים להיות גם קלפים מודפסים על השולחן.</div>'],
+  'shot-roles':['שלב 3: הגלגל מחלק תפקידים','<p>לפני כל שוט התפקידים זזים צעד אחד. אחרי 4 שוטים <b>כל ילד היה צלם, במאי, שחקן ותפאורה</b>.</p><p>האפליקציה מחליטה, לא הילדים ולא המורה, וככה כמעט אין ריב על מי מחזיק את הטלפון.</p>'],
+  'shot-setup':['תפקיד לפני הצילום','<p>גם מי שלא מצלם עושה משהו אמיתי: התפאורה בוחרת חפץ (שוט 2), והשחקן/ית בוחר/ת רגש ועושה את הפרצוף (שוט 3).</p><p>ילדים ביישנים יכולים לבחור להיות מאחורי המצלמה, ועדיין להיות חלק.</p>'],
+  'shot-clap':['טקס הקלאפר','<p>זה מה שקורה בסט אמיתי, והילדים מתים על זה. הקלאפר מלמד <b>סדר ותשומת לב</b>: כולם שקטים, מוחאים, ורק אז מתחילים.</p><div class="real">אפשר גם להדפיס קלאפר מנייר לכל קבוצה.</div>'],
+  'shot-action':['"אקשן!"','<p>לבמאי/ת יש רגע משלו: לבדוק שכולם מוכנים ולצעוק "אקשן!". זה מלמד אחריות והובלה, בלי צורך לקרוא או לכתוב.</p>'],
+  'shot-shoot':['הצילום עצמו','<p>החיה מבקשת שוט מסוים, והצלם/ת בוחר/ת את החיה הנכונה. אם הבחירה לא נכונה, החיה רומזת בעדינות, בלי "טעות!" אדום.</p><ul><li>🐘 פיל: שוט רחב, רואים את כל המקום.</li><li>🐱 חתול: שוט בינוני, מהבטן ומעלה.</li><li>🐭 עכבר: קלוז-אפ, רק הפנים.</li><li>🐸 צפרדע: מצלמים מלמטה, הגיבור נראה ענק.</li></ul><div class="real"><b>באפליקציה האמיתית</b> אין כפתורי זום: הילד הולך קרוב או רחוק, או מתכופף לגובה של צפרדע. הכפתורים כאן רק מדמים את זה.</div>'],
+  'shot-done':['קאט!','<p>כל שוט מסתיים בחגיגה קטנה ובתמונה שנכנסת לפס הפילם למעלה. הילדים רואים את הסרט נבנה.</p>'],
+  edit:['שלב 4: חדר העריכה','<p>האפליקציה מערבבת את השוטים בכוונה. הילדים מסדרים אותם מחדש, וזה <b>שיעור העריכה הראשון</b> שלהם: הסדר משנה את הסיפור.</p><p>אין תשובה "נכונה". סדר אחר יוצר סרט אחר, וגם זה בסדר.</p>'],
+  premiere:['שלב 5: הקרנת בכורה','<p>וילון, ספירה לאחור של סרט ישן, מוזיקה, כתוביות. בכיתה מקרינים את כל הסרטים על המסך הגדול כמו פסטיבל.</p>']
+};
+function renderNotes(){
+  const n=$('#notes');
+  n.hidden=!state.notes;
+  const key=state.screen==='shot'?'shot-'+state.step:state.screen;
+  const d=NOTES[key]||NOTES.home;
+  n.innerHTML=`<div class="eyebrow">הסבר למבוגרים · לא מופיע לילדים</div><h3>${d[0]}</h3>${d[1]}`;
+}
+
+function render(){
+  const fn={home:vHome,team:vTeam,story:vStory,shot:vShot,edit:vEdit}[state.screen];
+  $('#screen').innerHTML=fn();
+  renderReel();renderNotes();
+  if(state.screen==='shot'&&state.step==='shoot')setupViewfinder();
+  if(state.screen==='shot'&&state.step==='roles')spinWheel();
+}
+
+function spinWheel(){
+  if(reduce)return;
+  const kids=[...document.querySelectorAll('.role .kid')];
+  const pool=state.team.map(i=>AVATARS[i].e);
+  kids.forEach((el,idx)=>{
+    let n=0;const stop=8+idx*3;
+    const t=setInterval(()=>{
+      if(!document.body.contains(el)){clearInterval(t);return}
+      if(n>=stop){el.textContent=el.dataset.final;clearInterval(t);sfx.tick();return}
+      el.textContent=pool[(n+idx)%pool.length];n++;
+    },90);
+  });
+}
+
+/* ---------- actions ---------- */
+function stepsFor(s){return (s===1||s===2)?['roles','setup','clap','action','shoot','done']:['roles','clap','action','shoot','done']}
+function advance(){const st=stepsFor(state.shot);state.step=st[st.indexOf(state.step)+1];render();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+
+const ACT={
+  go(v){state.screen=v;render()},
+  avatar(v){const i=+v,t=state.team,k=t.indexOf(i);if(k>=0)t.splice(k,1);else if(t.length<5)t.push(i);sfx.tick();render()},
+  pick(v){const [key,i]=v.split(':');const arr={who:WHO,where:WHERE,what:WHAT}[key];state.story[key]=arr[+i];sfx.tick();render()},
+  randomStory(){const r=a=>a[Math.floor(Math.random()*a.length)];state.story={who:r(WHO),where:r(WHERE),what:r(WHAT)};sfx.yay();render()},
+  startShots(){state.screen='shot';state.shot=0;state.step='roles';state.shots=[];state.prop=null;state.feeling=null;state.lens='medium';render()},
+  nextStep(){advance()},
+  prop(v){state.prop=PROPS[+v];sfx.tick();setTimeout(advance,350);render()},
+  feeling(v){state.feeling=FEELINGS[+v];sfx.tick();setTimeout(advance,350);render()},
+  clap(v,b){b.classList.add('snap');sfx.clap();setTimeout(advance,650)},
+  action(){sfx.beep();say('אקשן!');say(SHOTS[state.shot].say,true);advance()},
+  speak(){say(SHOTS[state.shot].say)},
+  lens(v){
+    const wasLow=state.lens==='low';state.lens=v;sfx.tick();
+    document.querySelectorAll('.lens').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+    $('#lensLabel').textContent=LENS[v].e+' '+LENS[v].size;
+    if(wasLow!==(v==='low')){const el=$('#vf');el.classList.remove('whip');void el.offsetWidth;el.classList.add('whip')}
+    $('#hint').textContent='';
+  },
+  shutter(){
+    const m=SHOTS[state.shot];
+    const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+    sfx.shutter();
+    if(state.lens!==m.lens){
+      const want=LENS[m.lens],got=LENS[state.lens];
+      $('#hint').textContent=`${want.e} "זה צילום של ${got.n}… אני ה${want.n}! נסו את הכפתור שלי"`;
+      sfx.oops();
+      const b=$('#lens-'+m.lens);b.classList.remove('wiggle');void b.offsetWidth;b.classList.add('wiggle');
+      return;
+    }
+    state.shots[state.shot]={img:capture()};
+    setTimeout(()=>{sfx.yay();state.step='done';render()},380);
+  },
+  nextShot(){
+    if(state.shot===3){
+      let o;do{o=shuffle([0,1,2,3])}while(o.join()==='0,1,2,3');
+      state.order=o;state.sel=null;state.screen='edit';render();return;
+    }
+    state.shot++;state.step='roles';render();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  },
+  slot(v){
+    const p=+v;
+    if(state.sel===null){state.sel=p}
+    else if(state.sel===p){state.sel=null}
+    else{const o=state.order;[o[state.sel],o[p]]=[o[p],o[state.sel]];state.sel=null;sfx.tick()}
+    render();
+  },
+  premiere(){premiere()},
+  closeTheater(){closeTheater()},
+  again(){premiere()},
+  newFilm(){closeTheater();state.story={who:null,where:null,what:null};state.screen='story';render()},
+  sound(){state.sound=!state.sound;const b=$('#btnSound');b.setAttribute('aria-pressed',state.sound);b.textContent=state.sound?'🔊 קול':'🔇 שקט';try{if(!state.sound)speechSynthesis.cancel()}catch(e){}},
+  notes(){state.notes=!state.notes;$('#btnNotes').setAttribute('aria-pressed',state.notes);renderNotes()}
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  ac();
+  const f=ACT[b.dataset.act];if(f)f(b.dataset.v,b);
+});
+
+/* ---------- premiere ---------- */
+let showToken=0;
+function caption(i){
+  const s=state.story;
+  return [`פעם אחת, ${s.where.n}…`,`ה${s.who.n} ${s.what.n}`,`ה${s.who.n} ${state.feeling?state.feeling.n:'מופתע'}!`,`ה${s.who.n} הוא גיבור! הסוף.`][i];
+}
+async function premiere(){
+  const tok=++showToken,T=$('#theater'),st=$('#stage');
+  T.hidden=false;T.classList.remove('open');
+  renderNotesPremiere();
+  st.innerHTML='<div class="marquee">הקרנת בכורה</div>';
+  await sleep(350);if(tok!==showToken)return;
+  T.classList.add('open');sfx.yay();
+  await sleep(1700);
+  for(const n of [3,2,1]){
+    if(tok!==showToken)return;
+    st.innerHTML=`<div class="leader"><span>${n}</span></div>`;sfx.beep();await sleep(950);
+  }
+  if(tok!==showToken)return;
+  sfx.tune();
+  for(const i of state.order){
+    if(tok!==showToken)return;
+    const s=state.shots[i];
+    st.innerHTML=`<figure class="slide"><div class="pic"><img src="${s.img}" alt=""></div><figcaption>${caption(i)}</figcaption></figure>`;
+    say(caption(i));
+    await sleep(2800);
+  }
+  if(tok!==showToken)return;
+  sfx.yay();
+  const team=state.team.map(i=>AVATARS[i].e).join('');
+  st.innerHTML=`<div class="credits stack">
+    <h2>${state.story.who.e} הסרט של הצוות</h2>
+    <div class="team">${team}</div>
+    <p style="margin:0;opacity:.85">מי צילם כל שוט:</p>
+    <table><tbody>${SHOTS.map((s,i)=>`<tr><td>${LENS[s.lens].e}</td><td>${LENS[s.lens].size}</td><td style="font-family:var(--emoji);font-size:1.4rem">${kidFor('camera',i).e}</td></tr>`).join('')}</tbody></table>
+    <p style="margin:0;opacity:.85">כל אחד בצוות היה במאי, צלם ושחקן!</p>
+    <div class="row" style="justify-content:center"><button class="big" data-act="again">▶ שוב</button><button class="big green" data-act="newFilm">סרט חדש</button></div>
+  </div>`;
+}
+function renderNotesPremiere(){const d=NOTES.premiere;$('#notes').innerHTML=`<div class="eyebrow">הסבר למבוגרים · לא מופיע לילדים</div><h3>${d[0]}</h3>${d[1]}`}
+function closeTheater(){showToken++;const T=$('#theater');T.classList.remove('open');T.hidden=true;try{speechSynthesis.cancel()}catch(e){}renderNotes()}
+
+render();
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "name": "זום-זו · ZOOM ZOO LAB",
+  "short_name": "זום-זו",
+  "description": "מעבדת הקולנוע הקטנה: ארבע חיות מלמדות ילדים איך מצלמים סרט ביחד.",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#DDEFFF",
+  "theme_color": "#DDEFFF",
+  "icons": [
+    {
+      "src": "icons/zoomzoo-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/zoomzoo-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/zoomzoo-icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/zoomzoo-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
