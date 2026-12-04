@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>זום-זו · ZOOM ZOO LAB</title>
+<title>ZOOM ZOO · זוּם-זוּ</title>
 <meta name="description" content="מעבדת הקולנוע הקטנה: ארבע חיות מלמדות ילדים איך מצלמים סרט ביחד.">
 <meta name="theme-color" content="#F6B862">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,8 +12,8 @@
 <link rel="apple-touch-icon" href="icons/zoomzoo-icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="זום-זו">
-<meta property="og:title" content="זום-זו · ZOOM ZOO LAB">
+<meta name="apple-mobile-web-app-title" content="ZOOM ZOO">
+<meta property="og:title" content="ZOOM ZOO · זוּם-זוּ">
 <meta property="og:description" content="מעבדת הקולנוע הקטנה: ארבע חיות מלמדות ילדים איך מצלמים סרט ביחד.">
 <meta property="og:image" content="https://gzfilm.github.io/zoom-zoo/icons/zoomzoo-icon-512.png">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}</style>
@@ -112,11 +112,23 @@ body.home{padding:0}
 .finder i:nth-child(3){bottom:0;left:0;border-width:0 0 8px 8px;border-bottom-left-radius:14px}
 .finder i:nth-child(4){bottom:0;right:0;border-width:0 8px 8px 0;border-bottom-right-radius:14px}
 @keyframes focus{from{transform:scale(1.25);opacity:0}}
-.title{position:relative;text-align:center;padding:92px 24px 0}
-.title h1{font-size:clamp(5.2rem,min(27vw,24vh),13rem);line-height:.86;font-weight:700;white-space:nowrap}
-.title h1 span{display:inline-block;animation:zoom .65s calc(var(--n)*.09s + .15s) cubic-bezier(.2,1.5,.4,1) both}
+.title{position:relative;text-align:center;padding:100px 12px 0}
+.title h1{font-size:clamp(2.6rem,min(16vw,22vh),10.5rem);line-height:.86;font-weight:700;white-space:nowrap}
+.title h1 svg{width:5.6em;height:auto;display:block;margin:0 auto;overflow:visible}
+.title .ltr,.title .pupil,.title .lock,.title .recdot{transform-box:fill-box;transform-origin:center}
+.title .ltr{animation:zoom .65s calc(var(--n)*.09s + .15s) cubic-bezier(.2,1.5,.4,1) both}
+.title .pupil{animation:pupil .7s 1.3s cubic-bezier(.3,1.6,.5,1) both}
+.title .lock{animation:lock .7s 1.9s cubic-bezier(.3,1.5,.5,1) both}
+.title .lockdot{animation:lockdot .2s 2.5s both}
+.title .recdot{animation:recdot 1.6s 2.8s ease-in-out infinite}
+@keyframes pupil{from{transform:scale(.5)}}
+@keyframes lock{from{transform:scale(1.35);opacity:0}}
+@keyframes lockdot{from{fill:#B9B2A8}}
+@keyframes recdot{50%{transform:scale(.84)}}
 @keyframes zoom{from{transform:scale(3.2);opacity:0}}
-.title .en{display:block;direction:ltr;font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,3.6vw,2rem);letter-spacing:.2em;margin:10px -.2em 0 0}
+.title .he{display:block;font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,7vw,3.8rem);line-height:1;margin-top:12px}
+.title .vav{font-style:normal;position:relative;display:inline-block;padding-inline-end:.31em}
+.title .vav::after{content:"";position:absolute;left:.06em;top:calc(50% - .08em);width:.2em;height:.2em;border-radius:50%;background:#E5322D}
 .scene{position:relative;flex:1 1 0;min-height:230px;width:100%;display:block;margin-top:12px}
 .scene.tall{display:none}
 .an{animation:rise .75s calc(var(--d)*.16s + .6s) cubic-bezier(.2,1.25,.4,1) both}
@@ -140,7 +152,7 @@ body.home{padding:0}
 .band .sig .line{color:#FFF6EC;opacity:.6;font-weight:400}
 @media (orientation:portrait){.scene.wide{display:none}.scene.tall{display:block}}
 @media (orientation:landscape) and (min-height:521px){
-  .title{padding-top:34px}.title h1{font-size:clamp(5.2rem,22vh,12rem)}
+  .title{padding-top:34px}.title h1{font-size:clamp(3.6rem,min(9vw,20vh),9rem)}
   .band{padding-top:14px;gap:10px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}
   .band .levels{width:min(860px,100%)}.band .fine{display:none}
   .level{flex-direction:row;justify-content:center;gap:4px 14px;padding:8px 14px}.level svg{width:70px;height:56px}
@@ -149,11 +161,11 @@ body.home{padding:0}
   .gate{flex-direction:row-reverse}.band{flex:0 0 40%;min-width:0;justify-content:center;gap:10px;padding-block:10px}.band h2{font-size:1.3rem}.band .fine{display:none}
   .levels{gap:8px}.level{font-size:1.4rem;padding:8px 4px}.level svg{width:64px;height:50px}.level small{font-size:.85rem}
   .home .top{left:40px;right:calc(40% + 40px)}.home #btnMenu{padding:0}.home #btnMenu span{display:none}
-  .title{padding-top:34px}.title h1{font-size:min(26vh,11vw)}.title .en{font-size:.85rem;margin-top:4px}.scene{min-height:0;margin-top:4px}
+  .title{padding-top:34px}.title h1{font-size:min(20vh,6.2vw)}.title .he{font-size:1.7rem;margin-top:4px}.scene{min-height:0;margin-top:4px}
 }
 @media (max-width:430px){.level{font-size:1.6rem}}
 @media (orientation:portrait) and (max-height:700px){
-  .title{padding-top:88px}.title h1{font-size:4.6rem}.title .en{font-size:1rem;margin-top:4px}.scene{min-height:190px;margin-top:6px}
+  .title{padding-top:88px}.title h1{font-size:16vw}.title .he{font-size:2rem;margin-top:6px}.scene{min-height:190px;margin-top:6px}
   .band{padding-top:10px;gap:8px}.band h2{font-size:1.35rem}.band .fine{display:none}.level{padding:6px 4px 8px}.level svg{width:60px;height:46px}.level small{font-size:.95rem}
 }
 /* the signature sits at the very bottom of the screen, away from the buttons */
@@ -364,6 +376,7 @@ body:not(.home) .shell:has(.notes[hidden]){grid-template-columns:minmax(0,1fr)}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  .title .recdot{animation:none!important}
 }
 </style>
 
@@ -403,14 +416,15 @@ body:not(.home) .shell:has(.notes[hidden]){grid-template-columns:minmax(0,1fr)}
 <script>
 (function(){
 /* ---------- version: shown in the menu and at the bottom. With every update: raise it, add to CHANGES, and raise CACHE in sw.js ---------- */
-var APP_VERSION='4';
+var APP_VERSION='5';
 var APP_DATE='04.12.2026';
 var APP_URL='https://gzfilm.github.io/zoom-zoo/';
 var CHANGES=[
+  {v:'5',d:'04.12.2026',items:['השם ZOOM ZOO מופיע בגדול, ומתחתיו בעברית עם נקודה אדומה, כדי שיקראו אותו נכון','הכותרת מצוירת: עיניים, סימן פוקוס וכפתור הקלטה']},
   {v:'4',d:'04.12.2026',items:['בחדר העריכה מופיע הסיפור שצילמתם, ולפיו מסדרים את השוטים. לוחצים על שורה כדי לשמוע אותה','כל ילד בצוות מקבל כרטיס. כשאוספים את כולם נפתח הפרס: הפוסטר של הסרט','כיתה א׳: בפוסטר כל הצוות מצטלם ביחד עם הגיבור','הלוגו ירד לתחתית המסך']},
   {v:'3',d:'03.12.2026',items:['מסך פתיחה חדש: הקוף מצלם את החבורה. אפשר גם ללחוץ על החיות','תפריט חדש: התקנה במסך הבית, שיתוף, רענון, בדיקת עדכונים ועוד','הפיל, החתול, העכבר והצפרדע מצוירים מחדש','יצאתם הביתה באמצע סרט? אפשר להמשיך אותו']},
   {v:'2',d:'03.12.2026',items:['כיתה א׳: מצלמים במצלמה אמיתית, עם קו מקווקו בצורת הגיבור','גן: מצלמים סצנה מצוירת, בלי מצלמה','אריה הצטרף לגיבורים']},
-  {v:'1',d:'03.12.2026',items:['זום-זו בכתובת משלה, עם אייקון משלה. עובדת גם בלי אינטרנט, אחרי פתיחה ראשונה']}
+  {v:'1',d:'03.12.2026',items:['זוּם-זוּ בכתובת משלה, עם אייקון משלה. עובדת גם בלי אינטרנט, אחרי פתיחה ראשונה']}
 ];
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -770,11 +784,23 @@ function tile(act,v,em,label,on){return `<button class="tile${on?' on':''}" data
 /* the opening scene: the monkey films the group from the app icon (drawings from icon/concepts/zz-final.js) */
 const GROUP="<g class=\"an an1\"><g data-act=\"poke\" data-v=\"0\"><path d=\"M646 600 L628 330 H722 L728 600Z\" fill=\"#FCDDB0\"/><g fill=\"#C8761F\"><ellipse cx=\"664\" cy=\"452\" rx=\"20\" ry=\"26\"/><ellipse cx=\"710\" cy=\"408\" rx=\"15\" ry=\"20\"/><ellipse cx=\"648\" cy=\"388\" rx=\"12\" ry=\"16\"/></g><path d=\"M634 228 Q560 192 548 226 Q566 272 634 262Z M716 228 Q790 192 802 226 Q784 272 716 262Z\" fill=\"#FCDDB0\"/><path d=\"M646 190 V136 M704 190 V136\" stroke=\"#0E1114\" stroke-width=\"18\" stroke-linecap=\"round\"/><circle cx=\"646\" cy=\"128\" r=\"17\" fill=\"#0E1114\"/><circle cx=\"704\" cy=\"128\" r=\"17\" fill=\"#0E1114\"/><path d=\"M610 230 Q612 168 675 168 Q738 168 740 230 L728 330 Q720 384 675 384 Q630 384 622 330Z\" fill=\"#FCDDB0\"/><ellipse cx=\"675\" cy=\"336\" rx=\"60\" ry=\"46\" fill=\"#FFF6EC\"/><circle cx=\"656\" cy=\"322\" r=\"7\" fill=\"#0E1114\"/><circle cx=\"694\" cy=\"322\" r=\"7\" fill=\"#0E1114\"/><path d=\"M648 346 Q675 368 702 346\" fill=\"none\" stroke=\"#0E1114\" stroke-width=\"10\" stroke-linecap=\"round\"/><circle cx=\"640\" cy=\"242\" r=\"17\" fill=\"#0E1114\"/><circle cx=\"710\" cy=\"242\" r=\"17\" fill=\"#0E1114\"/><circle cx=\"645\" cy=\"236\" r=\"5\" fill=\"#FFF6EC\"/><circle cx=\"715\" cy=\"236\" r=\"5\" fill=\"#FFF6EC\"/><rect x=\"646\" y=\"590\" width=\"82\" height=\"300\" fill=\"#FCDDB0\"/></g></g><g class=\"an an2\"><g data-act=\"poke\" data-v=\"1\"><g transform=\"translate(-524 -116) scale(1.2)\"><path d=\"M584 900 Q584 700 724 700 Q864 700 864 900Z\" fill=\"#0E1114\"/><ellipse cx=\"590\" cy=\"560\" rx=\"78\" ry=\"96\" fill=\"#0E1114\"/><ellipse cx=\"858\" cy=\"560\" rx=\"78\" ry=\"96\" fill=\"#0E1114\"/><ellipse cx=\"590\" cy=\"564\" rx=\"46\" ry=\"64\" fill=\"#FCDDB0\"/><ellipse cx=\"858\" cy=\"564\" rx=\"46\" ry=\"64\" fill=\"#FCDDB0\"/><path d=\"M616 560 Q620 430 724 430 Q828 430 832 560 V900 H616Z\" fill=\"#0E1114\"/><circle cx=\"680\" cy=\"540\" r=\"15\" fill=\"#FFF6EC\"/><circle cx=\"768\" cy=\"540\" r=\"15\" fill=\"#FFF6EC\"/><path d=\"M690 586 V652 Q690 722 752 722 H788 Q810 722 810 701 Q810 680 788 680 H772 Q756 680 756 664 V586\" fill=\"none\" stroke=\"#F0A94C\" stroke-width=\"11\" stroke-linecap=\"round\"/></g></g></g><g class=\"an an3\"><g data-act=\"poke\" data-v=\"2\"><g transform=\"translate(-638 -560) scale(1.15)\"><circle cx=\"822\" cy=\"740\" r=\"28\" fill=\"#FFF6EC\"/><circle cx=\"900\" cy=\"740\" r=\"28\" fill=\"#FFF6EC\"/><circle cx=\"861\" cy=\"790\" r=\"52\" fill=\"#FFF6EC\"/><circle cx=\"844\" cy=\"784\" r=\"8\" fill=\"#0E1114\"/><circle cx=\"878\" cy=\"784\" r=\"8\" fill=\"#0E1114\"/><circle cx=\"861\" cy=\"808\" r=\"9\" fill=\"#E0402F\"/><circle cx=\"820\" cy=\"736\" r=\"14\" fill=\"#F0A94C\"/><circle cx=\"902\" cy=\"736\" r=\"14\" fill=\"#F0A94C\"/><path d=\"M842 822 Q861 836 880 822\" fill=\"none\" stroke=\"#0E1114\" stroke-width=\"7\" stroke-linecap=\"round\"/></g></g></g><g class=\"an an4\"><g data-act=\"poke\" data-v=\"3\"><g transform=\"translate(-6 34)\"><g transform=\"translate(742 640) scale(1.12)\"><rect x=\"-78\" y=\"70\" width=\"156\" height=\"240\" fill=\"#FFF6EC\"/><path d=\"M-78 168 L-24 190 L-78 206Z M78 168 L24 190 L78 206Z\" fill=\"#0E1114\"/><g stroke=\"#0E1114\" stroke-width=\"14\" stroke-linejoin=\"round\"><path d=\"M-64 -112 Q-124 -150 -108 -208 Q-54 -190 -34 -128Z M64 -112 Q124 -150 108 -208 Q54 -190 34 -128Z\" fill=\"#FFF6EC\"/></g><path d=\"M-34 -110 V-176 Q-18 -206 0 -182 Q18 -206 34 -176 V-110Z\" fill=\"#0E1114\"/><path d=\"M-100 -80 Q-96 -128 0 -134 Q96 -128 100 -80 Q90 30 72 100 H-72 Q-90 30 -100 -80Z\" fill=\"#FFF6EC\"/><path d=\"M-20 -134 H20 L0 -50Z M-100 -92 L-50 -84 L-99 -62Z M100 -92 L50 -84 L99 -62Z M-92 -8 L-36 8 L-84 24Z M92 -8 L36 8 L84 24Z\" fill=\"#0E1114\"/><circle cx=\"-50\" cy=\"-38\" r=\"19\" fill=\"#0E1114\"/><circle cx=\"50\" cy=\"-38\" r=\"19\" fill=\"#0E1114\"/><circle cx=\"-44\" cy=\"-45\" r=\"6\" fill=\"#FFF6EC\"/><circle cx=\"56\" cy=\"-45\" r=\"6\" fill=\"#FFF6EC\"/><ellipse cx=\"0\" cy=\"88\" rx=\"88\" ry=\"58\" fill=\"#0E1114\"/><circle cx=\"-30\" cy=\"72\" r=\"9\" fill=\"#FFF6EC\"/><circle cx=\"30\" cy=\"72\" r=\"9\" fill=\"#FFF6EC\"/><path d=\"M-38 102 Q0 128 38 102\" fill=\"none\" stroke=\"#FFF6EC\" stroke-width=\"11\" stroke-linecap=\"round\"/></g></g></g></g>";
 const MONKEY="<g class=\"an an5\"><g data-act=\"poke\" data-v=\"4\"><rect x=\"160\" y=\"540\" width=\"300\" height=\"480\" rx=\"140\" fill=\"#0E1114\"/><circle cx=\"118\" cy=\"392\" r=\"78\" fill=\"#0E1114\"/><circle cx=\"118\" cy=\"392\" r=\"42\" fill=\"#FCDDB0\"/><circle cx=\"494\" cy=\"392\" r=\"78\" fill=\"#0E1114\"/><circle cx=\"494\" cy=\"392\" r=\"42\" fill=\"#FCDDB0\"/><circle cx=\"306\" cy=\"380\" r=\"196\" fill=\"#0E1114\"/><path d=\"M306 168 Q286 120 320 92 M318 176 Q330 130 366 124\" fill=\"none\" stroke=\"#0E1114\" stroke-width=\"22\" stroke-linecap=\"round\"/><circle cx=\"244\" cy=\"362\" r=\"84\" fill=\"#FCDDB0\"/><circle cx=\"368\" cy=\"362\" r=\"84\" fill=\"#FCDDB0\"/><ellipse cx=\"306\" cy=\"462\" rx=\"132\" ry=\"94\" fill=\"#FCDDB0\"/><circle cx=\"374\" cy=\"362\" r=\"28\" fill=\"#0E1114\"/><circle cx=\"384\" cy=\"352\" r=\"9\" fill=\"#FFF6EC\"/><path d=\"M208 372 Q240 340 274 372\" fill=\"none\" stroke=\"#0E1114\" stroke-width=\"18\" stroke-linecap=\"round\"/><circle cx=\"290\" cy=\"432\" r=\"8\" fill=\"#0E1114\"/><circle cx=\"322\" cy=\"432\" r=\"8\" fill=\"#0E1114\"/><path d=\"M236 476 Q306 548 376 476\" fill=\"none\" stroke=\"#0E1114\" stroke-width=\"18\" stroke-linecap=\"round\"/><circle cx=\"640\" cy=\"392\" r=\"92\" fill=\"#FFF6EC\" stroke=\"#0E1114\" stroke-width=\"22\" stroke-linejoin=\"round\"/><circle cx=\"640\" cy=\"346\" r=\"18.400000000000002\" fill=\"#0E1114\" transform=\"rotate(0 640 392)\"/><circle cx=\"640\" cy=\"346\" r=\"18.400000000000002\" fill=\"#0E1114\" transform=\"rotate(120 640 392)\"/><circle cx=\"640\" cy=\"346\" r=\"18.400000000000002\" fill=\"#0E1114\" transform=\"rotate(240 640 392)\"/><circle cx=\"640\" cy=\"392\" r=\"9.200000000000001\" fill=\"#0E1114\"/><circle cx=\"812\" cy=\"412\" r=\"74\" fill=\"#FFF6EC\" stroke=\"#0E1114\" stroke-width=\"22\" stroke-linejoin=\"round\"/><circle cx=\"812\" cy=\"375\" r=\"14.8\" fill=\"#0E1114\" transform=\"rotate(0 812 412)\"/><circle cx=\"812\" cy=\"375\" r=\"14.8\" fill=\"#0E1114\" transform=\"rotate(120 812 412)\"/><circle cx=\"812\" cy=\"375\" r=\"14.8\" fill=\"#0E1114\" transform=\"rotate(240 812 412)\"/><circle cx=\"812\" cy=\"412\" r=\"7.4\" fill=\"#0E1114\"/><path d=\"M874 560 L962 510 V686 L874 640Z\" fill=\"#FFF6EC\" stroke=\"#0E1114\" stroke-width=\"22\" stroke-linejoin=\"round\"/><rect x=\"560\" y=\"490\" width=\"316\" height=\"206\" rx=\"28\" fill=\"#FFF6EC\" stroke=\"#0E1114\" stroke-width=\"22\" stroke-linejoin=\"round\"/><circle class=\"recdot\" cx=\"806\" cy=\"556\" r=\"20\" fill=\"#E0402F\"/><path d=\"M380 660 Q480 800 640 728\" fill=\"none\" stroke=\"#0E1114\" stroke-width=\"76\" stroke-linecap=\"round\"/><g fill=\"#FCDDB0\" stroke=\"#0E1114\" stroke-width=\"14\"><rect x=\"622\" y=\"626\" width=\"46\" height=\"112\" rx=\"23\"/><rect x=\"664\" y=\"622\" width=\"46\" height=\"116\" rx=\"23\"/><rect x=\"706\" y=\"630\" width=\"46\" height=\"106\" rx=\"23\"/></g></g></g>";
+/* the title is drawn, so it needs no font: eyes in ZOOM, a focus mark and a record button in ZOO */
+const TITLE=(()=>{
+  const K='#0E1114',C='#FFF6EC',o=(x,y,q,f,c)=>'<circle'+(c?' class="'+c+'"':'')+' cx="'+x+'" cy="'+y+'" r="'+q+'" fill="'+f+'"/>';
+  const stroke=d=>'<path d="'+d+'" fill="none" stroke="'+K+'" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>';
+  const ring=q=>o(72,72,72,K)+o(72,72,q,C);
+  const Z=stroke('M20 21H94L20 123H96'),M=stroke('M19 123V21L75 92L131 21V123');
+  const eye=ring(54)+'<g class="pupil">'+o(58,84,30,K)+o(68,73,10,C)+'</g>';
+  const focus=ring(57)+'<path class="lock" d="M40 57V40H57M87 40H104V57M104 87V104H87M57 104H40V87" fill="none" stroke="'+K+'" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'+o(72,72,12,'#1FAE54','lockdot');
+  const rec=ring(57)+o(72,72,42,'#E5322D','recdot');
+  let x=0;const s=[[Z,120],[eye,152],[eye,152],[M,150],[null,44],[Z,120],[focus,152],[rec,144]].map(([g,w],i)=>{const p=g?'<g transform="translate('+x+' 0)"><g class="ltr" style="--n:'+i+'">'+g+'</g></g>':'';x+=w;return p}).join('');
+  return '<svg viewBox="0 0 '+x+' 144" aria-hidden="true">'+s+'</svg>';
+})();
 function vHome(){
-  const title=[...'זום-זו'].map((c,i)=>'<span style="--n:'+i+'">'+c+'</span>').join('');
+  const vav='<i class="vav">ו</i>';
   return `<div class="gate"><div class="sky">
     <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="title"><h1 aria-label="זום-זו">${title}</h1><span class="en">ZOOM ZOO LAB</span></div>
+    <div class="title"><h1 aria-label="ZOOM ZOO" dir="ltr">${TITLE}</h1><span class="he" role="img" aria-label="זוּם-זוּ">ז${vav}ם-ז${vav}</span></div>
     <svg class="scene wide" viewBox="0 96 1640 776" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g transform="translate(730 0)">${GROUP}</g><g transform="translate(0 106) scale(.8)">${MONKEY}</g></svg>
     <svg class="scene tall" viewBox="0 0 1000 1150" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g transform="translate(90 -100)">${GROUP}</g><path d="M-900 760Q300 600 1000 690T1900 700V1400H-900Z" fill="#D9862A"/><g transform="translate(30 522) scale(.66)">${MONKEY}</g></svg>
   </div>
@@ -800,7 +826,7 @@ const IS_ANDROID=/Android/i.test(navigator.userAgent);
 const IOS_SAFARI=IS_IOS&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
 function isInstalled(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
-window.addEventListener('appinstalled',()=>{installPrompt=null;toast('זום-זו הותקנה! מעכשיו פותחים מהאייקון.')});
+window.addEventListener('appinstalled',()=>{installPrompt=null;toast('זוּם-זוּ הותקנה! מעכשיו פותחים מהאייקון.')});
 function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},3500)}
 const ico=d=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
 const MI={
@@ -822,7 +848,7 @@ function menuPanel(){
   const it=(act,v,ic,label,sub)=>'<button role="menuitem" data-act="'+act+'" data-v="'+v+'"'+(armed===act?' class="armed"':'')+'>'+ic+'<span><b>'+label+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span></button>';
   return '<button class="menuveil" data-act="menu" aria-label="סגירת התפריט" tabindex="-1"></button><nav class="menu" id="mainmenu" role="menu" aria-label="תפריט">'
     +it('home','',MI.home,'בית',state.screen!=='home'&&inFilm()?'אפשר לחזור ולהמשיך את הסרט':'מסך הפתיחה')
-    +(isInstalled()?'':it('install','',MI.install,'התקנה במסך הבית','עם האייקון של זום-זו'))
+    +(isInstalled()?'':it('install','',MI.install,'התקנה במסך הבית','עם האייקון של זוּם-זוּ'))
     +it('share','',MI.share,'שיתוף','שליחת הקישור להורים ולחברים')
     +it('refresh','',MI.refresh,'רענון',armed==='refresh'?'הסרט שצילמתם יימחק. לוחצים שוב כדי לרענן':'אם משהו נתקע')
     +it('update','',MI.update,'בדיקת עדכונים','גרסה '+APP_VERSION)
@@ -832,7 +858,7 @@ function menuPanel(){
     +'<div class="menufoot">עדכון אחרון: '+APP_DATE+' · גרסה '+APP_VERSION+'</div></nav>';
 }
 function renderTop(){
-  $('#top').innerHTML='<div class="brand"><img src="icons/zoomzoo-icon-192.png" alt="">זום-זו</div><div class="top-btns">'
+  $('#top').innerHTML='<div class="brand"><img src="icons/zoomzoo-icon-192.png" alt="">ZOOM ZOO</div><div class="top-btns">'
     +'<button class="tbtn round" id="btnSound" data-act="sound" aria-pressed="'+state.sound+'" aria-label="קול">'+(state.sound?MI.on:MI.off)+'</button>'
     +'<button class="tbtn" id="btnMenu" data-act="menu" aria-label="תפריט" aria-expanded="'+menuOpen+'" aria-controls="mainmenu">'+MI.menu+'<span>תפריט</span></button></div>'+(menuOpen?menuPanel():'');
 }
@@ -840,20 +866,20 @@ function closeMenu(){menuOpen=false;armed='';renderTop()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen){closeMenu();$('#btnMenu').focus()}});
 const backBtn='<button class="big" data-act="pageBack">חזרה</button>';
 function vNews(){
-  return '<div class="page stack"><h2>מה חדש בזום-זו</h2><p class="lead">האפליקציה מתעדכנת לבד בכל פתיחה עם אינטרנט. אין צורך להתקין מחדש.</p>'
+  return '<div class="page stack"><h2>מה חדש ב-ZOOM ZOO</h2><p class="lead">האפליקציה מתעדכנת לבד בכל פתיחה עם אינטרנט. אין צורך להתקין מחדש.</p>'
     +CHANGES.map(c=>'<div class="rel"><b>גרסה '+c.v+'</b><span>'+c.d+'</span><ul>'+c.items.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('')+backBtn+'</div>';
 }
 const SHARE_ICON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F7FD8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-5px" aria-label="כפתור השיתוף"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
 function vInstall(){
   const steps=IS_IOS&&!IOS_SAFARI?['פותחים את הקישור הזה ב-<b>Safari</b> (המצפן הכחול). משם מוסיפים למסך הבית.','לוחצים על כפתור השיתוף '+SHARE_ICON+'.','בוחרים <b>"הוסף למסך הבית"</b>, ואז <b>"הוסף"</b>.']
-    :IS_IOS?['לוחצים על כפתור השיתוף '+SHARE_ICON+'. באייפון הוא בתחתית המסך, ובאייפד למעלה ליד שורת הכתובת.','גוללים מעט למטה ובוחרים <b>"הוסף למסך הבית"</b>.','השם "זום-זו" כבר כתוב. לוחצים <b>"הוסף"</b>.']
-    :IS_ANDROID?['לוחצים על <b>שלוש הנקודות ⋮</b> למעלה בדפדפן Chrome.','בוחרים <b>"הוספה למסך הבית"</b> או <b>"התקנת האפליקציה"</b>.','אם יש בחירה, לוחצים <b>"התקנה"</b> ולא "יצירת קיצור דרך". רק ככה מקבלים את האייקון של זום-זו.']
+    :IS_IOS?['לוחצים על כפתור השיתוף '+SHARE_ICON+'. באייפון הוא בתחתית המסך, ובאייפד למעלה ליד שורת הכתובת.','גוללים מעט למטה ובוחרים <b>"הוסף למסך הבית"</b>.','השם ZOOM ZOO כבר כתוב. לוחצים <b>"הוסף"</b>.']
+    :IS_ANDROID?['לוחצים על <b>שלוש הנקודות ⋮</b> למעלה בדפדפן Chrome.','בוחרים <b>"הוספה למסך הבית"</b> או <b>"התקנת האפליקציה"</b>.','אם יש בחירה, לוחצים <b>"התקנה"</b> ולא "יצירת קיצור דרך". רק ככה מקבלים את האייקון של זוּם-זוּ.']
     :['פותחים את הכתובת בטאבלט או בטלפון:<br><b dir="ltr">'+APP_URL.replace('https://','')+'</b>','<b>אייפון ואייפד:</b> ב-Safari, כפתור השיתוף, ואז "הוסף למסך הבית".','<b>אנדרואיד:</b> ב-Chrome, שלוש הנקודות, ואז "התקנת האפליקציה".'];
-  return '<div class="page stack"><img class="appicon" src="icons/zoomzoo-icon-192.png" alt="האייקון של זום-זו"><h2 class="center">זום-זו במסך הבית</h2><p class="lead center">ככה המשחק נפתח כמו אפליקציה: על כל המסך, וגם בלי אינטרנט.</p><ol class="steps">'
+  return '<div class="page stack"><img class="appicon" src="icons/zoomzoo-icon-192.png" alt="האייקון של זוּם-זוּ"><h2 class="center">ZOOM ZOO במסך הבית</h2><p class="lead center">ככה המשחק נפתח כמו אפליקציה: על כל המסך, וגם בלי אינטרנט.</p><ol class="steps">'
     +steps.map((s,i)=>'<li><span class="stepn">'+(i+1)+'</span><span>'+s+'</span></li>').join('')+'</ol>'+backBtn+'</div>';
 }
 function vAbout(){
-  return '<div class="page stack"><h2>אודות זום-זו</h2><p>מעבדת הקולנוע הקטנה, לגן ולכיתה א׳. צוות של 4–5 ילדים עושה סרט ביחד: בוחרים סיפור, מתחלפים בתפקידים, מצלמים ארבעה שוטים, עורכים ומקרינים.</p>'
+  return '<div class="page stack"><h2>אודות ZOOM ZOO</h2><p>מעבדת הקולנוע הקטנה, לגן ולכיתה א׳. צוות של 4–5 ילדים עושה סרט ביחד: בוחרים סיפור, מתחלפים בתפקידים, מצלמים ארבעה שוטים, עורכים ומקרינים.</p>'
     +'<p>ארבע חיות מלמדות איך מצלמים:</p><ul style="list-style:none;padding:0">'+LENS_ORDER.map(k=>'<li><span style="font-size:1.9rem">'+LENS[k].e+'</span> <b>'+LENS[k].n+':</b> '+LENS[k].size+'</li>').join('')+'</ul>'
     +'<h3>פרטיות</h3><ul><li><b>התמונות נשארות במכשיר.</b> הן לא נשלחות לשום מקום, ונמחקות כשסוגרים את האפליקציה.</li><li>אין שמות של ילדים, אין הרשמה ואין פרסומות.</li><li>המצלמה פועלת רק בכיתה א׳, ורק אחרי אישור.</li></ul>'
     +'<p class="lead">גרסה '+APP_VERSION+' · '+APP_DATE+'</p><p class="lead" dir="ltr" style="text-align:right">© 2026 G.Z aLAB</p>'+backBtn+'</div>';
@@ -1097,7 +1123,7 @@ const ACT={
   },
   share(){
     closeMenu();const url=APP_URL+'?s='+APP_VERSION;
-    if(navigator.share){navigator.share({title:'זום-זו',text:'זום-זו: ילדים עושים סרט ביחד, וארבע חיות מלמדות אותם איך מצלמים.',url}).catch(()=>{});return}
+    if(navigator.share){navigator.share({title:'זוּם-זוּ',text:'זוּם-זוּ: ילדים עושים סרט ביחד, וארבע חיות מלמדות אותם איך מצלמים.',url}).catch(()=>{});return}
     try{navigator.clipboard.writeText(url).then(()=>toast('הקישור הועתק. אפשר להדביק אותו בוואטסאפ או במייל.'),()=>toast(url))}catch(e){toast(url)}
   },
   refresh(){if(inFilm()&&armed!=='refresh'){armed='refresh';renderTop();return}location.reload()},
